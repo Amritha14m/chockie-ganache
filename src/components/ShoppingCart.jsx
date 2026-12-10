@@ -4,6 +4,7 @@ import { Trash2, Plus, Minus, ShoppingBag, MessageSquare } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { buildWhatsAppOrderUrl } from '../services/whatsappService';
 import { siteConfig } from '../config/siteConfig';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function ShoppingCart({ compact = false, onCloseDrawer }) {
   const { cartItems, updateQty, removeItem, clearCart } = useCart();
@@ -82,7 +83,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
             className="flex gap-4 p-4 bg-white rounded-md border border-choc-rich/15 shadow-sm transition-all duration-200"
           >
             <img
-              src={item.image}
+              src={assetUrl(item.image)}
               alt={item.name}
               className="w-20 h-20 rounded-sm object-cover shrink-0 bg-choc-ivory"
             />

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../config/siteConfig';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function About() {
   return (
@@ -23,7 +24,7 @@ export default function About() {
         <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <div className="rounded-md overflow-hidden shadow-lg aspect-[4/3]">
             <img
-              src="/images/hero-cacao-pods.jpg"
+              src={assetUrl('/images/hero-cacao-pods.jpg')}
               alt="Cacao pods and roasted cocoa beans"
               className="w-full h-full object-cover"
             />

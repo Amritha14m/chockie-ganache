@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingBag, Plus, Minus, Check } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function ProductCard({ product, dark = false }) {
   const { addToCart } = useCart();
@@ -30,7 +31,7 @@ export default function ProductCard({ product, dark = false }) {
         className="relative aspect-[4/3] overflow-hidden bg-choc-ivory block group"
       >
         <img
-          src={product.image}
+          src={assetUrl(product.image)}
           alt={product.name}
           loading="lazy"
           className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"

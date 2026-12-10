@@ -5,6 +5,7 @@ import { products } from '../data/products';
 import { useCart } from '../context/CartContext';
 import { buildGeneralWhatsAppUrl } from '../services/whatsappService';
 import ProductGrid from '../components/ProductGrid';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function ProductDetails() {
   const { id } = useParams();
@@ -46,7 +47,7 @@ export default function ProductDetails() {
             {/* Gallery */}
             <div>
               <div className="rounded-md overflow-hidden border border-choc-rich/15 bg-white aspect-[4/3]">
-                <img src={activeImg} alt={product.name} className="w-full h-full object-cover" />
+                <img src={assetUrl(activeImg)} alt={product.name} className="w-full h-full object-cover" />
               </div>
               {gallery.length > 1 && (
                 <div className="flex gap-3 mt-3">
@@ -59,7 +60,7 @@ export default function ProductDetails() {
                         activeImg === src ? 'border-choc-gold opacity-100' : 'border-transparent opacity-70 hover:opacity-100'
                       }`}
                     >
-                      <img src={src} alt={`${product.name} ${i + 1}`} className="w-full h-full object-cover" />
+                      <img src={assetUrl(src)} alt={`${product.name} ${i + 1}`} className="w-full h-full object-cover" />
                     </button>
                   ))}
                 </div>

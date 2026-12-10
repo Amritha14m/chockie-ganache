@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../config/siteConfig';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function Footer() {
   return (
@@ -10,7 +11,7 @@ export default function Footer() {
           <div>
             <Link to="/" className="flex items-center gap-3 mb-4">
               <img
-                src="/logo/logo.jpg"
+                src={assetUrl('/logo/logo.jpg')}
                 alt="Chockie Ganache Logo"
                 className="w-11 h-11 rounded-full object-cover border border-choc-gold"
               />

@@ -6,6 +6,7 @@ import ProductGrid from '../components/ProductGrid';
 import Newsletter from '../components/Newsletter';
 import { products } from '../data/products';
 import { siteConfig } from '../config/siteConfig';
+import { assetUrl } from '../utils/assetUrl';
 
 function RevealSection({ children, className = '' }) {
   const ref = useRef(null);
@@ -50,7 +51,7 @@ export default function Home() {
         <RevealSection className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
           <div className="rounded-md overflow-hidden shadow-lg aspect-[4/3]">
             <img
-              src="/images/editorial-chocolate-flatlay.jpg"
+              src={assetUrl('/images/editorial-chocolate-flatlay.jpg')}
               alt="Artisanal Chockie Ganache chocolates, nuts, and cocoa"
               loading="lazy"
               className="w-full h-full object-cover"
@@ -142,7 +143,7 @@ export default function Home() {
           <div className="grid grid-cols-2 gap-4">
             <div className="row-span-2 rounded-md overflow-hidden shadow-md">
               <img
-                src="/images/brownie-nut-tray.jpg"
+                src={assetUrl('/images/brownie-nut-tray.jpg')}
                 alt="Freshly baked Chockie Ganache roasted nut brownies tray"
                 loading="lazy"
                 className="w-full h-full object-cover"
@@ -150,7 +151,7 @@ export default function Home() {
             </div>
             <div className="aspect-square rounded-md overflow-hidden shadow-sm">
               <img
-                src="/images/brownie-nut-single.jpg"
+                src={assetUrl('/images/brownie-nut-single.jpg')}
                 alt="Plated roasted nut chocolate brownie"
                 loading="lazy"
                 className="w-full h-full object-cover"
@@ -158,7 +159,7 @@ export default function Home() {
             </div>
             <div className="aspect-square rounded-md overflow-hidden shadow-sm">
               <img
-                src="/images/brownie-branded-boxes.jpg"
+                src={assetUrl('/images/brownie-branded-boxes.jpg')}
                 alt="Chockie Ganache packed brownie gift boxes"
                 loading="lazy"
                 className="w-full h-full object-cover"
@@ -228,7 +229,7 @@ export default function Home() {
             ].map((o) => (
               <div key={o.title} className="group relative aspect-[4/3] rounded-md overflow-hidden flex items-end">
                 <img
-                  src={o.img}
+                  src={assetUrl(o.img)}
                   alt={o.title}
                   loading="lazy"
                   className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -252,7 +253,7 @@ export default function Home() {
       {/* Brand Storytelling Banner */}
       <section
         className="relative py-20 bg-cover bg-center text-center text-choc-cream"
-        style={{ backgroundImage: "url('/images/hero-truffles-banner.jpg')" }}
+        style={{ backgroundImage: `url('${assetUrl('/images/hero-truffles-banner.jpg')}')` }}
       >
         <div className="absolute inset-0 bg-choc-dark/75" />
         <div className="relative z-10 w-[94%] max-w-3xl mx-auto px-2 sm:px-4">

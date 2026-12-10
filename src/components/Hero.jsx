@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { siteConfig } from '../config/siteConfig';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function Hero() {
   return (
@@ -14,10 +15,10 @@ export default function Hero() {
           loop
           playsInline
           preload="metadata"
-          poster="/images/hero-pralines.jpg"
+          poster={assetUrl('/images/hero-pralines.jpg')}
           aria-label="Chockie Ganache official hero banner video"
         >
-          <source src="/videos/chockieganache-hero.mp4" type="video/mp4" />
+          <source src={assetUrl('/videos/chockieganache-hero.mp4')} type="video/mp4" />
         </video>
       </div>
 

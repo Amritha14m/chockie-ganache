@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 import { ShoppingBag, Menu, X, CheckCircle2 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 import { useCart } from '../context/CartContext';
+import { assetUrl } from '../utils/assetUrl';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Home', end: true },
@@ -48,7 +49,7 @@ export default function Header() {
           {/* Prominent Logo */}
           <Link to="/" className="flex items-center gap-3.5 shrink-0" onClick={() => setMobileOpen(false)}>
             <img
-              src="/logo/logo.jpg"
+              src={assetUrl('/logo/logo.jpg')}
               alt="Chockie Ganache Logo"
               className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-choc-gold shadow-sm"
             />

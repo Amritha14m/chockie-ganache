@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { categories } from '../data/categories';
+import { assetUrl } from '../utils/assetUrl';
 
 export default function CategorySection() {
   return (
@@ -26,7 +27,7 @@ export default function CategorySection() {
               className="group relative aspect-[3/4] rounded-md overflow-hidden flex items-end shadow-md"
             >
               <img
-                src={cat.image}
+                src={assetUrl(cat.image)}
                 alt={cat.name}
                 loading="lazy"
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
