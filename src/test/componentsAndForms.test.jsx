@@ -38,12 +38,13 @@ describe('Header & Footer', () => {
     expect(screen.getByRole('button', { name: /Open Shopping Cart/i })).toHaveTextContent('0');
   });
 
-  it('renders Hero with official chockieganache-hero.mp4 video and object-contain', () => {
+  it('renders Hero with official chockieganache-hero.mp4 video and object-cover', () => {
     wrap(<Hero />);
     const video = screen.getByLabelText(/Chockie Ganache official hero banner video/i);
     const source = video.querySelector('source');
     expect(source).toHaveAttribute('src', '/videos/chockieganache-hero.mp4');
-    expect(video.className).toContain('object-contain');
+    expect(video.className).toContain('object-cover');
+    expect(video.className).toContain('w-[100vw]');
   });
 
   it('omits enquiry form from Home page and includes it with map on Contact page', () => {

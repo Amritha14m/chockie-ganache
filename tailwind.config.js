@@ -19,6 +19,17 @@ export default {
       fontFamily: {
         display: ['Montserrat', 'sans-serif'],
         sans: ['"Segoe UI"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+      },
+      fontSize: {
+        xs: ['var(--text-xs)', { lineHeight: '1.5' }],
+        sm: ['var(--text-sm)', { lineHeight: '1.6' }],
+        base: ['var(--text-base)', { lineHeight: '1.6' }],
+        lg: ['var(--text-lg)', { lineHeight: '1.45' }],
+        xl: ['var(--text-xl)', { lineHeight: '1.35' }],
+        '2xl': ['var(--text-2xl)', { lineHeight: '1.25' }],
+        '3xl': ['var(--text-3xl)', { lineHeight: '1.2' }],
+        '4xl': ['var(--text-4xl)', { lineHeight: '1.15' }],
+        '5xl': ['var(--text-5xl)', { lineHeight: '1.1' }]
       }
     }
   },

@@ -21,20 +21,20 @@ function RobotAssistantIcon({ className = 'w-7 h-7' }) {
       aria-hidden="true"
     >
       {/* Antenna */}
-      <line x1="18" y1="4" x2="18" y2="8.5" stroke="#DEC084" strokeWidth="2.2" strokeLinecap="round" />
-      <circle cx="18" cy="3.5" r="2" fill="#FFF8EF" />
+      <line x1="18" y1="4" x2="18" y2="8.5" stroke="#1F120D" strokeWidth="2.2" strokeLinecap="round" />
+      <circle cx="18" cy="3.5" r="2" fill="#1F120D" />
       {/* Side Ears */}
-      <rect x="4" y="15" width="3" height="7" rx="1.5" fill="#C6A15B" />
-      <rect x="29" y="15" width="3" height="7" rx="1.5" fill="#C6A15B" />
+      <rect x="4" y="15" width="3" height="7" rx="1.5" fill="#1F120D" />
+      <rect x="29" y="15" width="3" height="7" rx="1.5" fill="#1F120D" />
       {/* Robot Head */}
-      <rect x="7" y="9" width="22" height="19" rx="5.5" fill="#FFF8EF" stroke="#C6A15B" strokeWidth="1.8" />
+      <rect x="7" y="9" width="22" height="19" rx="5.5" fill="#1F120D" />
       {/* Visor */}
-      <rect x="10" y="13" width="16" height="7" rx="3" fill="#351A16" />
+      <rect x="10" y="13" width="16" height="7" rx="3" fill="#F7F1E8" />
       {/* Eyes */}
-      <circle cx="14.5" cy="16.5" r="1.6" fill="#DEC084" />
-      <circle cx="21.5" cy="16.5" r="1.6" fill="#DEC084" />
+      <circle cx="14.5" cy="16.5" r="1.6" fill="#1F120D" />
+      <circle cx="21.5" cy="16.5" r="1.6" fill="#1F120D" />
       {/* Friendly Smile */}
-      <path d="M14 23C15.2 24.4 20.8 24.4 22 23" stroke="#351A16" strokeWidth="1.8" strokeLinecap="round" />
+      <path d="M14 23C15.2 24.4 20.8 24.4 22 23" stroke="#F7F1E8" strokeWidth="1.8" strokeLinecap="round" />
     </svg>
   );
 }
@@ -86,7 +86,7 @@ export default function HelperChatbot() {
                 <div className="font-display text-sm font-semibold text-choc-cream">
                   Chockie Ganache Assistant
                 </div>
-                <div className="text-[11px] text-choc-gold-light">
+                <div className="text-xs text-choc-gold-light">
                   AI Catalogue &amp; Ordering Helper
                 </div>
               </div>
@@ -126,7 +126,7 @@ export default function HelperChatbot() {
                             href={lnk.href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-block px-2.5 py-1 rounded-sm bg-[#25D366] text-white text-[11px] font-medium hover:opacity-90"
+                            className="inline-block px-2.5 py-1 rounded-sm bg-[#25D366] text-white text-xs font-medium hover:opacity-90"
                           >
                             {lnk.label}
                           </a>
@@ -135,7 +135,7 @@ export default function HelperChatbot() {
                             key={i}
                             to={lnk.to}
                             onClick={() => setOpen(false)}
-                            className="inline-block px-2.5 py-1 rounded-sm bg-choc-ivory text-choc-dark border border-choc-gold/50 text-[11px] font-medium hover:bg-choc-gold/25"
+                            className="inline-block px-2.5 py-1 rounded-sm bg-choc-ivory text-choc-dark border border-choc-gold/50 text-xs font-medium hover:bg-choc-gold/25"
                           >
                             {lnk.label} &rarr;
                           </Link>
@@ -156,7 +156,7 @@ export default function HelperChatbot() {
                 key={q}
                 type="button"
                 onClick={() => sendQuery(q)}
-                className="shrink-0 text-[11px] px-2.5 py-1 rounded-sm bg-white border border-choc-rich/20 text-choc-dark hover:border-choc-gold hover:bg-choc-gold/15 transition-colors"
+                className="shrink-0 text-xs px-2.5 py-1 rounded-sm bg-white border border-choc-rich/20 text-choc-dark hover:border-choc-gold hover:bg-choc-gold/15 transition-colors"
               >
                 {q}
               </button>
@@ -195,9 +195,9 @@ export default function HelperChatbot() {
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-label={open ? 'Close virtual assistant' : 'Open AI virtual assistant'}
-          className="chatbot-float w-14 h-14 rounded-full bg-choc-dark text-choc-gold-light border-2 border-choc-gold flex items-center justify-center shadow-xl hover:scale-105 hover:bg-choc-cocoa transition-all duration-200"
+          className="chatbot-float w-14 h-14 rounded-full bg-[#F7F1E8] text-[#1F120D] border-2 border-[#C9A45C] flex items-center justify-center shadow-[0_6px_20px_rgba(31,18,13,0.28)] hover:scale-105 hover:bg-[#EDE1CF] hover:border-[#A6823F] hover:shadow-[0_10px_26px_rgba(31,18,13,0.38)] transition-all duration-200"
         >
-          {open ? <X className="w-6 h-6" /> : <RobotAssistantIcon className="w-8 h-8" />}
+          {open ? <X className="w-6 h-6 text-[#1F120D]" /> : <RobotAssistantIcon className="w-8 h-8" />}
         </button>
       </div>
     </div>

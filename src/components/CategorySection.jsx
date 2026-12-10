@@ -46,7 +46,7 @@ export default function CategorySection() {
                 <p className="text-xs text-choc-cream/80 mb-3 leading-relaxed">
                   {cat.description}
                 </p>
-                <span className="text-[11px] font-semibold tracking-widest uppercase text-choc-gold-light">
+                <span className="text-xs font-semibold tracking-widest uppercase text-choc-gold-light">
                   Explore Collection &rarr;
                 </span>
               </div>

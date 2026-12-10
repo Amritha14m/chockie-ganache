@@ -245,7 +245,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
           Continue Shopping
         </Link>
 
-        <p className="text-[11px] text-choc-muted leading-relaxed border-t border-choc-rich/10 pt-3">
+        <p className="text-xs text-choc-muted leading-relaxed border-t border-choc-rich/10 pt-3">
           Note: Pricing and availability are confirmed via WhatsApp. Your order is confirmed only after {siteConfig.brandName} ({siteConfig.phoneDisplay}) responds and accepts it.
         </p>
       </form>

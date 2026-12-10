@@ -40,7 +40,7 @@ export default function ProductCard({ product, dark = false }) {
 
       <div className="p-5 flex flex-col flex-1">
         <span
-          className={`text-[11px] font-semibold tracking-widest uppercase mb-1 ${
+          className={`text-xs font-semibold tracking-widest uppercase mb-1 ${
             dark ? 'text-choc-gold-light' : 'text-choc-gold-dark'
           }`}
         >
@@ -73,7 +73,7 @@ export default function ProductCard({ product, dark = false }) {
                 key={v}
                 type="button"
                 onClick={() => setSelectedVariant(v)}
-                className={`text-[11px] px-2.5 py-1 rounded-sm border transition-colors ${
+                className={`text-xs px-2.5 py-1 rounded-sm border transition-colors ${
                   selectedVariant === v
                     ? 'bg-choc-gold text-choc-dark border-choc-gold font-semibold'
                     : dark
@@ -120,19 +120,19 @@ export default function ProductCard({ product, dark = false }) {
             <button
               type="button"
               onClick={handleAdd}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm text-xs font-semibold uppercase tracking-wide transition-all duration-200 ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm text-base font-semibold uppercase tracking-wide transition-all duration-200 ${
                 justAdded
                   ? 'bg-emerald-600 text-white'
                   : 'bg-choc-gold text-choc-dark hover:bg-choc-gold-light'
               }`}
             >
-              {justAdded ? <Check className="w-3.5 h-3.5" /> : <ShoppingBag className="w-3.5 h-3.5" />}
+              {justAdded ? <Check className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
               {justAdded ? 'Added' : 'Add to Cart'}
             </button>
 
             <Link
               to={`/product/${product.id}`}
-              className={`px-3 py-2 rounded-sm border text-xs font-semibold uppercase tracking-wide transition-colors ${
+              className={`px-3 py-2 rounded-sm border text-base font-semibold uppercase tracking-wide transition-colors ${
                 dark
                   ? 'border-choc-cream/40 text-choc-cream hover:bg-choc-cream hover:text-choc-dark'
                   : 'border-choc-dark/40 text-choc-dark hover:bg-choc-dark hover:text-choc-cream'

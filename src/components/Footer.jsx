@@ -5,7 +5,7 @@ import { assetUrl } from '../utils/assetUrl';
 
 export default function Footer() {
   return (
-    <footer className="bg-choc-dark text-choc-cream/85 pt-14 pb-8 border-t border-choc-gold/30">
+    <footer className="bg-choc-dark text-choc-cream/85 pt-14 pb-24 sm:pb-10 border-t border-choc-gold/30">
       <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-choc-cream/15">
           <div>
@@ -19,7 +19,7 @@ export default function Footer() {
                 <div className="font-display text-lg font-bold text-choc-cream">
                   {siteConfig.brandName}
                 </div>
-                <div className="text-[10px] tracking-[0.16em] uppercase text-choc-gold-light">
+                <div className="text-xs tracking-[0.16em] uppercase text-choc-gold-light">
                   Homemade Chocolates &amp; Cakes
                 </div>
               </div>
@@ -73,30 +73,31 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-choc-cream/65">
-          <div>
-            Copyright &copy; {new Date().getFullYear()} {siteConfig.brandName}. All Rights Reserved.
+        <div className="pt-6 sm:pl-24 sm:pr-[96px] flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-[16px] sm:text-[17px] leading-relaxed text-choc-cream/75">
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+            <div>
+              Copyright &copy; {new Date().getFullYear()} {siteConfig.brandName}. All Rights Reserved.
+            </div>
+            <div>
+              Powered by{' '}
+              <a
+                href={siteConfig.grexotixUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-choc-gold-light hover:text-choc-cream underline decoration-choc-gold/50 underline-offset-4 transition-colors"
+              >
+                Grexotix
+              </a>
+            </div>
           </div>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6">
             <Link to="/privacy-policy" className="hover:text-choc-gold-light transition-colors">
               Privacy Policy
             </Link>
             <Link to="/terms" className="hover:text-choc-gold-light transition-colors">
               Terms &amp; Delivery Policy
             </Link>
-          </div>
-
-          <div>
-            Powered by{' '}
-            <a
-              href={siteConfig.grexotixUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-choc-gold-light hover:text-choc-cream underline decoration-choc-gold/50 underline-offset-4 transition-colors"
-            >
-              Grexotix
-            </a>
           </div>
         </div>
       </div>

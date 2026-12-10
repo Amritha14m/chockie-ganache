@@ -60,7 +60,7 @@ export default function Newsletter() {
               <button
                 type="submit"
                 disabled={loading}
-                className="px-6 py-3 rounded bg-choc-gold text-choc-dark text-xs font-semibold uppercase tracking-wider hover:bg-choc-gold-light transition-colors disabled:opacity-60"
+                className="px-6 py-3 rounded bg-choc-gold text-choc-dark text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-gold-light transition-colors disabled:opacity-60"
               >
                 {loading ? 'Joining...' : 'Subscribe'}
               </button>

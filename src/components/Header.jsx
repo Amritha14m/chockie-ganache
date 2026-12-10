@@ -27,7 +27,7 @@ export default function Header() {
   }, []);
 
   const navLinkClass = ({ isActive }) =>
-    `text-[15px] xl:text-base font-medium transition-colors py-1.5 whitespace-nowrap ${
+    `text-[18px] xl:text-[19px] font-medium transition-colors py-1.5 whitespace-nowrap ${
       isActive
         ? 'text-choc-gold-dark font-semibold border-b-2 border-choc-gold'
         : 'text-choc-dark hover:text-choc-gold-dark'
@@ -57,14 +57,14 @@ export default function Header() {
               <span className="font-display text-xl sm:text-2xl font-bold text-choc-dark leading-tight">
                 {siteConfig.brandName}
               </span>
-              <span className="text-[11px] tracking-[0.16em] uppercase text-choc-gold-dark">
+              <span className="text-xs tracking-[0.16em] uppercase text-choc-gold-dark">
                 {siteConfig.tagline}
               </span>
             </div>
           </Link>
 
           {/* Desktop Navigation — About Us second, no Shop dropdown */}
-          <nav className="hidden lg:flex items-center justify-center gap-6 xl:gap-8 flex-1" aria-label="Primary Navigation">
+          <nav className="hidden lg:flex items-center justify-center gap-4 xl:gap-7 flex-1" aria-label="Primary Navigation">
             {NAV_ITEMS.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.end} className={navLinkClass}>
                 {item.label}
@@ -77,7 +77,7 @@ export default function Header() {
             <button
               type="button"
               onClick={openDrawer}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-choc-dark text-choc-cream text-sm font-semibold tracking-wide uppercase hover:bg-choc-cocoa transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-choc-dark text-choc-cream text-[18px] font-semibold tracking-wide uppercase hover:bg-choc-cocoa transition-colors"
               aria-label="Open Shopping Cart"
             >
               <ShoppingBag className="w-4 h-4 text-choc-gold-light" />
@@ -111,7 +111,7 @@ export default function Header() {
                 key={item.to}
                 to={item.to}
                 onClick={() => setMobileOpen(false)}
-                className="block py-2.5 px-2 text-[15px] font-medium text-choc-dark hover:bg-choc-ivory rounded-sm transition-colors"
+                className="block py-2.5 px-2 text-[18px] font-medium text-choc-dark hover:bg-choc-ivory rounded-sm transition-colors"
               >
                 {item.label}
               </Link>
@@ -119,7 +119,7 @@ export default function Header() {
             <Link
               to="/cart"
               onClick={() => setMobileOpen(false)}
-              className="block py-2.5 px-2 text-[15px] font-semibold text-choc-gold-dark hover:bg-choc-ivory rounded-sm transition-colors"
+              className="block py-2.5 px-2 text-[18px] font-semibold text-choc-gold-dark hover:bg-choc-ivory rounded-sm transition-colors"
             >
               Cart ({totalCount})
             </Link>

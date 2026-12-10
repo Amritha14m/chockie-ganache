@@ -17,7 +17,7 @@ export const categories = [
     id: 'brownies',
     name: 'Fudgy Brownies',
     slug: '/brownies',
-    image: '/images/brownie-nut-single.jpg',
+    image: '/images/brownie-fudgy.jpg',
     description: 'Freshly baked squares topped with roasted cashews & almonds'
   },
   {

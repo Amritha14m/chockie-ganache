@@ -2,13 +2,44 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --text-xs: 0.9375rem;    /* 15px (small text, taglines, labels, captions) */
+  --text-sm: 1.0625rem;    /* 17px mobile body/secondary text */
+  --text-base: 1.0625rem;  /* 17px mobile body text */
+  --text-lg: 1.25rem;      /* 20px product names & prices */
+  --text-xl: 1.4375rem;    /* 23px */
+  --text-2xl: 1.75rem;     /* 28px */
+  --text-3xl: 2.25rem;     /* 36px */
+  --text-4xl: 2.75rem;     /* 44px */
+  --text-5xl: 3.5rem;      /* 56px */
+  --text-body: 1.0625rem;  /* 17px mobile */
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-xs: 0.9375rem;   /* 15px */
+    --text-sm: 1.125rem;    /* 18px desktop */
+    --text-base: 1.125rem;  /* 18px desktop */
+    --text-lg: 1.3125rem;   /* 21px */
+    --text-xl: 1.5rem;      /* 24px */
+    --text-2xl: 1.875rem;   /* 30px */
+    --text-3xl: 2.375rem;   /* 38px */
+    --text-4xl: 2.875rem;   /* 46px */
+    --text-5xl: 3.625rem;   /* 58px */
+    --text-body: 1.125rem;  /* 18px desktop */
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
   }
   body {
     font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: var(--text-body);
+    line-height: 1.6;
     overflow-x: hidden;
   }
   h1, h2, h3, h4, h5, h6 {
