@@ -35,7 +35,7 @@ describe('Header & Footer', () => {
     expect(links).toEqual(['Home', 'About Us', 'Shop', 'Cakes', 'Chocolates', 'Brownies', 'Contact Us']);
     expect(screen.getAllByRole('link', { name: 'Shop' })[0]).toHaveAttribute('href', '/shop');
     expect(screen.queryByText('All Products')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Open Shopping Cart/i })).toHaveTextContent('0');
+    expect(screen.getByRole('button', { name: /Cart, 0 items/i })).toHaveTextContent('0');
   });
 
   it('renders Hero with official chockieganache-hero.mp4 video uncropped at full width', () => {

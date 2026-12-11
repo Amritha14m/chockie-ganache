@@ -22,7 +22,7 @@ export default function Hero() {
 
       {/* Dedicated Non-Obstructive Hero Headline & CTA Band */}
       <div className="border-t border-choc-gold/25 bg-choc-dark text-choc-cream">
-        <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 py-8 lg:py-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 hero-entrance">
+        <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 pt-8 pb-24 md:py-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 hero-entrance">
           <div className="max-w-2xl min-w-0">
             <p className="text-xs font-semibold tracking-[0.12em] sm:tracking-[0.22em] uppercase text-choc-gold-light mb-2 break-words">
               Handmade in Bangalore &middot; Since {siteConfig.establishedYear}

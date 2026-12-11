@@ -45,19 +45,19 @@ export default function Header() {
           scrolled ? 'shadow-md' : ''
         }`}
       >
-        <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-6 h-[76px] sm:h-[84px] flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
+        <div className="w-full max-w-[1440px] mx-auto px-2.5 sm:px-4 lg:px-6 h-[72px] sm:h-[84px] flex items-center justify-between gap-1.5 sm:gap-4 lg:gap-6">
           {/* Prominent Logo */}
-          <Link to="/" className="flex items-center gap-2 sm:gap-3.5 min-w-0 flex-1 lg:flex-initial" onClick={() => setMobileOpen(false)}>
+          <Link to="/" className="flex items-center gap-2 sm:gap-3.5 shrink-0" onClick={() => setMobileOpen(false)}>
             <img
               src={assetUrl('/logo/logo.jpg')}
               alt="Chockie Ganache Logo"
-              className="w-10 h-10 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-choc-gold shadow-sm shrink-0"
+              className="w-9 h-9 min-[360px]:w-10 min-[360px]:h-10 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-choc-gold shadow-sm shrink-0"
             />
-            <div className="flex flex-col min-w-0">
-              <span className="font-display text-[17px] sm:text-2xl font-bold text-choc-dark leading-tight truncate">
+            <div className="flex flex-col">
+              <span className="font-display text-[17px] min-[360px]:text-[20px] min-[390px]:text-[22px] md:text-2xl font-bold text-choc-dark leading-tight whitespace-nowrap">
                 {siteConfig.brandName}
               </span>
-              <span className="hidden sm:block text-xs tracking-[0.12em] sm:tracking-[0.16em] uppercase text-choc-gold-dark truncate">
+              <span className="hidden md:block text-xs tracking-[0.12em] sm:tracking-[0.16em] uppercase text-choc-gold-dark">
                 {siteConfig.tagline}
               </span>
             </div>
@@ -73,15 +73,15 @@ export default function Header() {
           </nav>
 
           {/* Cart & Mobile Toggle */}
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={openDrawer}
-              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-2.5 sm:px-4 py-2 rounded-sm bg-choc-dark text-choc-cream text-[15px] sm:text-[18px] font-semibold tracking-wide uppercase hover:bg-choc-cocoa transition-colors"
-              aria-label="Open Shopping Cart"
+              className="inline-flex items-center justify-center gap-1 md:gap-2 min-w-[44px] min-h-[44px] px-2 md:px-4 py-2 rounded-sm bg-choc-dark text-choc-cream text-[15px] md:text-[18px] font-semibold tracking-wide uppercase hover:bg-choc-cocoa transition-colors"
+              aria-label={`Cart, ${totalCount} items`}
             >
-              <ShoppingBag className="w-4 h-4 text-choc-gold-light shrink-0" />
-              <span>Cart</span>
+              <ShoppingBag className="w-5 h-5 md:w-4 md:h-4 text-choc-gold-light shrink-0" />
+              <span className="hidden md:inline">Cart</span>
               <span className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-choc-gold text-choc-dark text-xs font-bold">
                 {totalCount}
               </span>
