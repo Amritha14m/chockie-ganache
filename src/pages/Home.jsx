@@ -58,11 +58,11 @@ export default function Home() {
             />
           </div>
 
-          <div>
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold tracking-[0.12em] sm:tracking-[0.2em] uppercase text-choc-gold-dark mb-2 break-words">
               Our Story &middot; Est. {siteConfig.establishedYear}
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-choc-dark mb-4">
+            <h2 className="font-display text-2xl sm:text-4xl font-semibold text-choc-dark mb-4 break-words">
               Silky Smooth Perfection, Crafted with Prior Care
             </h2>
             <p className="text-sm sm:text-base text-choc-muted mb-4 leading-relaxed">
@@ -87,11 +87,11 @@ export default function Home() {
       <section className="py-14 lg:py-16 bg-white">
         <RevealSection className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold tracking-[0.12em] sm:tracking-[0.2em] uppercase text-choc-gold-dark mb-2 break-words">
                 Patisserie &amp; Celebrations
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-choc-dark mb-2">
+              <h2 className="font-display text-2xl sm:text-4xl font-semibold text-choc-dark mb-2 break-words">
                 Signature Cake Collection
               </h2>
               <p className="text-sm text-choc-muted max-w-xl">
@@ -114,11 +114,11 @@ export default function Home() {
       <section className="py-14 lg:py-16 bg-choc-dark text-choc-cream">
         <RevealSection className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold tracking-[0.12em] sm:tracking-[0.2em] uppercase text-choc-gold-light mb-2 break-words">
                 A Chocolate Lover’s Paradise
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-choc-cream mb-2">
+              <h2 className="font-display text-2xl sm:text-4xl font-semibold text-choc-cream mb-2 break-words">
                 Artisanal Chocolate Collection
               </h2>
               <p className="text-sm text-choc-cream/80 max-w-xl">
@@ -149,11 +149,11 @@ export default function Home() {
             />
           </div>
 
-          <div className="flex flex-col justify-center">
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
+          <div className="flex flex-col justify-center min-w-0">
+            <p className="text-xs font-semibold tracking-[0.12em] sm:tracking-[0.2em] uppercase text-choc-gold-dark mb-2 break-words">
               Baked &amp; Slow-Crafted
             </p>
-            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-choc-dark mb-4">
+            <h2 className="font-display text-2xl sm:text-4xl font-semibold text-choc-dark mb-4 break-words">
               Fudgy Brownies &amp; Homemade Chocolate Fudges
             </h2>
             <p className="text-sm sm:text-base text-choc-muted mb-4 leading-relaxed">
@@ -184,11 +184,11 @@ export default function Home() {
       <section className="py-14 lg:py-16 bg-white">
         <RevealSection className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold tracking-[0.12em] sm:tracking-[0.2em] uppercase text-choc-gold-dark mb-2 break-words">
                 Celebrate Every Milestone
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-choc-dark mb-2">
+              <h2 className="font-display text-2xl sm:text-4xl font-semibold text-choc-dark mb-2 break-words">
                 Special Occasions &amp; Gifting
               </h2>
               <p className="text-sm text-choc-muted">
@@ -197,7 +197,7 @@ export default function Home() {
             </div>
             <Link
               to="/contact"
-              className="px-6 py-2.5 rounded-sm border border-choc-dark text-choc-dark text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-dark hover:text-choc-cream transition-colors"
+              className="px-4 sm:px-6 py-2.5 rounded-sm border border-choc-dark text-choc-dark text-[16px] sm:text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-dark hover:text-choc-cream transition-colors text-center break-words max-w-full"
             >
               Enquire for Bulk &amp; Custom Orders
             </Link>
@@ -239,10 +239,10 @@ export default function Home() {
       >
         <div className="absolute inset-0 bg-choc-dark/75" />
         <div className="relative z-10 w-[94%] max-w-3xl mx-auto px-2 sm:px-4">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
+          <p className="text-xs font-semibold tracking-[0.12em] sm:tracking-[0.2em] uppercase text-choc-gold-light mb-2 break-words">
             Our Vision
           </p>
-          <h2 className="font-display text-3xl sm:text-5xl font-semibold text-choc-cream mb-4">
+          <h2 className="font-display text-2xl sm:text-5xl font-semibold text-choc-cream mb-4 break-words">
             Indulgence That Is Both Pleasurable &amp; Meaningful
           </h2>
           <p className="text-sm sm:text-base text-choc-cream/85 mb-8 leading-relaxed">

@@ -8,7 +8,7 @@ export default function CategorySection() {
     <section id="categories" className="py-14 lg:py-16 bg-choc-ivory">
       <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
+          <p className="text-xs font-semibold tracking-[0.12em] sm:tracking-[0.2em] uppercase text-choc-gold-dark mb-2 break-words">
             Curated Collections
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-semibold text-choc-dark mb-3">
@@ -39,8 +39,8 @@ export default function CategorySection() {
                     'linear-gradient(180deg, rgba(53,26,22,0.06) 35%, rgba(32,13,10,0.88) 100%)'
                 }}
               />
-              <div className="relative z-10 p-6 text-choc-cream">
-                <h3 className="font-display text-2xl font-semibold text-choc-cream mb-1">
+              <div className="relative z-10 p-6 text-choc-cream min-w-0 w-full">
+                <h3 className="font-display text-2xl font-semibold text-choc-cream mb-1 break-words">
                   {cat.name}
                 </h3>
                 <p className="text-xs text-choc-cream/80 mb-3 leading-relaxed">

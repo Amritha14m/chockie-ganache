@@ -19,7 +19,7 @@ export default function Footer() {
                 <div className="font-display text-lg font-bold text-choc-cream">
                   {siteConfig.brandName}
                 </div>
-                <div className="text-xs tracking-[0.16em] uppercase text-choc-gold-light">
+                <div className="text-xs tracking-[0.1em] sm:tracking-[0.16em] uppercase text-choc-gold-light break-words">
                   Homemade Chocolates &amp; Cakes
                 </div>
               </div>
@@ -50,9 +50,9 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className="min-w-0">
             <h3 className="font-display text-base font-semibold text-choc-gold-light mb-4">Visit &amp; Contact</h3>
-            <p className="text-sm text-choc-cream/80 mb-2">
+            <p className="text-sm text-choc-cream/80 mb-2 break-words">
               {siteConfig.addressLine1}<br />
               {siteConfig.addressLine2}
             </p>
@@ -63,10 +63,10 @@ export default function Footer() {
               </a>
             </p>
             <p className="text-sm space-y-1">
-              <a href={`mailto:${siteConfig.emailPrimary}`} className="block hover:text-choc-gold-light">
+              <a href={`mailto:${siteConfig.emailPrimary}`} className="block hover:text-choc-gold-light break-all">
                 {siteConfig.emailPrimary}
               </a>
-              <a href={`mailto:${siteConfig.emailSecondary}`} className="block hover:text-choc-gold-light">
+              <a href={`mailto:${siteConfig.emailSecondary}`} className="block hover:text-choc-gold-light break-all">
                 {siteConfig.emailSecondary}
               </a>
             </p>

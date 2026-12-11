@@ -35,7 +35,7 @@ export default function Header() {
 
   return (
     <>
-      <div className="bg-choc-dark text-choc-cream text-xs tracking-wide py-2 px-4 text-center border-b border-choc-gold/30">
+      <div className="bg-choc-dark text-choc-cream text-xs tracking-normal sm:tracking-wide py-2 px-3 sm:px-4 text-center border-b border-choc-gold/30 break-words">
         Same-day delivery in Bangalore before 12 PM
         <span className="hidden sm:inline"> &middot; Custom Cakes, Homemade Chocolates, Brownies &amp; Fudges &middot; WhatsApp: <span className="text-choc-gold-light font-medium">{siteConfig.phoneDisplay}</span></span>
       </div>
@@ -45,19 +45,19 @@ export default function Header() {
           scrolled ? 'shadow-md' : ''
         }`}
       >
-        <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 h-[84px] flex items-center justify-between gap-6">
+        <div className="w-full max-w-[1440px] mx-auto px-3 sm:px-4 lg:px-6 h-[76px] sm:h-[84px] flex items-center justify-between gap-2 sm:gap-4 lg:gap-6">
           {/* Prominent Logo */}
-          <Link to="/" className="flex items-center gap-3.5 shrink-0" onClick={() => setMobileOpen(false)}>
+          <Link to="/" className="flex items-center gap-2 sm:gap-3.5 min-w-0 flex-1 lg:flex-initial" onClick={() => setMobileOpen(false)}>
             <img
               src={assetUrl('/logo/logo.jpg')}
               alt="Chockie Ganache Logo"
-              className="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-choc-gold shadow-sm"
+              className="w-10 h-10 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-choc-gold shadow-sm shrink-0"
             />
-            <div className="flex flex-col">
-              <span className="font-display text-xl sm:text-2xl font-bold text-choc-dark leading-tight">
+            <div className="flex flex-col min-w-0">
+              <span className="font-display text-[17px] sm:text-2xl font-bold text-choc-dark leading-tight truncate">
                 {siteConfig.brandName}
               </span>
-              <span className="text-xs tracking-[0.16em] uppercase text-choc-gold-dark">
+              <span className="hidden sm:block text-xs tracking-[0.12em] sm:tracking-[0.16em] uppercase text-choc-gold-dark truncate">
                 {siteConfig.tagline}
               </span>
             </div>
@@ -73,14 +73,14 @@ export default function Header() {
           </nav>
 
           {/* Cart & Mobile Toggle */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={openDrawer}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-sm bg-choc-dark text-choc-cream text-[18px] font-semibold tracking-wide uppercase hover:bg-choc-cocoa transition-colors"
+              className="inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-[44px] px-2.5 sm:px-4 py-2 rounded-sm bg-choc-dark text-choc-cream text-[15px] sm:text-[18px] font-semibold tracking-wide uppercase hover:bg-choc-cocoa transition-colors"
               aria-label="Open Shopping Cart"
             >
-              <ShoppingBag className="w-4 h-4 text-choc-gold-light" />
+              <ShoppingBag className="w-4 h-4 text-choc-gold-light shrink-0" />
               <span>Cart</span>
               <span className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-choc-gold text-choc-dark text-xs font-bold">
                 {totalCount}
@@ -90,7 +90,7 @@ export default function Header() {
             <button
               type="button"
               onClick={() => setMobileOpen((v) => !v)}
-              className="lg:hidden p-2 rounded-sm text-choc-dark hover:bg-choc-ivory transition-colors"
+              className="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-sm text-choc-dark hover:bg-choc-ivory transition-colors"
               aria-label="Toggle Menu"
               aria-expanded={mobileOpen}
             >

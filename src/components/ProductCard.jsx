@@ -20,7 +20,7 @@ export default function ProductCard({ product, dark = false }) {
 
   return (
     <article
-      className={`rounded-md overflow-hidden border flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
+      className={`min-w-0 rounded-md overflow-hidden border flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
         dark
           ? 'bg-choc-cocoa border-choc-gold/25 text-choc-cream'
           : 'bg-white border-choc-rich/15 text-choc-dark'
@@ -48,7 +48,7 @@ export default function ProductCard({ product, dark = false }) {
         </span>
 
         <h3
-          className={`font-display text-lg font-semibold mb-1.5 leading-snug ${
+          className={`font-display text-lg font-semibold mb-1.5 leading-snug break-words ${
             dark ? 'text-choc-cream' : 'text-choc-dark'
           }`}
         >
@@ -120,7 +120,7 @@ export default function ProductCard({ product, dark = false }) {
             <button
               type="button"
               onClick={handleAdd}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm text-base font-semibold uppercase tracking-wide transition-all duration-200 ${
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-sm text-base font-semibold uppercase tracking-wide transition-all duration-200 ${
                 justAdded
                   ? 'bg-emerald-600 text-white'
                   : 'bg-choc-gold text-choc-dark hover:bg-choc-gold-light'
@@ -132,7 +132,7 @@ export default function ProductCard({ product, dark = false }) {
 
             <Link
               to={`/product/${product.id}`}
-              className={`px-3 py-2 rounded-sm border text-base font-semibold uppercase tracking-wide transition-colors ${
+              className={`inline-flex items-center px-3 py-2 min-h-[44px] rounded-sm border text-base font-semibold uppercase tracking-wide transition-colors ${
                 dark
                   ? 'border-choc-cream/40 text-choc-cream hover:bg-choc-cream hover:text-choc-dark'
                   : 'border-choc-dark/40 text-choc-dark hover:bg-choc-dark hover:text-choc-cream'
