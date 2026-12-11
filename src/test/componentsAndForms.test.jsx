@@ -38,13 +38,15 @@ describe('Header & Footer', () => {
     expect(screen.getByRole('button', { name: /Open Shopping Cart/i })).toHaveTextContent('0');
   });
 
-  it('renders Hero with official chockieganache-hero.mp4 video and object-cover', () => {
+  it('renders Hero with official chockieganache-hero.mp4 video uncropped at full width', () => {
     wrap(<Hero />);
     const video = screen.getByLabelText(/Chockie Ganache official hero banner video/i);
     const source = video.querySelector('source');
     expect(source).toHaveAttribute('src', '/videos/chockieganache-hero.mp4');
-    expect(video.className).toContain('object-cover');
-    expect(video.className).toContain('w-[100vw]');
+    expect(video.className).toContain('w-full');
+    expect(video.className).toContain('h-auto');
+    expect(video.className).not.toContain('object-cover');
+    expect(video.className).not.toContain('w-[100vw]');
   });
 
   it('omits enquiry form from Home page and includes it with map on Contact page', () => {
@@ -112,13 +114,21 @@ describe('Floating Chatbots', () => {
     expect(link.getAttribute('href')).toContain('https://wa.me/919035405857?text=');
   });
 
-  it('opens HelperChatbot via AI robot button, shows welcome message, answers quick questions, and falls back to WhatsApp', () => {
+  it('opens HelperChatbot via AI robot button, shows typing then welcome message, keeps quick options visible, and falls back to WhatsApp', async () => {
     wrap(<HelperChatbot />);
     fireEvent.click(screen.getByRole('button', { name: /Open AI virtual assistant/i }));
-    expect(screen.getByText(/virtual shopping assistant/i)).toBeInTheDocument();
+    expect(screen.getByText(/typing\.\.\./i)).toBeInTheDocument();
+
+    await waitFor(
+      () => {
+        expect(screen.getByText(/Hi there! 👋 Welcome to Chockie Ganache/i)).toBeInTheDocument();
+      },
+      { timeout: 2000 }
+    );
 
     fireEvent.click(screen.getByRole('button', { name: 'What cakes are available?' }));
     expect(screen.getAllByText(/Classic Dark Chocolate Ganache Cake/i).length).toBeGreaterThan(0);
+    expect(screen.getByRole('button', { name: 'What cakes are available?' })).toBeInTheDocument();
 
     // Unknown question triggers WhatsApp fallback without inventing info
     fireEvent.change(screen.getByLabelText('Ask a question'), { target: { value: 'Do you sell pizza?' } });

@@ -6,9 +6,9 @@ import { assetUrl } from '../utils/assetUrl';
 export default function Hero() {
   return (
     <section className="overflow-hidden">
-      {/* Full-Width Edge-to-Edge Hero Video */}
+      {/* Full-Width Edge-to-Edge Hero Video (Uncropped Natural Aspect Ratio) */}
       <video
-        className="w-[100vw] h-[60vh] md:h-[75vh] lg:h-[85vh] object-cover block m-0 p-0 hero-video-fade"
+        className="w-full h-auto block m-0 p-0 hero-video-fade"
         autoPlay
         muted
         loop

@@ -7,7 +7,7 @@ import { getChatbotResponse } from '../services/chatbotService';
 const WELCOME_MESSAGE = {
   sender: 'bot',
   text:
-    "Hello! Welcome to Chockie Ganache. 🍫\n\nI'm your virtual shopping assistant. I can help you explore our cakes, chocolates, brownies, gifting collections and ordering process.\n\nWhat would you like to discover today?",
+    'Hi there! 👋 Welcome to Chockie Ganache. I can help you with cakes, chocolates, brownies, fudges and WhatsApp orders. What would you like to know?',
   links: []
 };
 
@@ -42,14 +42,25 @@ function RobotAssistantIcon({ className = 'w-7 h-7' }) {
 export default function HelperChatbot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
-  const [messages, setMessages] = useState([WELCOME_MESSAGE]);
+  const [messages, setMessages] = useState([]);
+  const [isTypingGreeting, setIsTypingGreeting] = useState(false);
   const endRef = useRef(null);
 
   useEffect(() => {
-    if (open && endRef.current) {
+    if (!open || messages.length > 0) return undefined;
+    setIsTypingGreeting(true);
+    const timer = setTimeout(() => {
+      setMessages((prev) => (prev.length === 0 ? [WELCOME_MESSAGE] : prev));
+      setIsTypingGreeting(false);
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, [open, messages.length]);
+
+  useEffect(() => {
+    if (open && endRef.current && typeof endRef.current.scrollIntoView === 'function') {
       endRef.current.scrollIntoView({ behavior: 'smooth' });
     }
-  }, [messages, open]);
+  }, [messages, isTypingGreeting, open]);
 
   const sendQuery = (text) => {
     const trimmed = text.trim();
@@ -59,7 +70,11 @@ export default function HelperChatbot() {
     const reply = getChatbotResponse(trimmed);
     const botMsg = { sender: 'bot', text: reply.text, links: reply.links || [] };
 
-    setMessages((prev) => [...prev, userMsg, botMsg]);
+    setIsTypingGreeting(false);
+    setMessages((prev) => {
+      const base = prev.length === 0 ? [WELCOME_MESSAGE] : prev;
+      return [...base, userMsg, botMsg];
+    });
     setInput('');
   };
 
@@ -72,7 +87,7 @@ export default function HelperChatbot() {
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end">
       {open && (
         <div
-          className="mb-3 w-[calc(100vw-2rem)] sm:w-96 max-h-[75vh] bg-choc-cream border border-choc-gold/50 rounded-md shadow-2xl flex flex-col overflow-hidden"
+          className="mb-3 w-[calc(100vw-2rem)] max-w-[calc(100vw-2rem)] sm:w-96 sm:max-w-md max-h-[75vh] bg-choc-cream border border-choc-gold/50 rounded-md shadow-2xl flex flex-col overflow-hidden overflow-x-hidden"
           role="dialog"
           aria-label="Chockie Ganache Virtual Shopping Assistant"
         >
@@ -101,15 +116,56 @@ export default function HelperChatbot() {
             </button>
           </div>
 
-          {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3 bg-choc-cream/70">
-            {messages.map((msg, idx) => (
+          {/* Messages & Quick Options (vertically scrollable, no horizontal overflow) */}
+          <div className="flex-1 overflow-y-auto overflow-x-hidden p-4 space-y-3 bg-choc-cream/70">
+            {isTypingGreeting && messages.length === 0 && (
+              <div className="flex flex-col items-start">
+                <div
+                  role="status"
+                  aria-label="Assistant is typing"
+                  className="max-w-[85%] rounded-md px-3.5 py-2.5 text-sm leading-relaxed bg-white border border-choc-rich/15 text-choc-muted shadow-sm flex items-center gap-2"
+                >
+                  <span className="inline-flex gap-1" aria-hidden="true">
+                    <span className="w-2 h-2 rounded-full bg-choc-gold-dark animate-bounce [animation-delay:-0.3s]" />
+                    <span className="w-2 h-2 rounded-full bg-choc-gold-dark animate-bounce [animation-delay:-0.15s]" />
+                    <span className="w-2 h-2 rounded-full bg-choc-gold-dark animate-bounce" />
+                  </span>
+                  <span>typing...</span>
+                </div>
+              </div>
+            )}
+
+            {messages.length > 0 && (
+              <>
+                <div className="flex flex-col items-start">
+                  <div className="max-w-[85%] rounded-md px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-line break-words bg-white border border-choc-rich/15 text-choc-dark shadow-sm">
+                    {messages[0].text}
+                  </div>
+                </div>
+
+                {/* Suggested Quick Questions directly below greeting */}
+                <div className="flex flex-wrap gap-2 pt-1" aria-label="Quick questions">
+                  {quickQuestions.map((q) => (
+                    <button
+                      key={q}
+                      type="button"
+                      onClick={() => sendQuery(q)}
+                      className="min-h-[44px] text-[15px] leading-snug text-left whitespace-normal break-words px-3.5 py-2 rounded-sm bg-white border border-choc-rich/30 text-choc-dark hover:border-choc-gold hover:bg-choc-gold/15 transition-colors"
+                    >
+                      {q}
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {messages.slice(1).map((msg, idx) => (
               <div
-                key={idx}
+                key={idx + 1}
                 className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}
               >
                 <div
-                  className={`max-w-[85%] rounded-md px-3.5 py-2.5 text-xs leading-relaxed whitespace-pre-line ${
+                  className={`max-w-[85%] rounded-md px-3.5 py-2.5 text-sm leading-relaxed whitespace-pre-line break-words ${
                     msg.sender === 'user'
                       ? 'bg-choc-dark text-choc-cream'
                       : 'bg-white border border-choc-rich/15 text-choc-dark shadow-sm'
@@ -149,34 +205,20 @@ export default function HelperChatbot() {
             <div ref={endRef} />
           </div>
 
-          {/* Suggested Quick Questions */}
-          <div className="px-3 py-2 bg-choc-ivory border-t border-choc-rich/10 flex gap-1.5 overflow-x-auto">
-            {quickQuestions.map((q) => (
-              <button
-                key={q}
-                type="button"
-                onClick={() => sendQuery(q)}
-                className="shrink-0 text-xs px-2.5 py-1 rounded-sm bg-white border border-choc-rich/20 text-choc-dark hover:border-choc-gold hover:bg-choc-gold/15 transition-colors"
-              >
-                {q}
-              </button>
-            ))}
-          </div>
-
-          {/* Input Bar */}
-          <form onSubmit={handleSubmit} className="p-3 bg-white border-t border-choc-rich/15 flex gap-2">
+          {/* Input Bar (fixed at bottom) */}
+          <form onSubmit={handleSubmit} className="shrink-0 p-3 bg-white border-t border-choc-rich/15 flex gap-2">
             <input
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about cakes, chocolates, ordering..."
               aria-label="Ask a question"
-              className="flex-1 text-xs px-3 py-2 rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+              className="flex-1 min-w-0 text-sm px-3 py-2 rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
             />
             <button
               type="submit"
               aria-label="Send message"
-              className="px-3 py-2 rounded-sm bg-choc-dark text-choc-gold-light hover:bg-choc-cocoa transition-colors"
+              className="shrink-0 px-3 py-2 rounded-sm bg-choc-dark text-choc-gold-light hover:bg-choc-cocoa transition-colors"
             >
               <Send className="w-4 h-4" />
             </button>
