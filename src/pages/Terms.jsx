@@ -18,7 +18,7 @@ export default function Terms() {
           <h2 className="font-display text-xl font-semibold text-choc-dark pt-2">2. Shipping &amp; Delivery</h2>
           <ul className="list-disc pl-5 space-y-1">
             <li>Free standard shipping is available on orders over ₹1,000.</li>
-            <li>Same-Day Delivery is available only in Bangalore for orders placed before 12:00 PM in eligible areas.</li>
+            <li>Orders can be scheduled for delivery from tomorrow onwards.</li>
             <li>Standard Shipping: 3–5 business days. Express Shipping: 1–2 business days.</li>
           </ul>
           <h2 className="font-display text-xl font-semibold text-choc-dark pt-2">3. Packaging</h2>

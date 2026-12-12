@@ -39,8 +39,13 @@ export default function ProductDetails() {
         <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
           <div className="text-xs text-choc-muted mb-6">
             <Link to="/" className="hover:underline">Home</Link> &rsaquo;{' '}
-            <Link to="/shop" className="hover:underline">Shop</Link> &rsaquo;{' '}
-            <span className="text-choc-dark font-medium">{product.name}</span>
+            <Link
+              to={product.category === 'cakes' ? '/cakes' : product.category === 'chocolates' ? '/chocolates' : '/brownies'}
+              className="hover:underline"
+            >
+              {product.category === 'cakes' ? 'Cakes' : product.category === 'chocolates' ? 'Chocolates' : 'Brownies & Fudges'}
+            </Link>{' '}
+            &rsaquo; <span className="text-choc-dark font-medium">{product.name}</span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
@@ -150,7 +155,7 @@ export default function ProductDetails() {
 
               <div className="border-t border-choc-rich/15 pt-5 space-y-2 text-xs text-choc-muted">
                 <p><strong className="text-choc-dark">Freshly Crafted:</strong> Made in small batches in Bangalore with prior care.</p>
-                <p><strong className="text-choc-dark">Delivery:</strong> Same-day delivery in Bangalore (orders before 12 PM) &amp; pan-India standard shipping (3–5 business days).</p>
+                <p><strong className="text-choc-dark">Delivery:</strong> Scheduled for tomorrow onwards in Bangalore &amp; pan-India standard shipping (3–5 business days).</p>
                 <p><strong className="text-choc-dark">Pricing &amp; Customisation:</strong> Confirmed directly via WhatsApp based on your selected pack or weight.</p>
               </div>
             </div>

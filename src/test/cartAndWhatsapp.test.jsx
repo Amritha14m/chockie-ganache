@@ -3,7 +3,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { CartProvider, useCart } from '../context/CartContext';
-import ShoppingCart from '../components/ShoppingCart';
+import ShoppingCart, { getTomorrowIstIsoDate } from '../components/ShoppingCart';
 import { buildWhatsAppOrderMessage, buildWhatsAppOrderUrl } from '../services/whatsappService';
 import { products } from '../data/products';
 
@@ -101,7 +101,7 @@ describe('WhatsApp Order Generation & Validation', () => {
     const customer = {
       name: 'Praveen',
       phone: '9876543210',
-      email: 'praveen@example.com',
+      deliveryAddress: '12 MG Road, Indiranagar, Bangalore 560038',
       orderType: 'Pickup',
       preferredDate: '2026-12-15',
       notes: 'Evening pickup'
@@ -111,6 +111,8 @@ describe('WhatsApp Order Generation & Validation', () => {
     expect(msg).toContain('Name: Praveen');
     expect(msg).toContain('Mobile: 9876543210');
     expect(msg).toContain('Order Type: Pickup');
+    expect(msg).toContain('Delivery Address: 12 MG Road, Indiranagar, Bangalore 560038');
+    expect(msg).toContain('Delivery / Pickup Date: 2026-12-15');
     expect(msg).toContain('1. Blueberry Chocolate (100 g)');
     expect(msg).toContain('Quantity: 2');
     expect(msg).toContain('2. Classic Dark Chocolate Ganache Cake (1 kg)');
@@ -154,8 +156,31 @@ describe('WhatsApp Order Generation & Validation', () => {
     expect(screen.getByText(/valid 10-digit mobile number/i)).toBeInTheDocument();
     expect(openSpy).not.toHaveBeenCalled();
 
-    // Valid submit
+    // Short address test
     fireEvent.change(screen.getByPlaceholderText(/10-digit mobile/i), { target: { value: '9876543210' } });
+    fireEvent.change(screen.getByLabelText(/Delivery address/i), { target: { value: 'Short' } });
+    fireEvent.click(screen.getByRole('button', { name: /Proceed to WhatsApp Order/i }));
+    expect(screen.getByText(/at least 10 characters/i)).toBeInTheDocument();
+    expect(openSpy).not.toHaveBeenCalled();
+
+    // Past / today date rejected
+    fireEvent.change(screen.getByLabelText(/Delivery address/i), {
+      target: { value: '45 Church Street, Bangalore 560001' }
+    });
+    const todayIst = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Kolkata',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit'
+    }).format(new Date());
+    fireEvent.change(screen.getByLabelText(/Delivery Date/i), { target: { value: todayIst } });
+    fireEvent.click(screen.getByRole('button', { name: /Proceed to WhatsApp Order/i }));
+    expect(screen.getByText(/Please choose a delivery date from tomorrow onwards\./i)).toBeInTheDocument();
+    expect(openSpy).not.toHaveBeenCalled();
+
+    // Valid submit with tomorrow IST date
+    const tomorrowIst = getTomorrowIstIsoDate();
+    fireEvent.change(screen.getByLabelText(/Delivery Date/i), { target: { value: tomorrowIst } });
     fireEvent.click(screen.getByRole('button', { name: /Proceed to WhatsApp Order/i }));
     expect(openSpy).toHaveBeenCalledTimes(1);
     expect(openSpy.mock.calls[0][0]).toContain('https://wa.me/919035405857?text=');

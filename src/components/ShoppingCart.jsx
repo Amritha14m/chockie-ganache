@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { Trash2, Plus, Minus, ShoppingBag, MessageSquare } from 'lucide-react';
 import { useCart } from '../context/CartContext';
@@ -6,13 +6,30 @@ import { buildWhatsAppOrderUrl } from '../services/whatsappService';
 import { siteConfig } from '../config/siteConfig';
 import { assetUrl } from '../utils/assetUrl';
 
+/**
+ * Returns tomorrow's date in YYYY-MM-DD format calculated in Indian Standard Time (Asia/Kolkata).
+ */
+export function getTomorrowIstIsoDate(now = new Date()) {
+  const istToday = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Kolkata',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit'
+  }).format(now);
+  const [y, m, d] = istToday.split('-').map(Number);
+  const tomorrow = new Date(Date.UTC(y, m - 1, d + 1));
+  return tomorrow.toISOString().slice(0, 10);
+}
+
 export default function ShoppingCart({ compact = false, onCloseDrawer }) {
   const { cartItems, updateQty, removeItem, clearCart } = useCart();
+
+  const tomorrowIst = useMemo(() => getTomorrowIstIsoDate(), []);
 
   const [customer, setCustomer] = useState({
     name: '',
     phone: '',
-    email: '',
+    deliveryAddress: '',
     orderType: 'Delivery',
     preferredDate: '',
     notes: ''
@@ -23,14 +40,27 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
   const handleOrderSubmit = (e) => {
     e.preventDefault();
     setError('');
+    setSubmittedNotice(false);
 
     if (!customer.name.trim()) {
       setError('Please enter your full name.');
       return;
     }
+
     const digits = customer.phone.replace(/\D/g, '');
-    if (digits.length < 10) {
+    const normalizedDigits = digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits;
+    if (normalizedDigits.length !== 10) {
       setError('Please enter a valid 10-digit mobile number.');
+      return;
+    }
+
+    if (customer.deliveryAddress.trim().length < 10) {
+      setError('Please enter your full delivery address (at least 10 characters).');
+      return;
+    }
+
+    if (!customer.preferredDate || customer.preferredDate < tomorrowIst) {
+      setError('Please choose a delivery date from tomorrow onwards.');
       return;
     }
 
@@ -47,14 +77,14 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
           Your Cart Is Empty
         </h3>
         <p className="text-sm text-choc-muted mb-6">
-          Explore our handmade chocolates, celebration cakes, brownies, and fudges to get started.
+          Explore our homemade chocolates, celebration cakes, brownies, and fudges to get started.
         </p>
         <Link
-          to="/shop"
+          to="/chocolates"
           onClick={onCloseDrawer}
-          className="inline-block px-6 py-3 rounded-sm bg-choc-dark text-choc-cream text-xs font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
+          className="inline-block px-6 py-3 rounded-sm bg-choc-dark text-choc-cream text-base font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
         >
-          Browse Products
+          Browse Chocolates
         </Link>
       </div>
     );
@@ -85,7 +115,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
             <img
               src={assetUrl(item.image)}
               alt={item.name}
-              className="w-20 h-20 rounded-sm object-cover shrink-0 bg-choc-ivory"
+              className="w-20 h-20 rounded-sm object-cover shrink-0 bg-choc-cream"
             />
             <div className="flex-1 min-w-0">
               <div className="flex items-start justify-between gap-2">
@@ -113,7 +143,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
                     type="button"
                     onClick={() => updateQty(idx, -1)}
                     aria-label="Decrease quantity"
-                    className="p-1.5 hover:bg-choc-ivory transition-colors"
+                    className="p-1.5 hover:bg-choc-cream transition-colors"
                   >
                     <Minus className="w-3.5 h-3.5" />
                   </button>
@@ -122,7 +152,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
                     type="button"
                     onClick={() => updateQty(idx, 1)}
                     aria-label="Increase quantity"
-                    className="p-1.5 hover:bg-choc-ivory transition-colors"
+                    className="p-1.5 hover:bg-choc-cream transition-colors"
                   >
                     <Plus className="w-3.5 h-3.5" />
                   </button>
@@ -140,6 +170,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
       {/* Customer Details & WhatsApp Order Enquiry Form */}
       <form
         onSubmit={handleOrderSubmit}
+        noValidate
         className={`${
           compact ? '' : 'lg:col-span-5'
         } bg-white p-5 sm:p-6 rounded-md border border-choc-rich/15 shadow-sm space-y-4`}
@@ -149,96 +180,117 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
         </h3>
 
         <div>
-          <label className="block text-xs font-medium text-choc-dark mb-1">Full Name *</label>
+          <label htmlFor="cart-name" className="block text-xs font-medium text-choc-dark mb-1">
+            Full Name *
+          </label>
           <input
+            id="cart-name"
             type="text"
             required
             value={customer.name}
             onChange={(e) => setCustomer({ ...customer, name: e.target.value })}
             placeholder="Your full name"
-            className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+            className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-choc-dark mb-1">Mobile Number *</label>
+          <label htmlFor="cart-phone" className="block text-xs font-medium text-choc-dark mb-1">
+            Mobile Number *
+          </label>
           <input
+            id="cart-phone"
             type="tel"
             required
             value={customer.phone}
             onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
             placeholder="10-digit mobile / WhatsApp number"
-            className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+            className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-choc-dark mb-1">Email Address (Optional)</label>
-          <input
-            type="email"
-            value={customer.email}
-            onChange={(e) => setCustomer({ ...customer, email: e.target.value })}
-            placeholder="you@example.com"
-            className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+          <label htmlFor="cart-address" className="block text-xs font-medium text-choc-dark mb-1">
+            Delivery address *
+          </label>
+          <textarea
+            id="cart-address"
+            rows="3"
+            required
+            value={customer.deliveryAddress}
+            onChange={(e) => setCustomer({ ...customer, deliveryAddress: e.target.value })}
+            placeholder="House/Flat no., street, area, landmark, Bangalore PIN..."
+            className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
           />
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs font-medium text-choc-dark mb-1">Preference *</label>
+            <label htmlFor="cart-order-type" className="block text-xs font-medium text-choc-dark mb-1">
+              Preference *
+            </label>
             <select
+              id="cart-order-type"
               value={customer.orderType}
               onChange={(e) => setCustomer({ ...customer, orderType: e.target.value })}
-              className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+              className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
             >
               <option value="Delivery">Delivery</option>
               <option value="Pickup">Pickup (Bangalore)</option>
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-choc-dark mb-1">Preferred Date</label>
+            <label htmlFor="cart-delivery-date" className="block text-xs font-medium text-choc-dark mb-1">
+              Delivery Date *
+            </label>
             <input
+              id="cart-delivery-date"
               type="date"
+              required
+              min={tomorrowIst}
               value={customer.preferredDate}
               onChange={(e) => setCustomer({ ...customer, preferredDate: e.target.value })}
-              className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+              className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
             />
           </div>
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-choc-dark mb-1">Additional Instructions</label>
+          <label htmlFor="cart-notes" className="block text-xs font-medium text-choc-dark mb-1">
+            Additional Notes (Optional)
+          </label>
           <textarea
+            id="cart-notes"
             rows="2"
             value={customer.notes}
             onChange={(e) => setCustomer({ ...customer, notes: e.target.value })}
-            placeholder="Cake message, flavour notes, or delivery address..."
-            className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+            placeholder="Cake message, flavour notes, or special instructions..."
+            className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
           />
         </div>
 
         {error && (
-          <p className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-sm px-3 py-2">
+          <p role="alert" className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-sm px-3 py-2">
             {error}
           </p>
         )}
 
         {submittedNotice && (
-          <p className="text-xs text-choc-dark bg-choc-ivory border border-choc-gold rounded-sm px-3 py-2">
+          <p role="status" className="text-xs text-choc-dark bg-choc-cream border border-choc-gold rounded-sm px-3 py-2">
             WhatsApp order enquiry opened! Your cart remains saved here until you choose to clear it.
           </p>
         )}
 
         <button
           type="submit"
-          className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-[#25D366] text-white text-xs font-semibold uppercase tracking-wider hover:bg-[#20bd5a] transition-colors shadow-md"
+          className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-[#25D366] text-white text-base font-semibold uppercase tracking-wider hover:bg-[#20bd5a] transition-colors shadow-md"
         >
           <MessageSquare className="w-4 h-4" />
           Proceed to WhatsApp Order
         </button>
 
         <Link
-          to="/shop"
+          to="/chocolates"
           onClick={onCloseDrawer}
           className="block text-center text-xs font-medium text-choc-dark underline hover:text-choc-gold-dark"
         >

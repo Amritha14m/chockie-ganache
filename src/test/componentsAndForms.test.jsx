@@ -8,7 +8,7 @@ import Footer from '../components/Footer';
 import Hero from '../components/Hero';
 import Home from '../pages/Home';
 import Contact from '../pages/Contact';
-import Shop from '../pages/Shop';
+import Chocolates from '../pages/Chocolates';
 import ProductCard from '../components/ProductCard';
 import WhatsAppFloat from '../components/WhatsAppFloat';
 import HelperChatbot from '../components/HelperChatbot';
@@ -32,21 +32,22 @@ describe('Header & Footer', () => {
     wrap(<Header />);
     const nav = screen.getByRole('navigation', { name: 'Primary Navigation' });
     const links = Array.from(nav.querySelectorAll('a')).map((a) => a.textContent.trim());
-    expect(links).toEqual(['Home', 'About Us', 'Shop', 'Cakes', 'Chocolates', 'Brownies', 'Contact Us']);
-    expect(screen.getAllByRole('link', { name: 'Shop' })[0]).toHaveAttribute('href', '/shop');
+    expect(links).toEqual(['Home', 'About Us', 'Cakes', 'Chocolates', 'Brownies', 'Contact Us']);
+    expect(screen.queryByRole('link', { name: 'Shop' })).not.toBeInTheDocument();
     expect(screen.queryByText('All Products')).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Cart, 0 items/i })).toHaveTextContent('0');
   });
 
-  it('renders Hero with official chockieganache-hero.mp4 video uncropped at full width', () => {
+  it('renders Hero with official chockieganache-hero.mp4 video filling tablet/desktop viewport and uncropped on mobile', () => {
     wrap(<Hero />);
     const video = screen.getByLabelText(/Chockie Ganache official hero banner video/i);
     const source = video.querySelector('source');
     expect(source).toHaveAttribute('src', '/videos/chockieganache-hero.mp4');
+    expect(video.className).toContain('hero-banner-video');
     expect(video.className).toContain('w-full');
     expect(video.className).toContain('h-auto');
-    expect(video.className).not.toContain('object-cover');
-    expect(video.className).not.toContain('w-[100vw]');
+    expect(video.className).toContain('md:object-cover');
+    expect(video.className).toContain('md:object-[center_bottom]');
   });
 
   it('omits enquiry form from Home page and includes it with map on Contact page', () => {
@@ -85,25 +86,25 @@ describe('ProductCard & Shop Page', () => {
     expect(screen.getByRole('button', { name: /Added/i })).toBeInTheDocument();
   });
 
-  it('filters by left-side category, search, and sorting on Shop page', () => {
-    wrap(<Shop />);
+  it('filters by sub-category and search on Chocolates page', () => {
+    wrap(<Chocolates />);
+    const chocCount = products.filter((p) => p.category === 'chocolates').length;
     expect(
-      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${products.length} products`)
+      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${chocCount} products`)
     ).toBeInTheDocument();
 
-    // Select Cakes in sidebar
-    fireEvent.click(screen.getByRole('button', { name: /Cakes/i }));
-    const cakeCount = products.filter((p) => p.category === 'cakes').length;
+    // Select Dark Chocolate sub-category
+    fireEvent.click(screen.getByRole('button', { name: /Dark Chocolate/i }));
+    const darkCount = products.filter(
+      (p) => p.category === 'chocolates' && p.categoryLabel === 'Dark Chocolates'
+    ).length;
     expect(
-      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${cakeCount} products`)
+      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${darkCount} products`)
     ).toBeInTheDocument();
 
-    // Search within Cakes
-    fireEvent.change(screen.getByLabelText('Search products'), { target: { value: 'Red Velvet' } });
-    expect(
-      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === 'Showing 1 products')
-    ).toBeInTheDocument();
-    expect(screen.getByText('Red Velvet Cream Cake')).toBeInTheDocument();
+    // Search within Dark Chocolate
+    fireEvent.change(screen.getByLabelText('Search chocolates...'), { target: { value: 'Almond' } });
+    expect(screen.getByText('Dark Almond Crunch')).toBeInTheDocument();
   });
 });
 

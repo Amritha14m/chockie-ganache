@@ -4,6 +4,8 @@ import Hero from '../components/Hero';
 import CategorySection from '../components/CategorySection';
 import ProductGrid from '../components/ProductGrid';
 import Newsletter from '../components/Newsletter';
+import MarqueeStrip from '../components/MarqueeStrip';
+import ChocolateWaveDivider from '../components/ChocolateWaveDivider';
 import { products } from '../data/products';
 import { siteConfig } from '../config/siteConfig';
 import { assetUrl } from '../utils/assetUrl';
@@ -45,6 +47,8 @@ export default function Home() {
   return (
     <>
       <Hero />
+
+      <MarqueeStrip />
 
       {/* Brand Introduction */}
       <section className="py-14 lg:py-16 bg-choc-cream">
@@ -110,6 +114,8 @@ export default function Home() {
         </RevealSection>
       </section>
 
+      <ChocolateWaveDivider />
+
       {/* Artisanal Chocolate Collection */}
       <section className="py-14 lg:py-16 bg-choc-dark text-choc-cream">
         <RevealSection className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
@@ -136,6 +142,8 @@ export default function Home() {
           <ProductGrid items={featuredChocs} dark columns={4} />
         </RevealSection>
       </section>
+
+      <ChocolateWaveDivider darkTop />
 
       {/* Brownies & Fudges Feature */}
       <section className="py-14 lg:py-16 bg-choc-cream">
@@ -170,10 +178,10 @@ export default function Home() {
                 Explore Brownies
               </Link>
               <Link
-                to="/shop?category=fudges"
+                to="/brownies?sub=fudges"
                 className="px-6 py-3 rounded-sm border border-choc-dark text-choc-dark text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-dark hover:text-choc-cream transition-colors"
               >
-                Shop Fudges
+                Explore Fudges
               </Link>
             </div>
           </div>
@@ -249,7 +257,7 @@ export default function Home() {
             “We aim to inspire chocolate lovers by making indulgence an experience crafted with ethical sourcing, homemade care, and timeless flavour.”
           </p>
           <Link
-            to="/shop"
+            to="/chocolates"
             className="inline-block px-7 py-3.5 rounded-sm bg-choc-gold text-choc-dark text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-gold-light transition-colors"
           >
             Explore the Full Catalogue

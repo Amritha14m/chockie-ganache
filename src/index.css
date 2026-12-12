@@ -3,6 +3,8 @@
 @tailwind utilities;
 
 :root {
+  --bg-cream: #FBF5EC;
+  --site-header-height: 122px;
   --text-xs: 0.9375rem;    /* 15px (small text, taglines, labels, captions) */
   --text-sm: 1.0625rem;    /* 17px mobile body/secondary text */
   --text-base: 1.0625rem;  /* 17px mobile body text */
@@ -35,12 +37,16 @@
     scroll-behavior: smooth;
     font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: 16px;
+    background-color: var(--bg-cream);
+    color: #2A1410;
     overflow-x: clip;
   }
   body {
     font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: var(--text-body);
     line-height: 1.6;
+    background-color: var(--bg-cream);
+    color: #2A1410;
     overflow-x: clip;
   }
   img, video {
@@ -83,9 +89,43 @@
 @keyframes videoFadeIn {
   from {
     opacity: 0;
+    transform: scale(1.04);
   }
   to {
     opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cartBounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.18);
+  }
+  70% {
+    transform: scale(0.95);
+  }
+}
+
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
   }
 }
 
@@ -111,7 +151,36 @@
 }
 
 .hero-video-fade {
-  animation: videoFadeIn 0.9s ease-out both;
+  animation: videoFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-banner-video {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .hero-banner-video {
+    height: calc(100svh - var(--site-header-height, 122px));
+    object-fit: cover;
+    object-position: center bottom;
+  }
+}
+
+.page-transition {
+  animation: pageFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cart-bounce {
+  animation: cartBounce 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
 }
 
 .drawer-slide-in {
@@ -134,7 +203,10 @@
   .chatbot-float,
   .hero-entrance,
   .hero-video-fade,
-  .drawer-slide-in {
+  .drawer-slide-in,
+  .page-transition,
+  .cart-bounce,
+  .marquee-track {
     animation: none !important;
   }
   .reveal-section {

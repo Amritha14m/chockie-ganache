@@ -25,21 +25,21 @@ export const faqKnowledgeBase = [
     keywords: ['fudge', 'fudges', 'almond fudge', 'walnut fudge', 'double fudge'],
     answer:
       'Our slow-crafted Chocolate Fudges include Almond Fudge, Walnut Fudge, Double Fudge, and Classic Chocolate Fudge.',
-    links: [{ label: 'Shop Fudges', to: '/shop?category=fudges' }]
+    links: [{ label: 'Explore Fudges', to: '/brownies?sub=fudges' }]
   },
   {
     id: 'order-how',
     keywords: ['order', 'buy', 'cart', 'whatsapp', 'how to order', 'checkout', 'purchase', 'add to cart', 'price', 'pricing', 'cost'],
     answer:
-      'Ordering is simple: 1) Browse products and click "Add to Cart" with your preferred pack or weight. 2) Open your Cart Drawer or Cart page. 3) Fill in your name, mobile number, delivery/pickup preference, and date. 4) Click "Proceed to WhatsApp Order" to send your order enquiry directly to our team for pricing and confirmation.',
-    links: [{ label: 'Open Shopping Cart', to: '/cart' }, { label: 'Shop All Products', to: '/shop' }]
+      'Ordering is simple: 1) Browse products and click "Add to Cart" with your preferred pack or weight. 2) Open your Cart Drawer or Cart page. 3) Fill in your name, mobile number, delivery address, and a delivery date from tomorrow onwards. 4) Click "Proceed to WhatsApp Order" to send your order enquiry directly to our team for pricing and confirmation.',
+    links: [{ label: 'Open Shopping Cart', to: '/cart' }, { label: 'Explore Chocolates', to: '/chocolates' }]
   },
   {
     id: 'delivery',
-    keywords: ['delivery', 'shipping', 'ship', 'same day', 'bangalore', 'time', 'packaging'],
+    keywords: ['delivery', 'shipping', 'ship', 'bangalore', 'time', 'packaging'],
     answer:
-      'Orders are processed within 1–2 business days (orders after 3:00 PM process next business day). Standard shipping takes 3–5 business days, Express takes 1–2 business days, and Same-Day Delivery is available in Bangalore for orders placed before 12:00 PM, with insulated packaging during warmer months.',
-    links: [{ label: 'View Shop', to: '/shop' }]
+      'Orders are scheduled for tomorrow onwards and processed within 1–2 business days (orders after 3:00 PM process next business day). Standard shipping takes 3–5 business days and Express takes 1–2 business days, with insulated packaging during warmer months.',
+    links: [{ label: 'Explore Chocolates', to: '/chocolates' }]
   },
   {
     id: 'contact',

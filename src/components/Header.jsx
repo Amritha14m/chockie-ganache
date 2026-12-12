@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { ShoppingBag, Menu, X, CheckCircle2 } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
@@ -8,7 +8,6 @@ import { assetUrl } from '../utils/assetUrl';
 const NAV_ITEMS = [
   { to: '/', label: 'Home', end: true },
   { to: '/about', label: 'About Us' },
-  { to: '/shop', label: 'Shop' },
   { to: '/cakes', label: 'Cakes' },
   { to: '/chocolates', label: 'Chocolates' },
   { to: '/brownies', label: 'Brownies' },
@@ -19,6 +18,24 @@ export default function Header() {
   const { totalCount, openDrawer, toastMessage, dismissToast } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [cartBouncing, setCartBouncing] = useState(false);
+  const prevCountRef = useRef(totalCount);
+  const topBarRef = useRef(null);
+  const headerRef = useRef(null);
+
+  useEffect(() => {
+    const updateHeaderHeight = () => {
+      const topH = topBarRef.current ? topBarRef.current.offsetHeight : 0;
+      const hdrH = headerRef.current ? headerRef.current.offsetHeight : 0;
+      const total = topH + hdrH;
+      if (total > 0) {
+        document.documentElement.style.setProperty('--site-header-height', `${total}px`);
+      }
+    };
+    updateHeaderHeight();
+    window.addEventListener('resize', updateHeaderHeight, { passive: true });
+    return () => window.removeEventListener('resize', updateHeaderHeight);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -26,21 +43,36 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (totalCount > prevCountRef.current) {
+      setCartBouncing(true);
+      const timer = setTimeout(() => setCartBouncing(false), 500);
+      prevCountRef.current = totalCount;
+      return () => clearTimeout(timer);
+    }
+    prevCountRef.current = totalCount;
+    return undefined;
+  }, [totalCount]);
+
   const navLinkClass = ({ isActive }) =>
-    `text-[18px] xl:text-[19px] font-medium transition-colors py-1.5 whitespace-nowrap ${
+    `relative text-[18px] xl:text-[19px] font-medium transition-colors py-1.5 whitespace-nowrap after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-choc-gold after:origin-left after:transition-transform after:duration-300 ${
       isActive
-        ? 'text-choc-gold-dark font-semibold border-b-2 border-choc-gold'
-        : 'text-choc-dark hover:text-choc-gold-dark'
+        ? 'text-choc-gold-dark font-semibold after:scale-x-100'
+        : 'text-choc-dark hover:text-choc-gold-dark after:scale-x-0 hover:after:scale-x-100'
     }`;
 
   return (
     <>
-      <div className="bg-choc-dark text-choc-cream text-xs tracking-normal sm:tracking-wide py-2 px-3 sm:px-4 text-center border-b border-choc-gold/30 break-words">
-        Same-day delivery in Bangalore before 12 PM
-        <span className="hidden sm:inline"> &middot; Custom Cakes, Homemade Chocolates, Brownies &amp; Fudges &middot; WhatsApp: <span className="text-choc-gold-light font-medium">{siteConfig.phoneDisplay}</span></span>
+      <div
+        ref={topBarRef}
+        className="bg-choc-dark text-choc-cream text-xs tracking-normal sm:tracking-wide py-2 px-3 sm:px-4 text-center border-b border-choc-gold/30 break-words"
+      >
+        Custom Cakes, Homemade Chocolates, Brownies &amp; Fudges &middot; WhatsApp:{' '}
+        <span className="text-choc-gold-light font-medium">{siteConfig.phoneDisplay}</span>
       </div>
 
       <header
+        ref={headerRef}
         className={`sticky top-0 z-40 bg-choc-cream border-b border-choc-rich/15 transition-shadow duration-300 ${
           scrolled ? 'shadow-md' : ''
         }`}
@@ -77,7 +109,9 @@ export default function Header() {
             <button
               type="button"
               onClick={openDrawer}
-              className="inline-flex items-center justify-center gap-1 md:gap-2 min-w-[44px] min-h-[44px] px-2 md:px-4 py-2 rounded-sm bg-choc-dark text-choc-cream text-[15px] md:text-[18px] font-semibold tracking-wide uppercase hover:bg-choc-cocoa transition-colors"
+              className={`inline-flex items-center justify-center gap-1 md:gap-2 min-w-[44px] min-h-[44px] px-2 md:px-4 py-2 rounded-sm bg-choc-dark text-choc-cream text-[15px] md:text-[18px] font-semibold tracking-wide uppercase hover:bg-choc-cocoa transition-colors ${
+                cartBouncing ? 'cart-bounce' : ''
+              }`}
               aria-label={`Cart, ${totalCount} items`}
             >
               <ShoppingBag className="w-5 h-5 md:w-4 md:h-4 text-choc-gold-light shrink-0" />

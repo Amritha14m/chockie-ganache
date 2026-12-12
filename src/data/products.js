@@ -29,7 +29,7 @@ export const products = [
     tag: 'Bestseller',
     image: '/images/cake-chocochip-truffle.jpg',
     gallery: ['/images/cake-chocochip-truffle.jpg', '/images/cake-dark-ganache.jpg'],
-    shortDesc: 'Decadent chocolate truffle cake encrusted with choco chips and topped with handmade chocolate bars.',
+    shortDesc: 'Decadent chocolate truffle cake encrusted with choco chips and topped with homemade chocolate bars.',
     description: 'A celebration favourite coated in rich truffle ganache, finished with a generous border of milk and dark choco chips and crowned with artisanal chocolate bar squares and shards.',
     variants: ['500 g', '1 kg', '1.5 kg']
   },
@@ -102,7 +102,7 @@ export const products = [
     image: '/images/choc-white-stars.jpg',
     gallery: ['/images/choc-white-stars.jpg'],
     shortDesc: 'Creamy white chocolate stars infused with tangy-sweet blueberry bits.',
-    description: 'Part of our Fruit & Berry collection—creamy handmade chocolate stars speckled with real blueberry infusion for a balanced, refreshing bite.',
+    description: 'Part of our Fruit & Berry collection—creamy homemade chocolate stars speckled with real blueberry infusion for a balanced, refreshing bite.',
     variants: ['100 g']
   },
   {
@@ -172,7 +172,7 @@ export const products = [
     image: '/images/choc-fruit-nut.jpg',
     gallery: ['/images/choc-fruit-nut.jpg'],
     shortDesc: 'Rich chocolate blocks generously filled with plump golden raisins and roasted almonds.',
-    description: 'A timeless medley of sweet golden raisins and crunchy almonds folded into smooth handmade chocolate.',
+    description: 'A timeless medley of sweet golden raisins and crunchy almonds folded into smooth homemade chocolate.',
     variants: ['100 g']
   },
   {
@@ -228,7 +228,7 @@ export const products = [
     image: '/images/choc-milk-shells.jpg',
     gallery: ['/images/choc-milk-shells.jpg', '/images/choc-dark-molded.jpg', '/images/choc-white-molded-bowl.jpg'],
     shortDesc: 'Curated assortment of our homemade milk, dark, and white chocolates.',
-    description: 'Can’t pick just one? Enjoy our assorted collection bringing together milk, dark, and white handmade chocolates.',
+    description: 'Can’t pick just one? Enjoy our assorted collection bringing together milk, dark, and white homemade chocolates.',
     variants: ['100 g']
   },
 

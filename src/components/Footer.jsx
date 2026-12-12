@@ -34,7 +34,6 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm">
               <li><Link to="/" className="hover:text-choc-gold-light transition-colors">Home</Link></li>
               <li><Link to="/about" className="hover:text-choc-gold-light transition-colors">About Us</Link></li>
-              <li><Link to="/shop" className="hover:text-choc-gold-light transition-colors">Our Products</Link></li>
               <li><Link to="/cart" className="hover:text-choc-gold-light transition-colors">Shopping Cart</Link></li>
               <li><Link to="/contact" className="hover:text-choc-gold-light transition-colors">Contact &amp; Bulk Orders</Link></li>
             </ul>
@@ -46,7 +45,7 @@ export default function Footer() {
               <li><Link to="/cakes" className="hover:text-choc-gold-light transition-colors">Signature Cakes</Link></li>
               <li><Link to="/chocolates" className="hover:text-choc-gold-light transition-colors">Artisanal Chocolates</Link></li>
               <li><Link to="/brownies" className="hover:text-choc-gold-light transition-colors">Roasted Nut Brownies</Link></li>
-              <li><Link to="/shop?category=fudges" className="hover:text-choc-gold-light transition-colors">Chocolate Fudges</Link></li>
+              <li><Link to="/brownies?sub=fudges" className="hover:text-choc-gold-light transition-colors">Chocolate Fudges</Link></li>
             </ul>
           </div>
 

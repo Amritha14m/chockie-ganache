@@ -8,12 +8,12 @@ export default {
           dark: '#351A16',
           cocoa: '#4A241E',
           rich: '#633A2B',
-          cream: '#FFF8EF',
-          ivory: '#F7EFE4',
+          cream: 'var(--bg-cream)',
+          ivory: 'var(--bg-cream)',
           gold: '#C6A15B',
           'gold-light': '#DEC084',
-          'gold-dark': '#A6823F',
-          muted: '#6B534B'
+          'gold-dark': '#8A6320',
+          muted: '#5E463F'
         }
       },
       fontFamily: {

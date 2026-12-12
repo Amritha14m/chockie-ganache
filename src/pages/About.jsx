@@ -44,7 +44,7 @@ export default function About() {
               Whether you are gifting a box of Cranberry Chocolate or celebrating a milestone with a Dark Chocolate Ganache Cake, we strive to deliver a memorable experience in every bite.
             </p>
             <Link
-              to="/shop"
+              to="/chocolates"
               className="inline-block px-7 py-3 rounded-sm bg-choc-dark text-choc-cream text-xs font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
             >
               Explore Our Collection

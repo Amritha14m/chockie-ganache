@@ -22,8 +22,12 @@ export function buildWhatsAppOrderMessage(cartItems, customer) {
 
   lines.push(`Order Type: ${customer.orderType}`);
 
+  if (customer.deliveryAddress && customer.deliveryAddress.trim()) {
+    lines.push(`Delivery Address: ${customer.deliveryAddress.trim()}`);
+  }
+
   if (customer.preferredDate && customer.preferredDate.trim()) {
-    lines.push(`Preferred Date: ${customer.preferredDate.trim()}`);
+    lines.push(`Delivery / Pickup Date: ${customer.preferredDate.trim()}`);
   }
 
   lines.push('', 'ORDER DETAILS', '');
