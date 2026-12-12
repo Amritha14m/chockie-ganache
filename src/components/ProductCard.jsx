@@ -32,7 +32,7 @@ export default function ProductCard({ product, dark = false }) {
       >
         <img
           src={assetUrl(product.image)}
-          alt={product.name}
+          alt={product.imageAlt || product.name}
           loading="lazy"
           className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />

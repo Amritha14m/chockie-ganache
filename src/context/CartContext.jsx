@@ -44,6 +44,7 @@ export function CartProvider({ children }) {
           unit: product.unit,
           variant: chosenVariant,
           image: product.image,
+          imageAlt: product.imageAlt || product.name,
           qty: addQty
         }
       ];

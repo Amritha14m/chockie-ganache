@@ -4,6 +4,7 @@
 
 :root {
   --bg-cream: #FBF5EC;
+  --bg-cream-rgb: 251 245 236;
   --site-header-height: 122px;
   --text-xs: 0.9375rem;    /* 15px (small text, taglines, labels, captions) */
   --text-sm: 1.0625rem;    /* 17px mobile body/secondary text */

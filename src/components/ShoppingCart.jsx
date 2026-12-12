@@ -114,7 +114,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
           >
             <img
               src={assetUrl(item.image)}
-              alt={item.name}
+              alt={item.imageAlt || item.name}
               className="w-20 h-20 rounded-sm object-cover shrink-0 bg-choc-cream"
             />
             <div className="flex-1 min-w-0">
