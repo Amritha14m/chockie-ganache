@@ -38,14 +38,16 @@ describe('Header & Footer', () => {
     expect(screen.getByRole('button', { name: /Cart, 0 items/i })).toHaveTextContent('0');
   });
 
-  it('renders Hero with official chockieganache-hero.mp4 video filling tablet/desktop viewport and uncropped on mobile', () => {
+  it('renders Hero with official chockieganache-hero.mp4 video at 765px desktop, 560px tablet, and auto on mobile', () => {
     wrap(<Hero />);
     const video = screen.getByLabelText(/Chockie Ganache official hero banner video/i);
     const source = video.querySelector('source');
     expect(source).toHaveAttribute('src', '/videos/chockieganache-hero.mp4');
-    expect(video.className).toContain('hero-banner-video');
+    expect(video.parentElement.className).toContain('md:h-[560px]');
+    expect(video.parentElement.className).toContain('lg:h-[765px]');
     expect(video.className).toContain('w-full');
-    expect(video.className).toContain('h-auto');
+    expect(video.className).toContain('max-md:h-auto');
+    expect(video.className).toContain('md:h-full');
     expect(video.className).toContain('md:object-cover');
     expect(video.className).toContain('md:object-[center_bottom]');
   });

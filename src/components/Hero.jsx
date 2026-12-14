@@ -6,19 +6,21 @@ import { assetUrl } from '../utils/assetUrl';
 export default function Hero() {
   return (
     <section className="overflow-hidden">
-      {/* Full-Width Edge-to-Edge Hero Video (natural aspect on mobile, 100svh minus header on tablet/desktop) */}
-      <video
-        className="hero-banner-video w-full h-auto md:object-cover md:object-[center_bottom] block m-0 p-0 hero-video-fade"
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="metadata"
-        poster={assetUrl('/images/hero-pralines.jpg')}
-        aria-label="Chockie Ganache official hero banner video"
-      >
-        <source src={assetUrl('/videos/chockieganache-hero.mp4')} type="video/mp4" />
-      </video>
+      {/* Full-Width Edge-to-Edge Hero Video (auto on mobile, 560px tablet, 765px desktop) */}
+      <div className="w-full md:h-[560px] lg:h-[765px] overflow-hidden">
+        <video
+          className="w-full max-md:h-auto md:h-full md:object-cover md:object-[center_bottom] block m-0 p-0 hero-video-fade"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          poster={assetUrl('/images/hero-pralines.jpg')}
+          aria-label="Chockie Ganache official hero banner video"
+        >
+          <source src={assetUrl('/videos/chockieganache-hero.mp4')} type="video/mp4" />
+        </video>
+      </div>
 
       {/* Dedicated Non-Obstructive Hero Headline & CTA Band */}
       <div className="border-t border-choc-gold/25 bg-choc-dark text-choc-cream">
