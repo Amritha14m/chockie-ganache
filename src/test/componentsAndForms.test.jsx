@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { CartProvider } from '../context/CartContext';
 import Header from '../components/Header';
@@ -92,6 +92,63 @@ describe('Header & Footer', () => {
     expect(pauseBtn).toHaveAttribute('aria-pressed', 'false');
     fireEvent.click(pauseBtn);
     expect(screen.getByRole('button', { name: /Play slideshow/i })).toHaveAttribute('aria-pressed', 'true');
+
+    // WhatsApp CTA buttons with slide-specific encoded messages
+    const cakesWa = screen.getByRole('link', { name: /Order cakes on WhatsApp \(opens in a new tab\)/i, hidden: true });
+    expect(cakesWa).toHaveAttribute(
+      'href',
+      `https://wa.me/919035405857?text=${encodeURIComponent('Hi Chockie Ganache, I would like to order cakes.')}`
+    );
+    expect(cakesWa).toHaveAttribute('target', '_blank');
+    expect(cakesWa).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const browniesWa = screen.getByRole('link', { name: /Order brownies on WhatsApp \(opens in a new tab\)/i, hidden: true });
+    expect(browniesWa).toHaveAttribute(
+      'href',
+      `https://wa.me/919035405857?text=${encodeURIComponent('Hi Chockie Ganache, I would like to order brownies.')}`
+    );
+
+    const chocsWa = screen.getByRole('link', { name: /Order chocolates on WhatsApp \(opens in a new tab\)/i, hidden: true });
+    expect(chocsWa).toHaveAttribute(
+      'href',
+      `https://wa.me/919035405857?text=${encodeURIComponent('Hi Chockie Ganache, I would like to order chocolates.')}`
+    );
+  });
+
+  it('auto-advances Hero carousel every 6 seconds and resets timer on manual interaction', () => {
+    vi.useFakeTimers();
+    try {
+      wrap(<Hero />);
+      const slides = screen.getAllByRole('group', { hidden: true });
+      expect(slides[0]).toHaveAttribute('aria-hidden', 'false');
+
+      // Advance 6s -> moves to slide 2
+      act(() => {
+        vi.advanceTimersByTime(6000);
+      });
+      expect(slides[1]).toHaveAttribute('aria-hidden', 'false');
+
+      // Advance 4s, then manually click dot 1 -> should reset 6s timer
+      act(() => {
+        vi.advanceTimersByTime(4000);
+      });
+      fireEvent.click(screen.getByRole('button', { name: 'Go to slide 1' }));
+      expect(slides[0]).toHaveAttribute('aria-hidden', 'false');
+
+      // After 3s more, should STILL be on slide 1 (because timer restarted on click)
+      act(() => {
+        vi.advanceTimersByTime(3000);
+      });
+      expect(slides[0]).toHaveAttribute('aria-hidden', 'false');
+
+      // After remaining 3s (6s total since click), advances to slide 2
+      act(() => {
+        vi.advanceTimersByTime(3000);
+      });
+      expect(slides[1]).toHaveAttribute('aria-hidden', 'false');
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('omits enquiry form from Home page and includes it with map on Contact page', () => {
