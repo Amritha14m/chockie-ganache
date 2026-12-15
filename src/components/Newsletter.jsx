@@ -33,7 +33,7 @@ export default function Newsletter() {
   return (
     <section className="py-14 bg-choc-cream">
       <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
-        <div className="bg-choc-cocoa border border-choc-gold/40 rounded-md p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center text-choc-cream">
+        <div className="bg-choc-cocoa border border-choc-gold/40 rounded-card p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-2 gap-8 items-center text-choc-cream">
           <div>
             <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-light mb-2">
               Stay Connected
@@ -55,12 +55,12 @@ export default function Newsletter() {
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address"
                 aria-label="Email address"
-                className="flex-1 px-4 py-3 rounded bg-choc-cream/10 border border-choc-gold/40 text-sm text-choc-cream placeholder:text-choc-cream/55 focus:outline-none focus:border-choc-gold"
+                className="flex-1 px-4 py-3 rounded-control bg-choc-cream/10 border border-choc-gold/40 text-sm text-choc-cream placeholder:text-choc-cream/55 focus:outline-none focus:border-choc-gold"
               />
               <button
                 type="submit"
                 disabled={loading}
-                className="px-6 py-3 rounded bg-choc-gold text-choc-dark text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-gold-light transition-colors disabled:opacity-60"
+                className="px-6 py-3 rounded-control bg-choc-gold text-choc-dark text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-gold-light transition-colors disabled:opacity-60"
               >
                 {loading ? 'Joining...' : 'Subscribe'}
               </button>

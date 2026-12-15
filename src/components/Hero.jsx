@@ -237,7 +237,7 @@ export default function Hero() {
                       <Link
                         to={slide.ctaTo}
                         tabIndex={isActive ? undefined : -1}
-                        className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-sm bg-choc-gold text-choc-dark text-[17px] sm:text-[18px] font-semibold tracking-wider uppercase hover:bg-choc-gold-light transition-colors duration-300 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold focus-visible:ring-offset-2 focus-visible:ring-offset-choc-dark"
+                        className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-control bg-choc-gold text-choc-dark text-[17px] sm:text-[18px] font-semibold tracking-wider uppercase hover:bg-choc-gold-light transition-colors duration-300 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold focus-visible:ring-offset-2 focus-visible:ring-offset-choc-dark"
                       >
                         {slide.ctaLabel}
                       </Link>
@@ -247,7 +247,7 @@ export default function Hero() {
                         rel="noopener noreferrer"
                         aria-label={slide.waAriaLabel}
                         tabIndex={isActive ? undefined : -1}
-                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-sm border border-choc-cream/85 bg-choc-dark/55 text-choc-cream text-[17px] sm:text-[18px] font-semibold tracking-wider uppercase hover:bg-[#25D366]/25 hover:border-[#25D366] transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold focus-visible:ring-offset-2 focus-visible:ring-offset-choc-dark"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-3 rounded-control border border-choc-cream/85 bg-choc-dark/55 text-choc-cream text-[17px] sm:text-[18px] font-semibold tracking-wider uppercase hover:bg-[#25D366]/25 hover:border-[#25D366] transition-colors duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold focus-visible:ring-offset-2 focus-visible:ring-offset-choc-dark"
                       >
                         <svg viewBox="0 0 32 32" className="w-5 h-5 fill-current text-[#25D366] shrink-0" aria-hidden="true">
                           <path d="M16.04 3C8.86 3 3.04 8.82 3.04 16c0 2.29.6 4.53 1.74 6.5L3 29l6.67-1.75A12.94 12.94 0 0 0 16.04 29c7.18 0 13-5.82 13-13s-5.82-13-13-13zm7.58 18.42c-.32.9-1.85 1.72-2.56 1.83-.66.1-1.5.14-2.42-.15-.56-.18-1.28-.42-2.2-.82-3.87-1.67-6.4-5.58-6.6-5.84-.19-.26-1.58-2.1-1.58-4.01s1-2.85 1.36-3.24c.36-.39.78-.49 1.04-.49.26 0 .52 0 .75.01.24.01.56-.09.88.67.32.78 1.1 2.69 1.2 2.89.1.2.16.43.03.69-.13.26-.19.43-.39.66-.19.23-.41.52-.58.7-.19.19-.4.4-.17.78.23.39 1.01 1.67 2.17 2.71 1.49 1.33 2.75 1.74 3.14 1.94.39.2.62.17.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.32.88-.19.36.13 2.28 1.07 2.67 1.27.39.19.65.29.75.45.1.16.1.94-.22 1.84z" />

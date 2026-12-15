@@ -100,7 +100,7 @@ export default function ContactForm({ title = 'Send an Enquiry' }) {
   );
 
   return (
-    <div className="bg-white border border-choc-rich/15 rounded-lg p-6 sm:p-8 shadow-sm">
+    <div className="bg-white border border-choc-rich/15 rounded-card p-6 sm:p-8 shadow-sm">
       <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-1">
         Contact &amp; Bulk Orders
       </span>
@@ -132,7 +132,7 @@ export default function ContactForm({ title = 'Send an Enquiry' }) {
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
               placeholder="Your full name"
-              className="w-full px-3.5 py-2.5 text-sm rounded border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+              className="w-full px-3.5 py-2.5 text-sm rounded-control border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
             />
           </div>
 
@@ -144,7 +144,7 @@ export default function ContactForm({ title = 'Send an Enquiry' }) {
               value={form.phone}
               onChange={(e) => setForm({ ...form, phone: e.target.value })}
               placeholder="+91 9XXXXXXXXX"
-              className="w-full px-3.5 py-2.5 text-sm rounded border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+              className="w-full px-3.5 py-2.5 text-sm rounded-control border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
             />
           </div>
         </div>
@@ -158,7 +158,7 @@ export default function ContactForm({ title = 'Send an Enquiry' }) {
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
               placeholder="you@example.com"
-              className="w-full px-3.5 py-2.5 text-sm rounded border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+              className="w-full px-3.5 py-2.5 text-sm rounded-control border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
             />
           </div>
 
@@ -167,7 +167,7 @@ export default function ContactForm({ title = 'Send an Enquiry' }) {
             <select
               value={form.type}
               onChange={(e) => setForm({ ...form, type: e.target.value })}
-              className="w-full px-3.5 py-2.5 text-sm rounded border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
+              className="w-full px-3.5 py-2.5 text-sm rounded-control border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:border-choc-gold-dark"
             >
               {ENQUIRY_TYPES.map((t) => (
                 <option key={t} value={t}>{t}</option>

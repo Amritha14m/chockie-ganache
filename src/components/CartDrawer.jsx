@@ -17,7 +17,7 @@ export default function CartDrawer() {
         aria-hidden="true"
       />
       <aside
-        className="drawer-slide-in relative z-10 w-full max-w-md bg-choc-cream h-full flex flex-col shadow-2xl"
+        className="drawer-slide-in relative z-10 w-full max-w-md bg-choc-cream h-full flex flex-col shadow-2xl sm:rounded-l-card overflow-hidden"
         aria-label="Shopping Cart Drawer"
       >
         <div className="px-5 py-4 bg-white border-b border-choc-rich/15 flex items-center justify-between">

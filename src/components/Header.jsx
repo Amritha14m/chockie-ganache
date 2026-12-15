@@ -109,14 +109,14 @@ export default function Header() {
             <button
               type="button"
               onClick={openDrawer}
-              className={`inline-flex items-center justify-center gap-1 md:gap-2 min-w-[44px] min-h-[44px] px-2 md:px-4 py-2 rounded-sm bg-choc-dark text-choc-cream text-[15px] md:text-[18px] font-semibold tracking-wide uppercase hover:bg-choc-cocoa transition-colors ${
+              className={`inline-flex items-center justify-center gap-1 md:gap-2 min-w-[44px] min-h-[44px] px-2 md:px-4 py-2 rounded-control bg-choc-dark text-choc-cream text-[15px] md:text-[18px] font-semibold tracking-wide uppercase hover:bg-choc-cocoa transition-colors ${
                 cartBouncing ? 'cart-bounce' : ''
               }`}
               aria-label={`Cart, ${totalCount} items`}
             >
               <ShoppingBag className="w-5 h-5 md:w-4 md:h-4 text-choc-gold-light shrink-0" />
               <span className="hidden md:inline">Cart</span>
-              <span className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-choc-gold text-choc-dark text-xs font-bold">
+              <span className="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-pill bg-choc-gold text-choc-dark text-xs font-bold">
                 {totalCount}
               </span>
             </button>
@@ -165,7 +165,7 @@ export default function Header() {
       {toastMessage && (
         <div
           role="status"
-          className="fixed top-24 right-4 z-50 max-w-sm bg-choc-dark text-choc-cream border border-choc-gold/60 rounded-sm shadow-xl px-4 py-3 flex items-center gap-3 transition-all duration-300"
+          className="fixed top-24 right-4 z-50 max-w-sm bg-choc-dark text-choc-cream border border-choc-gold/60 rounded-card shadow-xl px-4 py-3 flex items-center gap-3 transition-all duration-300"
         >
           <CheckCircle2 className="w-5 h-5 text-choc-gold-light shrink-0" />
           <p className="text-xs leading-snug flex-1">{toastMessage}</p>

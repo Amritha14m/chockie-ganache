@@ -20,6 +20,11 @@ export default {
         display: ['Montserrat', 'sans-serif'],
         sans: ['"Segoe UI"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
       },
+      borderRadius: {
+        card: 'var(--radius-card)',
+        control: 'var(--radius-control)',
+        pill: 'var(--radius-pill)'
+      },
       fontSize: {
         xs: ['var(--text-xs)', { lineHeight: '1.5' }],
         sm: ['var(--text-sm)', { lineHeight: '1.6' }],

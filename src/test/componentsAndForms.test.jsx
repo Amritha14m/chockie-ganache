@@ -8,6 +8,10 @@ import Footer from '../components/Footer';
 import Hero from '../components/Hero';
 import Home from '../pages/Home';
 import Contact from '../pages/Contact';
+import TermsAndConditions from '../pages/TermsAndConditions';
+import PrivacyPolicy from '../pages/PrivacyPolicy';
+import ReturnAndRefundPolicy from '../pages/ReturnAndRefundPolicy';
+import ShippingPolicy from '../pages/ShippingPolicy';
 import Chocolates from '../pages/Chocolates';
 import ProductCard from '../components/ProductCard';
 import WhatsAppFloat from '../components/WhatsAppFloat';
@@ -279,5 +283,43 @@ describe('ContactForm Validation & Submission', () => {
     });
 
     fetchMock.mockRestore();
+  });
+});
+
+describe('Policy Pages & Footer Links', () => {
+  it('renders Footer with Policies column and aria-current="page" on active policy link', () => {
+    render(
+      <MemoryRouter initialEntries={['/shipping-policy']}>
+        <CartProvider>
+          <Footer />
+        </CartProvider>
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { name: 'Policies' })).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Terms and Conditions' })[0]).toHaveAttribute('href', '/terms-and-conditions');
+    expect(screen.getAllByRole('link', { name: 'Privacy Policy' })[0]).toHaveAttribute('href', '/privacy-policy');
+    expect(screen.getByRole('link', { name: 'Return and Refund Policy' })).toHaveAttribute('href', '/return-and-refund-policy');
+    const shippingLink = screen.getByRole('link', { name: 'Shipping Policy' });
+    expect(shippingLink).toHaveAttribute('href', '/shipping-policy');
+    expect(shippingLink).toHaveAttribute('aria-current', 'page');
+  });
+
+  it('renders all 4 policy pages with single h1, effective date, and unique document title', () => {
+    const cases = [
+      { Component: TermsAndConditions, title: 'Terms and Conditions' },
+      { Component: PrivacyPolicy, title: 'Privacy Policy' },
+      { Component: ReturnAndRefundPolicy, title: 'Return and Refund Policy' },
+      { Component: ShippingPolicy, title: 'Shipping Policy' }
+    ];
+
+    for (const { Component, title } of cases) {
+      const { unmount } = wrap(<Component />);
+      const h1s = screen.getAllByRole('heading', { level: 1 });
+      expect(h1s).toHaveLength(1);
+      expect(h1s[0]).toHaveTextContent(title);
+      expect(document.title).toBe(`${title} | Chockie Ganache`);
+      expect(screen.getAllByText(/15 December 2026/).length).toBeGreaterThan(0);
+      unmount();
+    }
   });
 });

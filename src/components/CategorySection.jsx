@@ -24,7 +24,7 @@ export default function CategorySection() {
             <Link
               key={cat.id}
               to={cat.slug}
-              className="group relative aspect-[3/4] rounded-md overflow-hidden flex items-end shadow-md"
+              className="group relative aspect-[3/4] rounded-card overflow-hidden flex items-end shadow-md"
             >
               <img
                 src={assetUrl(cat.image)}

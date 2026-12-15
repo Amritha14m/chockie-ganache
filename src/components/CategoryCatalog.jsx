@@ -74,7 +74,7 @@ export default function CategoryCatalog({
               type="button"
               onClick={() => handleSelect(c.id)}
               aria-pressed={active}
-              className={`w-full min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-3 text-sm rounded-sm transition-all duration-200 text-left ${
+              className={`w-full min-h-[44px] flex items-center justify-between gap-2 px-3.5 py-3 text-sm rounded-control transition-all duration-200 text-left ${
                 active
                   ? 'bg-choc-dark text-choc-gold-light font-semibold'
                   : 'text-choc-dark hover:bg-white hover:text-choc-gold-dark'
@@ -82,7 +82,7 @@ export default function CategoryCatalog({
             >
               <span className="break-words">{c.label}</span>
               <span
-                className={`text-xs px-2 py-0.5 rounded-sm shrink-0 ${
+                className={`text-xs px-2 py-0.5 rounded-pill shrink-0 ${
                   active ? 'bg-choc-gold text-choc-dark font-bold' : 'text-choc-muted'
                 }`}
               >
@@ -100,7 +100,7 @@ export default function CategoryCatalog({
       {/* Desktop Left Category Sidebar */}
       <aside
         aria-label="Category Filter"
-        className="hidden lg:block bg-choc-ivory border border-choc-rich/15 rounded-md p-5 sticky top-24 shadow-sm"
+        className="hidden lg:block bg-choc-ivory border border-choc-rich/15 rounded-card p-5 sticky top-24 shadow-sm"
       >
         <h2 className="font-display text-base font-semibold text-choc-dark uppercase tracking-wider mb-3 pb-2 border-b border-choc-rich/15">
           Categories
@@ -116,7 +116,7 @@ export default function CategoryCatalog({
             type="button"
             onClick={() => setMobileFilterOpen((v) => !v)}
             aria-expanded={mobileFilterOpen}
-            className="w-full min-h-[44px] inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-sm bg-choc-dark text-choc-cream text-sm font-semibold uppercase tracking-wider"
+            className="w-full min-h-[44px] inline-flex items-center justify-between gap-2 px-4 py-2.5 rounded-control bg-choc-dark text-choc-cream text-sm font-semibold uppercase tracking-wider"
           >
             <span className="inline-flex items-center gap-2">
               <SlidersHorizontal className="w-4 h-4 text-choc-gold-light" />
@@ -130,7 +130,7 @@ export default function CategoryCatalog({
           </button>
 
           {mobileFilterOpen && (
-            <div className="mt-2 bg-white border border-choc-rich/15 rounded-md p-3 shadow-sm">
+            <div className="mt-2 bg-white border border-choc-rich/15 rounded-card p-3 shadow-sm">
               <SidebarList />
             </div>
           )}
@@ -149,13 +149,13 @@ export default function CategoryCatalog({
               onChange={(e) => setSearch(e.target.value)}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
-              className="w-full sm:w-56 min-h-[44px] px-3.5 py-2 text-xs rounded-sm border border-choc-rich/20 bg-white focus:outline-none focus:border-choc-gold-dark"
+              className="w-full sm:w-56 min-h-[44px] px-3.5 py-2 text-xs rounded-control border border-choc-rich/20 bg-white focus:outline-none focus:border-choc-gold-dark"
             />
             <select
               value={sort}
               onChange={(e) => setSort(e.target.value)}
               aria-label="Sort products"
-              className="min-h-[44px] px-3.5 py-2 text-xs rounded-sm border border-choc-rich/20 bg-white focus:outline-none focus:border-choc-gold-dark"
+              className="min-h-[44px] px-3.5 py-2 text-xs rounded-control border border-choc-rich/20 bg-white focus:outline-none focus:border-choc-gold-dark"
             >
               <option value="featured">Featured</option>
               <option value="name-asc">Name: A–Z</option>

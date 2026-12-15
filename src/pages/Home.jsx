@@ -55,7 +55,7 @@ export default function Home() {
       {/* Brand Introduction */}
       <section className="py-14 lg:py-16 bg-choc-cream">
         <RevealSection className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-          <div className="rounded-md overflow-hidden shadow-lg aspect-[4/3]">
+          <div className="rounded-card overflow-hidden shadow-lg aspect-[4/3]">
             <img
               src={assetUrl('/images/chocolates-fudge.jpg')}
               alt="Homemade Chockie Ganache chocolates served in a cup"
@@ -79,7 +79,7 @@ export default function Home() {
             </p>
             <Link
               to="/about"
-              className="inline-block px-7 py-3 rounded-sm bg-choc-dark text-choc-cream text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
+              className="inline-block px-7 py-3 rounded-control bg-choc-dark text-choc-cream text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
             >
               Discover Our Story
             </Link>
@@ -106,7 +106,7 @@ export default function Home() {
             </div>
             <Link
               to="/cakes"
-              className="px-6 py-2.5 rounded-sm border border-choc-dark text-choc-dark text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-dark hover:text-choc-cream transition-colors"
+              className="px-6 py-2.5 rounded-control border border-choc-dark text-choc-dark text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-dark hover:text-choc-cream transition-colors"
             >
               View All Cakes
             </Link>
@@ -135,7 +135,7 @@ export default function Home() {
             </div>
             <Link
               to="/chocolates"
-              className="px-6 py-2.5 rounded-sm bg-choc-gold text-choc-dark text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-gold-light transition-colors"
+              className="px-6 py-2.5 rounded-control bg-choc-gold text-choc-dark text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-gold-light transition-colors"
             >
               Explore All Chocolates
             </Link>
@@ -150,7 +150,7 @@ export default function Home() {
       {/* Brownies & Fudges Feature */}
       <section className="py-14 lg:py-16 bg-choc-cream">
         <RevealSection className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-stretch">
-          <div className="relative w-full h-[320px] lg:h-auto rounded-md overflow-hidden shadow-md">
+          <div className="relative w-full h-[320px] lg:h-auto rounded-card overflow-hidden shadow-md">
             <img
               src={assetUrl('/images/brownie-almond.jpg')}
               alt="Stacked almond-topped Chockie Ganache chocolate brownies"
@@ -175,13 +175,13 @@ export default function Home() {
             <div className="flex flex-wrap gap-3">
               <Link
                 to="/brownies"
-                className="px-6 py-3 rounded-sm bg-choc-dark text-choc-cream text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
+                className="px-6 py-3 rounded-control bg-choc-dark text-choc-cream text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
               >
                 Explore Brownies
               </Link>
               <Link
                 to="/chocolates"
-                className="px-6 py-3 rounded-sm border border-choc-dark text-choc-dark text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-dark hover:text-choc-cream transition-colors"
+                className="px-6 py-3 rounded-control border border-choc-dark text-choc-dark text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-dark hover:text-choc-cream transition-colors"
               >
                 Explore Fudges
               </Link>
@@ -207,7 +207,7 @@ export default function Home() {
             </div>
             <Link
               to="/contact"
-              className="px-4 sm:px-6 py-2.5 rounded-sm border border-choc-dark text-choc-dark text-[16px] sm:text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-dark hover:text-choc-cream transition-colors text-center break-words max-w-full"
+              className="px-4 sm:px-6 py-2.5 rounded-control border border-choc-dark text-choc-dark text-[16px] sm:text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-dark hover:text-choc-cream transition-colors text-center break-words max-w-full"
             >
               Enquire for Bulk &amp; Custom Orders
             </Link>
@@ -219,7 +219,7 @@ export default function Home() {
               { img: '/images/choc-white-molded-tray.jpg', title: 'Weddings & Festivals', desc: 'Elegant floral and heart-molded chocolates curated for festive hampers and wedding favours.' },
               { img: '/images/brownie-assorted-packs.jpg', title: 'Corporate Gifting', desc: 'Individually sealed brownie and chocolate packs with custom box options upon request.' }
             ].map((o) => (
-              <div key={o.title} className="group relative aspect-[4/3] rounded-md overflow-hidden flex items-end">
+              <div key={o.title} className="group relative aspect-[4/3] rounded-card overflow-hidden flex items-end">
                 <img
                   src={assetUrl(o.img)}
                   alt={o.title}
@@ -260,7 +260,7 @@ export default function Home() {
           </p>
           <Link
             to="/chocolates"
-            className="inline-block px-7 py-3.5 rounded-sm bg-choc-gold text-choc-dark text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-gold-light transition-colors"
+            className="inline-block px-7 py-3.5 rounded-control bg-choc-gold text-choc-dark text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-gold-light transition-colors"
           >
             Explore the Full Catalogue
           </Link>

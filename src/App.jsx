@@ -16,7 +16,9 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import Cart from './pages/Cart';
 import PrivacyPolicy from './pages/PrivacyPolicy';
-import Terms from './pages/Terms';
+import TermsAndConditions from './pages/TermsAndConditions';
+import ReturnAndRefundPolicy from './pages/ReturnAndRefundPolicy';
+import ShippingPolicy from './pages/ShippingPolicy';
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -32,8 +34,11 @@ function AnimatedRoutes() {
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/cart" element={<Cart />} />
+        <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-        <Route path="/terms" element={<Terms />} />
+        <Route path="/return-and-refund-policy" element={<ReturnAndRefundPolicy />} />
+        <Route path="/shipping-policy" element={<ShippingPolicy />} />
+        <Route path="/terms" element={<Navigate to="/terms-and-conditions" replace />} />
         <Route path="*" element={<Home />} />
       </Routes>
     </div>

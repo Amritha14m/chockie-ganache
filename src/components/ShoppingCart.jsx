@@ -84,7 +84,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
         <Link
           to="/chocolates"
           onClick={onCloseDrawer}
-          className="inline-block px-6 py-3 rounded-sm bg-choc-dark text-choc-cream text-base font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
+          className="inline-block px-6 py-3 rounded-control bg-choc-dark text-choc-cream text-base font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
         >
           Browse Chocolates
         </Link>
@@ -112,9 +112,9 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
         {cartItems.map((item, idx) => (
           <div
             key={item.id}
-            className="flex gap-4 p-4 bg-white rounded-md border border-choc-rich/15 shadow-sm transition-all duration-200"
+            className="flex gap-4 p-4 bg-white rounded-card border border-choc-rich/15 shadow-sm transition-all duration-200"
           >
-            <div className="w-20 h-20 rounded-sm overflow-hidden shrink-0 bg-choc-cream">
+            <div className="w-20 h-20 rounded-control overflow-hidden shrink-0 bg-choc-cream">
               {item.image ? (
                 <img
                   src={assetUrl(item.image)}
@@ -146,7 +146,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
               </div>
 
               <div className="mt-3 flex items-center justify-between gap-3">
-                <div className="inline-flex items-center border border-choc-rich/20 rounded-sm bg-choc-cream/50">
+                <div className="inline-flex items-center border border-choc-rich/20 rounded-control bg-choc-cream/50">
                   <button
                     type="button"
                     onClick={() => updateQty(idx, -1)}
@@ -174,7 +174,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
           </div>
         ))}
 
-        <div className="flex items-center justify-between p-4 bg-white rounded-md border border-choc-gold/40">
+        <div className="flex items-center justify-between p-4 bg-white rounded-card border border-choc-gold/40">
           <span className="font-display text-base font-semibold text-choc-dark">
             Estimated total
           </span>
@@ -190,7 +190,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
         noValidate
         className={`${
           compact ? '' : 'lg:col-span-5'
-        } bg-white p-5 sm:p-6 rounded-md border border-choc-rich/15 shadow-sm space-y-4`}
+        } bg-white p-5 sm:p-6 rounded-card border border-choc-rich/15 shadow-sm space-y-4`}
       >
         <h3 className="font-display text-lg font-semibold text-choc-dark border-b border-choc-rich/10 pb-2">
           Customer Order Details
@@ -207,7 +207,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
             value={customer.name}
             onChange={(e) => setCustomer({ ...customer, name: e.target.value })}
             placeholder="Your full name"
-            className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
+            className="w-full px-3 py-2 text-sm rounded-control border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
           />
         </div>
 
@@ -222,7 +222,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
             value={customer.phone}
             onChange={(e) => setCustomer({ ...customer, phone: e.target.value })}
             placeholder="10-digit mobile / WhatsApp number"
-            className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
+            className="w-full px-3 py-2 text-sm rounded-control border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
           />
         </div>
 
@@ -237,7 +237,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
             value={customer.deliveryAddress}
             onChange={(e) => setCustomer({ ...customer, deliveryAddress: e.target.value })}
             placeholder="House/Flat no., street, area, landmark, Bangalore PIN..."
-            className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
+            className="w-full px-3 py-2 text-sm rounded-control border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
           />
         </div>
 
@@ -250,7 +250,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
               id="cart-order-type"
               value={customer.orderType}
               onChange={(e) => setCustomer({ ...customer, orderType: e.target.value })}
-              className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
+              className="w-full px-3 py-2 text-sm rounded-control border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
             >
               <option value="Delivery">Delivery</option>
               <option value="Pickup">Pickup (Bangalore)</option>
@@ -267,7 +267,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
               min={tomorrowIst}
               value={customer.preferredDate}
               onChange={(e) => setCustomer({ ...customer, preferredDate: e.target.value })}
-              className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
+              className="w-full px-3 py-2 text-sm rounded-control border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
             />
           </div>
         </div>
@@ -282,7 +282,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
             value={customer.notes}
             onChange={(e) => setCustomer({ ...customer, notes: e.target.value })}
             placeholder="Cake message, flavour notes, or special instructions..."
-            className="w-full px-3 py-2 text-sm rounded-sm border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
+            className="w-full px-3 py-2 text-sm rounded-control border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
           />
         </div>
 
@@ -298,9 +298,29 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
           </p>
         )}
 
+        <p className="text-xs text-choc-muted leading-relaxed">
+          By placing an order you agree to our{' '}
+          <Link
+            to="/terms-and-conditions"
+            onClick={onCloseDrawer}
+            className="text-choc-dark underline hover:text-choc-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold rounded-control"
+          >
+            Terms and Conditions
+          </Link>{' '}
+          and{' '}
+          <Link
+            to="/privacy-policy"
+            onClick={onCloseDrawer}
+            className="text-choc-dark underline hover:text-choc-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold rounded-control"
+          >
+            Privacy Policy
+          </Link>
+          .
+        </p>
+
         <button
           type="submit"
-          className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-[#25D366] text-white text-base font-semibold uppercase tracking-wider hover:bg-[#20bd5a] transition-colors shadow-md"
+          className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-control bg-[#25D366] text-white text-base font-semibold uppercase tracking-wider hover:bg-[#20bd5a] transition-colors shadow-md"
         >
           <MessageSquare className="w-4 h-4" />
           Proceed to WhatsApp Order

@@ -89,7 +89,7 @@ export default function ProductDetails() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
             {/* Gallery */}
             <div>
-              <div className="rounded-md overflow-hidden border border-choc-rich/15 bg-white aspect-[4/3]">
+              <div className="rounded-card overflow-hidden border border-choc-rich/15 bg-white aspect-[4/3]">
                 {activeImg ? (
                   <img
                     src={assetUrl(activeImg)}
@@ -141,7 +141,7 @@ export default function ProductDetails() {
                 <span className="text-xs font-semibold uppercase tracking-wider text-choc-dark">
                   Quantity
                 </span>
-                <div className="inline-flex items-center border border-choc-rich/20 rounded-sm bg-white">
+                <div className="inline-flex items-center border border-choc-rich/20 rounded-control bg-white">
                   <button
                     type="button"
                     onClick={() => setQty((q) => Math.max(1, q - 1))}
@@ -166,7 +166,7 @@ export default function ProductDetails() {
                 <button
                   type="button"
                   onClick={() => addToCart(product, qty)}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[44px] rounded-sm bg-choc-gold text-choc-dark text-base font-semibold uppercase tracking-wider hover:bg-choc-gold-light transition-colors shadow-md"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[44px] rounded-control bg-choc-gold text-choc-dark text-base font-semibold uppercase tracking-wider hover:bg-choc-gold-light transition-colors shadow-md"
                 >
                   <ShoppingBag className="w-4 h-4" />
                   Add to Cart
@@ -175,7 +175,7 @@ export default function ProductDetails() {
                   href={directWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 min-h-[44px] rounded-sm bg-choc-dark text-choc-cream text-base font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 min-h-[44px] rounded-control bg-choc-dark text-choc-cream text-base font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
                 >
                   <MessageSquare className="w-4 h-4" />
                   Enquire on WhatsApp
