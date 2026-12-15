@@ -38,27 +38,53 @@ describe('Header & Footer', () => {
     expect(screen.getByRole('button', { name: /Cart, 0 items/i })).toHaveTextContent('0');
   });
 
-  it('renders Hero with responsive picture banner capped at 765px max-height', () => {
+  it('renders 3-slide Hero carousel with accessible controls, priority/lazy images, and pause/play', () => {
     wrap(<Hero />);
-    const img = screen.getByAltText(/Homemade cakes, brownies and chocolates from Chockie Ganache/i);
-    expect(img).toHaveAttribute('src', '/images/hero-banner-mobile.jpg');
-    expect(img).toHaveAttribute('loading', 'eager');
-    expect(img).toHaveAttribute('fetchpriority', 'high');
-    expect(img.className).toContain('w-full');
-    expect(img.className).toContain('h-auto');
-    expect(img.className).toContain('md:max-h-[765px]');
-    expect(img.className).toContain('md:object-cover');
-    expect(img.className).toContain('md:object-[center_bottom]');
+    const carousel = screen.getByRole('region', { name: /Chockie Ganache featured collections/i });
+    expect(carousel).toHaveAttribute('aria-roledescription', 'carousel');
 
-    const picture = img.closest('picture');
-    const sources = Array.from(picture.querySelectorAll('source'));
-    expect(sources[0]).toHaveAttribute('media', '(min-width: 768px)');
-    expect(sources[0]).toHaveAttribute('srcset', '/images/hero-banner-desktop.jpg');
-    expect(sources[1]).toHaveAttribute('media', '(max-width: 767px)');
-    expect(sources[1]).toHaveAttribute('srcset', '/images/hero-banner-mobile.jpg');
+    const slides = screen.getAllByRole('group', { hidden: true });
+    expect(slides).toHaveLength(3);
+    expect(slides[0]).toHaveAttribute('aria-label', '1 of 3');
+    expect(slides[1]).toHaveAttribute('aria-label', '2 of 3');
+    expect(slides[2]).toHaveAttribute('aria-label', '3 of 3');
 
-    const wrapper = picture.parentElement;
-    expect(wrapper.className).toContain('md:max-h-[765px]');
+    // First slide uses h1, others use h2
+    expect(screen.getByRole('heading', { level: 1, name: /Cakes for every celebration/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /Fudgy, rich, homemade brownies/i, hidden: true })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: /Homemade chocolates, made to melt/i, hidden: true })).toBeInTheDocument();
+
+    // First image eager+high priority, others lazy
+    const imgs = carousel.querySelectorAll('img');
+    expect(imgs[0]).toHaveAttribute('src', '/images/slide-cakes.jpg');
+    expect(imgs[0]).toHaveAttribute('loading', 'eager');
+    expect(imgs[0]).toHaveAttribute('fetchpriority', 'high');
+    expect(imgs[1]).toHaveAttribute('src', '/images/slide-brownies.jpg');
+    expect(imgs[1]).toHaveAttribute('loading', 'lazy');
+    expect(imgs[2]).toHaveAttribute('src', '/images/slide-chocolates.jpg');
+    expect(imgs[2]).toHaveAttribute('loading', 'lazy');
+
+    // Next / Previous / Dot navigation & looping
+    const nextButtons = screen.getAllByRole('button', { name: /Next slide/i });
+    fireEvent.click(nextButtons[0]);
+    expect(slides[1]).toHaveAttribute('aria-hidden', 'false');
+    expect(slides[0]).toHaveAttribute('aria-hidden', 'true');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Go to slide 3' }));
+    expect(slides[2]).toHaveAttribute('aria-hidden', 'false');
+
+    fireEvent.click(nextButtons[0]);
+    expect(slides[0]).toHaveAttribute('aria-hidden', 'false'); // Loops back to slide 1
+
+    const prevButtons = screen.getAllByRole('button', { name: /Previous slide/i });
+    fireEvent.click(prevButtons[0]);
+    expect(slides[2]).toHaveAttribute('aria-hidden', 'false'); // Loops backward to slide 3
+
+    // Pause / Play button
+    const pauseBtn = screen.getByRole('button', { name: /Pause slideshow/i });
+    expect(pauseBtn).toHaveAttribute('aria-pressed', 'false');
+    fireEvent.click(pauseBtn);
+    expect(screen.getByRole('button', { name: /Play slideshow/i })).toHaveAttribute('aria-pressed', 'true');
   });
 
   it('omits enquiry form from Home page and includes it with map on Contact page', () => {
