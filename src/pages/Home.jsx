@@ -41,7 +41,9 @@ function RevealSection({ children, className = '' }) {
 }
 
 export default function Home() {
-  const cakeItems = products.filter((p) => p.category === 'cakes');
+  const cakeItems = products.filter(
+    (p) => p.category === 'cakes' && p.categoryLabel === 'Birthday & Anniversary Cakes'
+  );
   const featuredChocs = products.filter((p) => p.category === 'chocolates').slice(0, 4);
 
   return (
@@ -178,7 +180,7 @@ export default function Home() {
                 Explore Brownies
               </Link>
               <Link
-                to="/brownies?sub=fudges"
+                to="/chocolates"
                 className="px-6 py-3 rounded-sm border border-choc-dark text-choc-dark text-[18px] font-semibold uppercase tracking-wider hover:bg-choc-dark hover:text-choc-cream transition-colors"
               >
                 Explore Fudges

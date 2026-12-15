@@ -3,17 +3,13 @@ import CategoryCatalog from '../components/CategoryCatalog';
 import { products } from '../data/products';
 
 const CAKE_SUBCATEGORIES = [
-  { id: 'Signature', label: 'Signature' },
-  { id: 'Bestseller', label: 'Bestseller' },
-  { id: 'Classic', label: 'Classic' },
-  { id: 'Celebration', label: 'Celebration' },
-  { id: 'Party Special', label: 'Party Special' },
-  { id: 'Custom Theme', label: 'Custom Theme' }
+  { id: 'Birthday & Anniversary Cakes', label: 'Birthday & Anniversary Cakes' },
+  { id: 'Jar Cakes', label: 'Jar Cakes' }
 ];
 
 export default function Cakes() {
   const items = products.filter((p) => p.category === 'cakes');
-  const getSub = useCallback((p) => p.tag, []);
+  const getSub = useCallback((p) => p.categoryLabel, []);
 
   return (
     <>
@@ -26,7 +22,7 @@ export default function Cakes() {
             Signature Cakes
           </h1>
           <p className="text-sm text-choc-cream/80 max-w-2xl mx-auto">
-            Homemade ganache cakes, White Forest, Red Velvet, and custom celebration creations baked fresh to order.
+            Homemade celebration cakes and jar cakes baked fresh to order.
           </p>
         </div>
       </section>

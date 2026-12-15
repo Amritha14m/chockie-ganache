@@ -1,37 +1,30 @@
 export const faqKnowledgeBase = [
   {
     id: 'cakes',
-    keywords: ['cake', 'cakes', 'birthday', 'anniversary', 'truffle', 'ganache', 'white forest', 'red velvet', 'doll'],
+    keywords: ['cake', 'cakes', 'birthday', 'anniversary', 'truffle', 'mousse', 'black forest', 'white forest', 'red velvet', 'pineapple', 'jar'],
     answer:
-      'We offer handcrafted celebration cakes including Classic Dark Chocolate Ganache Cake, Choco-Chip Chocolate Truffle Cake, White Forest Celebration Cake, Red Velvet Cream Cake, Square Chocolate Ganache Cake, and Pink Rosette Doll Cake. Add any cake to your cart and send a WhatsApp enquiry for pricing and customisation.',
-    links: [{ label: 'Explore Signature Cakes', to: '/cakes' }]
+      'We offer Birthday & Anniversary Cakes at ₹1,200 each (Red Velvet Cake, Chocolate Truffle Cake, Chocolate Mousse Cake, Black Forest Cake, White Forest Cake, Pineapple Cake) and Jar Cakes at ₹150 each in all six flavours.',
+    links: [{ label: 'Explore Cakes & Jar Cakes', to: '/cakes' }]
   },
   {
     id: 'chocolates',
-    keywords: ['chocolate', 'chocolates', 'milk', 'dark', 'white', 'berry', 'blueberry', 'cranberry', 'almond', 'crunch', 'fruit', 'nut', 'assorted'],
+    keywords: ['chocolate', 'chocolates', 'milk', 'dark', 'white', 'almond', 'crunch', 'fruit', 'nut', 'crunchy', 'standard', 'premium'],
     answer:
-      'Our homemade chocolates include Plain Chocolates (Milk, Dark, White, Assorted), Milk Crunch & Almond Crunch, Fruit & Berry Chocolates (Blueberry, Cranberry), and Dark Nut / Dark Almond Crunch / Fruit & Nut Chocolates.',
+      'Our Standard Chocolates are ₹180 each (Plain Dark, Plain Milk, Plain White) and our Premium Chocolates are ₹220 each (Dark Roasted Almond, Almond Crunch, Nut Milk, Fruit & Nut, Crunchy Milk).',
     links: [{ label: 'Browse Chocolates', to: '/chocolates' }]
   },
   {
     id: 'brownies',
-    keywords: ['brownie', 'brownies', 'dessert', 'desserts', 'nut brownie', 'pack'],
+    keywords: ['brownie', 'brownies', 'walnut', 'cashew', 'cashewnut', 'double', 'single'],
     answer:
-      'We bake Roasted Nut Chocolate Brownies topped with cashews and almonds, as well as Assorted Brownie Gift Packs individually sealed in Chockie Ganache boxes.',
+      'Our brownies include Dark Chocolate Walnut Brownie (₹70), Dark Chocolate Cashewnut Brownie (₹70), Dark Chocolate Brownie (₹60), Double Chocolate Brownie (₹70), and Single Chocolate Brownie (₹70).',
     links: [{ label: 'View Brownies', to: '/brownies' }]
-  },
-  {
-    id: 'fudges',
-    keywords: ['fudge', 'fudges', 'almond fudge', 'walnut fudge', 'double fudge'],
-    answer:
-      'Our slow-crafted Chocolate Fudges include Almond Fudge, Walnut Fudge, Double Fudge, and Classic Chocolate Fudge.',
-    links: [{ label: 'Explore Fudges', to: '/brownies?sub=fudges' }]
   },
   {
     id: 'order-how',
     keywords: ['order', 'buy', 'cart', 'whatsapp', 'how to order', 'checkout', 'purchase', 'add to cart', 'price', 'pricing', 'cost'],
     answer:
-      'Ordering is simple: 1) Browse products and click "Add to Cart" with your preferred pack or weight. 2) Open your Cart Drawer or Cart page. 3) Fill in your name, mobile number, delivery address, and a delivery date from tomorrow onwards. 4) Click "Proceed to WhatsApp Order" to send your order enquiry directly to our team for pricing and confirmation.',
+      'Ordering is simple: 1) Browse products and click "Add to Cart". 2) Open your Cart Drawer or Cart page. 3) Fill in your name, mobile number, delivery address, and a delivery date from tomorrow onwards. 4) Click "Proceed to WhatsApp Order" to send your order details directly to our team.',
     links: [{ label: 'Open Shopping Cart', to: '/cart' }, { label: 'Explore Chocolates', to: '/chocolates' }]
   },
   {
@@ -52,7 +45,7 @@ export const faqKnowledgeBase = [
     id: 'about',
     keywords: ['about', 'story', '2022', 'mission', 'vision', 'homemade', 'ethical'],
     answer:
-      'Chockie Ganache began mass production in 2022 in Bangalore. Every chocolate is made with prior care and homemade warmth, using ethically sourced ingredients and sustainable practices.',
+      'Chockie Ganache began in 2022 in Bangalore. Every chocolate, brownie, and cake is made with prior care and homemade warmth, using ethically sourced ingredients.',
     links: [{ label: 'Read Our Story', to: '/about' }]
   }
 ];

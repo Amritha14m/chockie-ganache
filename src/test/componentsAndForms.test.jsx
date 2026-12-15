@@ -38,18 +38,26 @@ describe('Header & Footer', () => {
     expect(screen.getByRole('button', { name: /Cart, 0 items/i })).toHaveTextContent('0');
   });
 
-  it('renders Hero with official chockieganache-hero.mp4 video at 765px desktop, 560px tablet, and auto on mobile', () => {
+  it('renders Hero with responsive picture banner at 765px desktop, 560px tablet, and square mobile', () => {
     wrap(<Hero />);
-    const video = screen.getByLabelText(/Chockie Ganache official hero banner video/i);
-    const source = video.querySelector('source');
-    expect(source).toHaveAttribute('src', '/videos/chockieganache-hero.mp4');
-    expect(video.parentElement.className).toContain('md:h-[560px]');
-    expect(video.parentElement.className).toContain('lg:h-[765px]');
-    expect(video.className).toContain('w-full');
-    expect(video.className).toContain('max-md:h-auto');
-    expect(video.className).toContain('md:h-full');
-    expect(video.className).toContain('md:object-cover');
-    expect(video.className).toContain('md:object-[center_bottom]');
+    const img = screen.getByAltText(/Homemade cakes, brownies and chocolates from Chockie Ganache/i);
+    expect(img).toHaveAttribute('src', '/images/hero-banner-mobile.jpg');
+    expect(img).toHaveAttribute('loading', 'eager');
+    expect(img).toHaveAttribute('fetchpriority', 'high');
+    expect(img.className).toContain('object-cover');
+    expect(img.className).toContain('object-center');
+
+    const picture = img.closest('picture');
+    const sources = Array.from(picture.querySelectorAll('source'));
+    expect(sources[0]).toHaveAttribute('media', '(min-width: 768px)');
+    expect(sources[0]).toHaveAttribute('srcset', '/images/hero-banner-desktop.jpg');
+    expect(sources[1]).toHaveAttribute('media', '(max-width: 767px)');
+    expect(sources[1]).toHaveAttribute('srcset', '/images/hero-banner-mobile.jpg');
+
+    const wrapper = picture.parentElement;
+    expect(wrapper.className).toContain('aspect-square');
+    expect(wrapper.className).toContain('md:h-[560px]');
+    expect(wrapper.className).toContain('lg:h-[765px]');
   });
 
   it('omits enquiry form from Home page and includes it with map on Contact page', () => {
@@ -79,10 +87,10 @@ describe('ProductCard & Shop Page', () => {
     localStorage.clear();
   });
 
-  it('renders ProductCard without any prices and adds to cart', () => {
-    wrap(<ProductCard product={products.find((p) => p.id === 'choc-blueberry')} />);
-    expect(screen.getByText('Blueberry Chocolate')).toBeInTheDocument();
-    expect(screen.queryByText(/₹|Rs\./i)).not.toBeInTheDocument();
+  it('renders ProductCard with formatted ₹ price and adds to cart', () => {
+    wrap(<ProductCard product={products.find((p) => p.id === 'choc-plain-dark')} />);
+    expect(screen.getByText('Plain Dark')).toBeInTheDocument();
+    expect(screen.getByText('₹180')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Add to Cart/i }));
     expect(screen.getByRole('button', { name: /Added/i })).toBeInTheDocument();
@@ -95,18 +103,18 @@ describe('ProductCard & Shop Page', () => {
       screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${chocCount} products`)
     ).toBeInTheDocument();
 
-    // Select Dark Chocolate sub-category
-    fireEvent.click(screen.getByRole('button', { name: /Dark Chocolate/i }));
-    const darkCount = products.filter(
-      (p) => p.category === 'chocolates' && p.categoryLabel === 'Dark Chocolates'
+    // Select Premium Chocolates sub-category
+    fireEvent.click(screen.getByRole('button', { name: /Premium Chocolates/i }));
+    const premiumCount = products.filter(
+      (p) => p.category === 'chocolates' && p.categoryLabel === 'Premium Chocolates'
     ).length;
     expect(
-      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${darkCount} products`)
+      screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${premiumCount} products`)
     ).toBeInTheDocument();
 
-    // Search within Dark Chocolate
-    fireEvent.change(screen.getByLabelText('Search chocolates...'), { target: { value: 'Almond' } });
-    expect(screen.getByText('Dark Almond Crunch')).toBeInTheDocument();
+    // Search within Premium Chocolates
+    fireEvent.change(screen.getByLabelText('Search chocolates...'), { target: { value: 'Dark Roasted' } });
+    expect(screen.getByText('Dark Roasted Almond')).toBeInTheDocument();
   });
 });
 
@@ -130,7 +138,7 @@ describe('Floating Chatbots', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'What cakes are available?' }));
-    expect(screen.getAllByText(/Classic Dark Chocolate Ganache Cake/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Red Velvet Cake/i).length).toBeGreaterThan(0);
     expect(screen.getByRole('button', { name: 'What cakes are available?' })).toBeInTheDocument();
 
     // Unknown question triggers WhatsApp fallback without inventing info

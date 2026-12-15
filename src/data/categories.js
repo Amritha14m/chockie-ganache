@@ -23,7 +23,7 @@ export const categories = [
   {
     id: 'fudges',
     name: 'Chocolate Fudges',
-    slug: '/brownies?sub=fudges',
+    slug: '/chocolates',
     image: '/images/choc-milk-almond.jpg',
     description: 'Almond, Walnut, Double Fudge & Classic Chocolate Fudge'
   }

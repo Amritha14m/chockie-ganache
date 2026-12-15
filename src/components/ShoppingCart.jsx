@@ -5,6 +5,8 @@ import { useCart } from '../context/CartContext';
 import { buildWhatsAppOrderUrl } from '../services/whatsappService';
 import { siteConfig } from '../config/siteConfig';
 import { assetUrl } from '../utils/assetUrl';
+import { formatCurrency } from '../utils/formatPrice';
+import ProductImagePlaceholder from './ProductImagePlaceholder';
 
 /**
  * Returns tomorrow's date in YYYY-MM-DD format calculated in Indian Standard Time (Asia/Kolkata).
@@ -22,7 +24,7 @@ export function getTomorrowIstIsoDate(now = new Date()) {
 }
 
 export default function ShoppingCart({ compact = false, onCloseDrawer }) {
-  const { cartItems, updateQty, removeItem, clearCart } = useCart();
+  const { cartItems, pricedSubtotal, updateQty, removeItem, clearCart } = useCart();
 
   const tomorrowIst = useMemo(() => getTomorrowIstIsoDate(), []);
 
@@ -109,14 +111,20 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
 
         {cartItems.map((item, idx) => (
           <div
-            key={`${item.id}-${item.variant}`}
+            key={item.id}
             className="flex gap-4 p-4 bg-white rounded-md border border-choc-rich/15 shadow-sm transition-all duration-200"
           >
-            <img
-              src={assetUrl(item.image)}
-              alt={item.imageAlt || item.name}
-              className="w-20 h-20 rounded-sm object-cover shrink-0 bg-choc-cream"
-            />
+            <div className="w-20 h-20 rounded-sm overflow-hidden shrink-0 bg-choc-cream">
+              {item.image ? (
+                <img
+                  src={assetUrl(item.image)}
+                  alt={item.imageAlt || item.name}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <ProductImagePlaceholder name={item.name} className="p-1 text-[10px]" />
+              )}
+            </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-start justify-between gap-2">
                 <div>
@@ -124,7 +132,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
                     {item.name}
                   </h4>
                   <p className="text-xs text-choc-muted">
-                    Variation: <span className="font-medium text-choc-dark">{item.variant}</span>
+                    {formatCurrency(item.price)} each
                   </p>
                 </div>
                 <button
@@ -158,13 +166,22 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
                   </button>
                 </div>
 
-                <span className="text-xs text-choc-muted">
-                  Pricing confirmed on WhatsApp
+                <span className="font-display text-base font-bold text-choc-dark">
+                  {formatCurrency((Number(item.price) || 0) * item.qty)}
                 </span>
               </div>
             </div>
           </div>
         ))}
+
+        <div className="flex items-center justify-between p-4 bg-white rounded-md border border-choc-gold/40">
+          <span className="font-display text-base font-semibold text-choc-dark">
+            Estimated total
+          </span>
+          <span className="font-display text-xl font-bold text-choc-dark">
+            {formatCurrency(pricedSubtotal)}
+          </span>
+        </div>
       </div>
 
       {/* Customer Details & WhatsApp Order Enquiry Form */}

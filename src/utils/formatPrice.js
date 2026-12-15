@@ -9,5 +9,5 @@ export function formatProductPrice(product) {
   if (!product || product.price === null || product.price === undefined) {
     return 'Price to be confirmed';
   }
-  return `${formatCurrency(product.price)} / ${product.unit}`;
+  return formatCurrency(product.price);
 }

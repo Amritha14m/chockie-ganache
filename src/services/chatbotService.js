@@ -1,6 +1,7 @@
 import { products } from '../data/products';
 import { faqKnowledgeBase } from '../data/faq';
 import { buildGeneralWhatsAppUrl } from './whatsappService';
+import { formatCurrency } from '../utils/formatPrice';
 
 /**
  * Grounded, deterministic assistant backed by Chockie Ganache's actual
@@ -11,13 +12,13 @@ export function getChatbotResponse(rawQuery) {
 
   if (!query) {
     return {
-      text: 'Please type a question about our cakes, chocolates, brownies, fudges, ordering, or contact details.',
+      text: 'Please type a question about our cakes, jar cakes, chocolates, brownies, ordering, or contact details.',
       links: []
     };
   }
 
-  // 1. Check direct product name matches first (without displaying prices)
-  const stopWords = new Set(['what', 'have', 'show', 'with', 'price', 'cost', 'does', 'your', 'available', 'cakes', 'chocolates', 'brownies', 'fudges']);
+  // 1. Check direct product name matches first
+  const stopWords = new Set(['what', 'have', 'show', 'with', 'price', 'cost', 'does', 'your', 'available', 'cakes', 'chocolates', 'brownies']);
   const words = query
     .replace(/[^a-z0-9\s]/g, '')
     .split(/\s+/)
@@ -32,7 +33,7 @@ export function getChatbotResponse(rawQuery) {
 
   if (matchedProducts.length > 0 && matchedProducts.length <= 4 && !query.includes('how')) {
     const list = matchedProducts
-      .map((p) => `• ${p.name} (${p.categoryLabel}) — ${p.shortDesc}`)
+      .map((p) => `• ${p.name} (${p.categoryLabel}) — ${formatCurrency(p.price)} — ${p.shortDesc}`)
       .join('\n');
     return {
       text: `Here is what I found in our catalogue:\n\n${list}`,

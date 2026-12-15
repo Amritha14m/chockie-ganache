@@ -3,17 +3,16 @@ import { Link } from 'react-router-dom';
 import { ShoppingBag, Plus, Minus, Check } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { assetUrl } from '../utils/assetUrl';
+import { formatCurrency } from '../utils/formatPrice';
+import ProductImagePlaceholder from './ProductImagePlaceholder';
 
 export default function ProductCard({ product, dark = false }) {
   const { addToCart } = useCart();
-  const [selectedVariant, setSelectedVariant] = useState(
-    (product.variants && product.variants[0]) || product.unit
-  );
   const [qty, setQty] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
 
   const handleAdd = () => {
-    addToCart(product, selectedVariant, qty);
+    addToCart(product, qty);
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1200);
   };
@@ -30,12 +29,16 @@ export default function ProductCard({ product, dark = false }) {
         to={`/product/${product.id}`}
         className="relative aspect-[4/3] overflow-hidden bg-choc-ivory block group"
       >
-        <img
-          src={assetUrl(product.image)}
-          alt={product.imageAlt || product.name}
-          loading="lazy"
-          className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-        />
+        {product.image ? (
+          <img
+            src={assetUrl(product.image)}
+            alt={product.imageAlt || product.name}
+            loading="lazy"
+            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          />
+        ) : (
+          <ProductImagePlaceholder name={product.name} />
+        )}
       </Link>
 
       <div className="p-5 flex flex-col flex-1">
@@ -48,7 +51,7 @@ export default function ProductCard({ product, dark = false }) {
         </span>
 
         <h3
-          className={`font-display text-lg font-semibold mb-1.5 leading-snug break-words ${
+          className={`font-display text-lg font-semibold mb-1 leading-snug break-words ${
             dark ? 'text-choc-cream' : 'text-choc-dark'
           }`}
         >
@@ -57,6 +60,14 @@ export default function ProductCard({ product, dark = false }) {
           </Link>
         </h3>
 
+        <div
+          className={`font-display text-lg font-bold mb-2 ${
+            dark ? 'text-choc-gold-light' : 'text-choc-dark'
+          }`}
+        >
+          {formatCurrency(product.price)}
+        </div>
+
         <p
           className={`text-xs leading-relaxed mb-4 flex-1 ${
             dark ? 'text-choc-cream/80' : 'text-choc-muted'
@@ -64,28 +75,6 @@ export default function ProductCard({ product, dark = false }) {
         >
           {product.shortDesc}
         </p>
-
-        {/* Variations */}
-        {product.variants && product.variants.length > 1 && (
-          <div className="flex flex-wrap gap-1.5 mb-4">
-            {product.variants.map((v) => (
-              <button
-                key={v}
-                type="button"
-                onClick={() => setSelectedVariant(v)}
-                className={`text-xs px-2.5 py-1 rounded-sm border transition-colors ${
-                  selectedVariant === v
-                    ? 'bg-choc-gold text-choc-dark border-choc-gold font-semibold'
-                    : dark
-                      ? 'border-choc-cream/25 text-choc-cream/80 hover:border-choc-gold'
-                      : 'border-choc-rich/20 text-choc-muted hover:border-choc-dark'
-                }`}
-              >
-                {v}
-              </button>
-            ))}
-          </div>
-        )}
 
         <div
           className={`pt-3.5 border-t flex flex-wrap items-center justify-between gap-2 ${

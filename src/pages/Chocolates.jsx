@@ -3,10 +3,8 @@ import CategoryCatalog from '../components/CategoryCatalog';
 import { products } from '../data/products';
 
 const CHOCOLATE_SUBCATEGORIES = [
-  { id: 'Fruit & Berry Chocolates', label: 'Fruit & Berry' },
-  { id: 'Milk Chocolate Products', label: 'Milk Chocolate' },
-  { id: 'Dark Chocolates', label: 'Dark Chocolate' },
-  { id: 'Plain Chocolate Products', label: 'Plain & Assorted' }
+  { id: 'Standard Chocolates', label: 'Standard Chocolates' },
+  { id: 'Premium Chocolates', label: 'Premium Chocolates' }
 ];
 
 export default function Chocolates() {

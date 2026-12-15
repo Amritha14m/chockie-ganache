@@ -45,7 +45,7 @@ export default function Footer() {
               <li><Link to="/cakes" className="hover:text-[#FFF8EF] transition-colors">Signature Cakes</Link></li>
               <li><Link to="/chocolates" className="hover:text-[#FFF8EF] transition-colors">Artisanal Chocolates</Link></li>
               <li><Link to="/brownies" className="hover:text-[#FFF8EF] transition-colors">Roasted Nut Brownies</Link></li>
-              <li><Link to="/brownies?sub=fudges" className="hover:text-[#FFF8EF] transition-colors">Chocolate Fudges</Link></li>
+              <li><Link to="/chocolates" className="hover:text-[#FFF8EF] transition-colors">Chocolate Fudges</Link></li>
             </ul>
           </div>
 

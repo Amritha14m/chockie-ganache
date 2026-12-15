@@ -3,13 +3,13 @@ import CategoryCatalog from '../components/CategoryCatalog';
 import { products } from '../data/products';
 
 const BROWNIE_SUBCATEGORIES = [
-  { id: 'brownies', label: 'Roasted Nut Brownies' },
-  { id: 'fudges', label: 'Chocolate Fudges' }
+  { id: 'Dark Chocolate Brownies', label: 'Dark Chocolate Brownies' },
+  { id: 'Double & Single Chocolate', label: 'Double & Single Chocolate' }
 ];
 
 export default function Brownies() {
-  const items = products.filter((p) => p.category === 'brownies' || p.category === 'fudges');
-  const getSub = useCallback((p) => p.category, []);
+  const items = products.filter((p) => p.category === 'brownies');
+  const getSub = useCallback((p) => p.categoryLabel, []);
 
   return (
     <>
@@ -19,10 +19,10 @@ export default function Brownies() {
             Freshly Baked &amp; Slow-Crafted
           </p>
           <h1 className="font-display text-3xl sm:text-5xl font-semibold text-choc-cream mb-2">
-            Fudgy Brownies &amp; Fudges
+            Fudgy Brownies
           </h1>
           <p className="text-sm text-choc-cream/80 max-w-2xl mx-auto">
-            Dense, rich chocolate brownies topped with roasted nuts and homemade chocolate fudges sealed for gifting and celebrations.
+            Dense, rich chocolate brownies topped with roasted nuts and sealed fresh for gifting and celebrations.
           </p>
         </div>
       </section>
@@ -33,7 +33,7 @@ export default function Brownies() {
             items={items}
             subCategories={BROWNIE_SUBCATEGORIES}
             getSubCategoryKey={getSub}
-            searchPlaceholder="Search brownies & fudges..."
+            searchPlaceholder="Search brownies..."
           />
         </div>
       </section>

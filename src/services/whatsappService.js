@@ -1,4 +1,5 @@
 import { siteConfig } from '../config/siteConfig';
+import { formatCurrency } from '../utils/formatPrice';
 
 export function buildGeneralWhatsAppUrl(customText) {
   const text = customText || siteConfig.whatsappDefaultGreeting;
@@ -32,18 +33,33 @@ export function buildWhatsAppOrderMessage(cartItems, customer) {
 
   lines.push('', 'ORDER DETAILS', '');
 
+  let estimatedTotal = 0;
+
   cartItems.forEach((item, index) => {
-    const variantLabel = item.variant ? ` (${item.variant})` : '';
-    lines.push(`${index + 1}. ${item.name}${variantLabel}`);
-    lines.push(`Quantity: ${item.qty}`);
+    const qty = Number(item.qty) || 1;
+    const unitPrice = Number(item.price);
+    const hasPrice = !Number.isNaN(unitPrice) && item.price !== null && item.price !== undefined;
+    const lineTotal = hasPrice ? unitPrice * qty : 0;
+    if (hasPrice) estimatedTotal += lineTotal;
+
+    lines.push(`${index + 1}. ${item.name}`);
+    lines.push(
+      hasPrice
+        ? `Quantity: ${qty} — ${formatCurrency(lineTotal)}`
+        : `Quantity: ${qty}`
+    );
     lines.push('');
   });
+
+  if (estimatedTotal > 0) {
+    lines.push(`Estimated Total: ${formatCurrency(estimatedTotal)}`, '');
+  }
 
   lines.push('Additional Instructions:');
   lines.push(
     customer.notes && customer.notes.trim()
       ? customer.notes.trim()
-      : 'Please share pricing, availability, and order confirmation details.'
+      : 'Please share availability and order confirmation details.'
   );
   lines.push('', 'Thank you!');
 

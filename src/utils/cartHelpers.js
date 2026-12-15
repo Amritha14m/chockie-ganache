@@ -1,3 +1,5 @@
+import { products } from '../data/products';
+
 const CART_STORAGE_KEY = 'chockie_ganache_cart_v2';
 
 export function loadCartFromStorage() {
@@ -5,7 +7,26 @@ export function loadCartFromStorage() {
     const raw = localStorage.getItem(CART_STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    if (!Array.isArray(parsed)) return [];
+
+    // Quietly filter out any saved product that no longer exists and refresh current catalog data
+    const valid = [];
+    for (const item of parsed) {
+      if (!item || typeof item.id !== 'string') continue;
+      const catalogProduct = products.find((p) => p.id === item.id);
+      if (!catalogProduct) continue;
+
+      const qty = Math.max(1, Number(item.qty) || 1);
+      valid.push({
+        id: catalogProduct.id,
+        name: catalogProduct.name,
+        price: catalogProduct.price,
+        image: catalogProduct.image,
+        imageAlt: catalogProduct.imageAlt || catalogProduct.name,
+        qty
+      });
+    }
+    return valid;
   } catch {
     return [];
   }

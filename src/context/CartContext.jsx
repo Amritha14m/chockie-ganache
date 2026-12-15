@@ -22,14 +22,11 @@ export function CartProvider({ children }) {
     return () => clearTimeout(timer);
   }, [toastMessage]);
 
-  const addToCart = (product, variant, qty = 1) => {
-    const chosenVariant = variant || (product.variants && product.variants[0]) || product.unit;
-    const addQty = Math.max(1, Number(qty) || 1);
+  const addToCart = (product, qtyOrIgnored = 1, maybeQty) => {
+    const addQty = Math.max(1, Number(typeof maybeQty === 'number' ? maybeQty : qtyOrIgnored) || 1);
 
     setCartItems((prev) => {
-      const idx = prev.findIndex(
-        (item) => item.id === product.id && item.variant === chosenVariant
-      );
+      const idx = prev.findIndex((item) => item.id === product.id);
       if (idx > -1) {
         const next = [...prev];
         next[idx] = { ...next[idx], qty: next[idx].qty + addQty };
@@ -41,8 +38,6 @@ export function CartProvider({ children }) {
           id: product.id,
           name: product.name,
           price: product.price,
-          unit: product.unit,
-          variant: chosenVariant,
           image: product.image,
           imageAlt: product.imageAlt || product.name,
           qty: addQty
@@ -50,7 +45,7 @@ export function CartProvider({ children }) {
       ];
     });
 
-    setToastMessage(`Added "${product.name}" (${chosenVariant}) to your cart.`);
+    setToastMessage(`Added "${product.name}" to your cart.`);
   };
 
   const updateQty = (index, delta) => {

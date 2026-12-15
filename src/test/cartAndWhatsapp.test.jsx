@@ -40,30 +40,33 @@ describe('Shopping Cart Context & Persistence', () => {
     expect(screen.getByTestId('count')).toHaveTextContent('1');
     expect(screen.getByTestId('items-len')).toHaveTextContent('1');
 
-    // Adding same product + variant merges qty instead of duplicating
+    // Adding same product merges qty instead of duplicating
     fireEvent.click(screen.getByText('Add Cake 1kg'));
     expect(screen.getByTestId('count')).toHaveTextContent('2');
     expect(screen.getByTestId('items-len')).toHaveTextContent('1');
 
-    // Adding different variant creates a second line item
+    // Adding another item with same product id also merges qty
     fireEvent.click(screen.getByText('Add Cake 500g'));
     expect(screen.getByTestId('count')).toHaveTextContent('4');
-    expect(screen.getByTestId('items-len')).toHaveTextContent('2');
+    expect(screen.getByTestId('items-len')).toHaveTextContent('1');
 
     fireEvent.click(screen.getByText('Inc First'));
     expect(screen.getByTestId('count')).toHaveTextContent('5');
 
     fireEvent.click(screen.getByText('Remove First'));
-    expect(screen.getByTestId('items-len')).toHaveTextContent('1');
+    expect(screen.getByTestId('items-len')).toHaveTextContent('0');
 
     fireEvent.click(screen.getByText('Clear'));
     expect(screen.getByTestId('count')).toHaveTextContent('0');
   });
 
-  it('persists cart to localStorage and restores on mount', () => {
+  it('persists cart to localStorage, restores valid items, and quietly drops removed products', () => {
     localStorage.setItem(
       'chockie_ganache_cart_v2',
-      JSON.stringify([{ id: 'choc-blueberry', name: 'Blueberry Chocolate', variant: '100 g', qty: 3, image: '/images/choc-white-stars.jpg' }])
+      JSON.stringify([
+        { id: 'choc-plain-dark', name: 'Plain Dark', qty: 3, image: '/images/choc-dark-molded.jpg' },
+        { id: 'removed-fudge', name: 'Old Fudge', qty: 2, image: '/images/choc-milk-almond.jpg' }
+      ])
     );
 
     render(
@@ -93,10 +96,10 @@ describe('WhatsApp Order Generation & Validation', () => {
     localStorage.clear();
   });
 
-  it('generates URL-encoded WhatsApp order URL with correct business number and NO prices', () => {
+  it('generates URL-encoded WhatsApp order URL with prices, total, address, and date', () => {
     const items = [
-      { id: 'choc-blueberry', name: 'Blueberry Chocolate', variant: '100 g', price: 200, qty: 2 },
-      { id: 'cake-dark-ganache', name: 'Classic Dark Chocolate Ganache Cake', variant: '1 kg', price: null, qty: 1 }
+      { id: 'choc-plain-dark', name: 'Plain Dark', price: 180, qty: 2 },
+      { id: 'cake-red-velvet', name: 'Red Velvet Cake', price: 1200, qty: 1 }
     ];
     const customer = {
       name: 'Praveen',
@@ -113,10 +116,11 @@ describe('WhatsApp Order Generation & Validation', () => {
     expect(msg).toContain('Order Type: Pickup');
     expect(msg).toContain('Delivery Address: 12 MG Road, Indiranagar, Bangalore 560038');
     expect(msg).toContain('Delivery / Pickup Date: 2026-12-15');
-    expect(msg).toContain('1. Blueberry Chocolate (100 g)');
-    expect(msg).toContain('Quantity: 2');
-    expect(msg).toContain('2. Classic Dark Chocolate Ganache Cake (1 kg)');
-    expect(msg).not.toMatch(/₹|Rs\.|Subtotal|TOTAL ESTIMATED/i);
+    expect(msg).toContain('1. Plain Dark');
+    expect(msg).toContain('Quantity: 2 — ₹360');
+    expect(msg).toContain('2. Red Velvet Cake');
+    expect(msg).toContain('Quantity: 1 — ₹1,200');
+    expect(msg).toContain('Estimated Total: ₹1,560');
 
     const url = buildWhatsAppOrderUrl(items, customer);
     expect(url.startsWith('https://wa.me/919035405857?text=')).toBe(true);
@@ -137,7 +141,7 @@ describe('WhatsApp Order Generation & Validation', () => {
   it('validates customer details and opens WhatsApp URL without clearing cart', () => {
     localStorage.setItem(
       'chockie_ganache_cart_v2',
-      JSON.stringify([{ id: 'choc-blueberry', name: 'Blueberry Chocolate', variant: '100 g', qty: 2, image: '/images/choc-white-stars.jpg' }])
+      JSON.stringify([{ id: 'choc-plain-dark', name: 'Plain Dark', price: 180, qty: 2, image: '/images/choc-dark-molded.jpg' }])
     );
     const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
 
