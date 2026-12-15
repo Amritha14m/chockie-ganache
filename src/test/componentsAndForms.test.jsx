@@ -54,11 +54,18 @@ describe('Header & Footer', () => {
     expect(screen.getByRole('heading', { level: 2, name: /Fudgy, rich, homemade brownies/i, hidden: true })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: /Homemade chocolates, made to melt/i, hidden: true })).toBeInTheDocument();
 
-    // First image eager+high priority, others lazy
+    // First image eager+high priority, others lazy, each inside a <picture> with mobile source
     const imgs = carousel.querySelectorAll('img');
+    const mobileSources = carousel.querySelectorAll('picture source[media="(max-width: 767px)"]');
+    expect(mobileSources).toHaveLength(3);
+    expect(mobileSources[0]).toHaveAttribute('srcset', '/images/slide-cakes-mobile.jpg');
+    expect(mobileSources[1]).toHaveAttribute('srcset', '/images/slide-brownies-mobile.jpg');
+    expect(mobileSources[2]).toHaveAttribute('srcset', '/images/slide-chocolates-mobile.jpg');
+
     expect(imgs[0]).toHaveAttribute('src', '/images/slide-cakes.jpg');
     expect(imgs[0]).toHaveAttribute('loading', 'eager');
     expect(imgs[0]).toHaveAttribute('fetchpriority', 'high');
+    expect(imgs[0].className).toContain('aspect-square');
     expect(imgs[1]).toHaveAttribute('src', '/images/slide-brownies.jpg');
     expect(imgs[1]).toHaveAttribute('loading', 'lazy');
     expect(imgs[2]).toHaveAttribute('src', '/images/slide-chocolates.jpg');

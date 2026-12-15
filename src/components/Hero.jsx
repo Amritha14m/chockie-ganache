@@ -13,6 +13,7 @@ const SLIDES = [
   {
     id: 'cakes',
     image: '/images/slide-cakes.jpg',
+    mobileImage: '/images/slide-cakes-mobile.jpg',
     alt: 'Homemade celebration cakes including red velvet, truffle, black forest, and pineapple from Chockie Ganache',
     headline: 'Cakes for every celebration',
     line: 'Red velvet, truffle, black forest, pineapple and more.',
@@ -22,6 +23,7 @@ const SLIDES = [
   {
     id: 'brownies',
     image: '/images/slide-brownies.jpg',
+    mobileImage: '/images/slide-brownies-mobile.jpg',
     alt: 'Fudgy homemade brownies topped with walnuts and cashews from Chockie Ganache',
     headline: 'Fudgy, rich, homemade brownies',
     line: 'Walnut, cashew, double chocolate and more.',
@@ -31,6 +33,7 @@ const SLIDES = [
   {
     id: 'chocolates',
     image: '/images/slide-chocolates.jpg',
+    mobileImage: '/images/slide-chocolates-mobile.jpg',
     alt: 'Homemade dark, milk, white, almond crunch, and fruit & nut chocolates from Chockie Ganache',
     headline: 'Homemade chocolates, made to melt',
     line: 'Dark, milk, white, almond crunch and fruit & nut.',
@@ -188,13 +191,16 @@ export default function Hero() {
                   prefersReducedMotion ? '' : 'transition-opacity duration-700 ease-out'
                 } ${isActive ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}
               >
-                <img
-                  src={assetUrl(slide.image)}
-                  alt={slide.alt}
-                  loading={idx === 0 ? 'eager' : 'lazy'}
-                  fetchpriority={idx === 0 ? 'high' : undefined}
-                  className="w-full h-auto md:max-h-[765px] md:object-cover md:object-[center_bottom] block m-0 p-0"
-                />
+                <picture className="block w-full">
+                  <source media="(max-width: 767px)" srcSet={assetUrl(slide.mobileImage)} />
+                  <img
+                    src={assetUrl(slide.image)}
+                    alt={slide.alt}
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    fetchpriority={idx === 0 ? 'high' : undefined}
+                    className="w-full aspect-square object-cover object-center md:aspect-auto md:h-auto md:max-h-[765px] md:object-cover md:object-[center_bottom] block m-0 p-0"
+                  />
+                </picture>
 
                 {/* Soft dark gradient over the left 40% on tablet/desktop for >= 4.5:1 cream text contrast */}
                 <div
@@ -208,15 +214,15 @@ export default function Hero() {
 
                 {/* Text Block: below image on mobile (<768px), overlaid on left 40% on tablet/desktop (>=768px) */}
                 <div className="bg-choc-dark text-choc-cream border-t border-choc-gold/25 md:border-t-0 md:bg-transparent md:absolute md:inset-y-0 md:left-0 md:w-[40%] md:flex md:items-center md:z-10">
-                  <div className="w-[94%] md:w-full max-w-[1440px] mx-auto px-3 sm:px-6 md:pl-14 lg:pl-16 md:pr-4 pt-6 pb-20 md:py-0 flex flex-col gap-4">
+                  <div className="w-[94%] md:w-full max-w-[1440px] mx-auto px-3 sm:px-6 md:pl-14 lg:pl-16 md:pr-4 pt-4 pb-16 md:py-0 flex flex-col gap-3.5 md:gap-4">
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold tracking-[0.12em] sm:tracking-[0.2em] uppercase text-choc-gold-light mb-2 break-words">
+                      <p className="text-xs font-semibold tracking-[0.12em] sm:tracking-[0.2em] uppercase text-choc-gold-light mb-1.5 break-words">
                         {label}
                       </p>
-                      <HeadingTag className="font-display text-2xl sm:text-3xl lg:text-[2.6rem] font-bold text-choc-cream leading-tight mb-2 break-words">
+                      <HeadingTag className="font-display text-2xl sm:text-3xl lg:text-[2.6rem] font-bold text-choc-cream leading-tight mb-1.5 break-words">
                         {slide.headline}
                       </HeadingTag>
-                      <p className="text-base text-choc-cream/90 leading-relaxed break-words">
+                      <p className="text-[17px] sm:text-base text-choc-cream/90 leading-snug sm:leading-relaxed break-words">
                         {slide.line}
                       </p>
                     </div>
@@ -225,7 +231,7 @@ export default function Hero() {
                       <Link
                         to={slide.ctaTo}
                         tabIndex={isActive ? undefined : -1}
-                        className="inline-flex items-center justify-center min-h-[44px] px-6 py-3 rounded-sm bg-choc-gold text-choc-dark text-base sm:text-[18px] font-semibold tracking-wider uppercase hover:bg-choc-gold-light transition-colors duration-300 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold focus-visible:ring-offset-2 focus-visible:ring-offset-choc-dark"
+                        className="w-full sm:w-auto inline-flex items-center justify-center min-h-[48px] px-6 py-3 rounded-sm bg-choc-gold text-choc-dark text-[17px] sm:text-[18px] font-semibold tracking-wider uppercase hover:bg-choc-gold-light transition-colors duration-300 shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold focus-visible:ring-offset-2 focus-visible:ring-offset-choc-dark"
                       >
                         {slide.ctaLabel}
                       </Link>
@@ -257,7 +263,7 @@ export default function Hero() {
         </button>
 
         {/* Bottom Controls: Mobile Arrows + Dots + Pause/Play */}
-        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-choc-dark/80 border border-choc-gold/40 backdrop-blur-sm">
+        <div className="absolute bottom-2 md:bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-0.5 sm:gap-1.5 px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-full bg-choc-dark/80 border border-choc-gold/40 backdrop-blur-sm max-w-[calc(100%-1rem)]">
           <button
             type="button"
             onClick={prevSlide}
