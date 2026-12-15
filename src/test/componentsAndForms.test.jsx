@@ -191,14 +191,20 @@ describe('ProductCard & Shop Page', () => {
     expect(screen.getByRole('button', { name: /Added/i })).toBeInTheDocument();
   });
 
-  it('uses new cake and jar cake images and keeps placeholder only for products without photos', () => {
+  it('uses unique cake and jar cake images for all 12 cake products with no placeholders', () => {
     const expectedImages = {
-      'jar-red-velvet': '/images/red-velvet-jar.jpg',
+      'cake-red-velvet': '/images/cake-red-velvet.jpg',
+      'cake-chocolate-truffle': '/images/cake-chocochip-truffle.jpg',
       'cake-chocolate-mousse': '/images/chocolate-mousse.jpg',
-      'jar-chocolate-mousse': '/images/chocolate-mousse-jar.jpg',
       'cake-black-forest': '/images/black-forest-cake.jpg',
+      'cake-white-forest': '/images/cake-white-forest.jpg',
+      'cake-pineapple': '/images/pineapple-cake.jpg',
+      'jar-red-velvet': '/images/red-velvet-jar.jpg',
+      'jar-chocolate-truffle': '/images/chocolate-truffle-jar-cake.jpg',
+      'jar-chocolate-mousse': '/images/chocolate-mousse-jar.jpg',
+      'jar-black-forest': '/images/black-forest-jar-cake.jpg',
       'jar-white-forest': '/images/white-forest-jar.jpg',
-      'cake-pineapple': '/images/pineapple-cake.jpg'
+      'jar-pineapple': '/images/pineapple-jar-cake.jpg'
     };
 
     for (const [id, src] of Object.entries(expectedImages)) {
@@ -207,13 +213,7 @@ describe('ProductCard & Shop Page', () => {
       const img = screen.getByRole('img', { name: p.imageAlt });
       expect(img).toHaveAttribute('src', src);
       expect(img).toHaveAttribute('loading', 'lazy');
-      unmount();
-    }
-
-    for (const placeholderId of ['jar-black-forest', 'jar-pineapple']) {
-      const p = products.find((item) => item.id === placeholderId);
-      const { unmount } = wrap(<ProductCard product={p} />);
-      expect(screen.getByText(/Photo coming soon/i)).toBeInTheDocument();
+      expect(screen.queryByText(/Photo coming soon/i)).not.toBeInTheDocument();
       unmount();
     }
   });

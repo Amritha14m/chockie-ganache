@@ -279,9 +279,9 @@ export const products = [
     categoryLabel: 'Jar Cakes',
     price: 150,
     tag: 'Jar Cake',
-    image: '/images/cake-chocochip-truffle.jpg',
-    imageAlt: 'Chocolate Truffle Jar Cake',
-    gallery: ['/images/cake-chocochip-truffle.jpg'],
+    image: '/images/chocolate-truffle-jar-cake.jpg',
+    imageAlt: 'Chocolate Truffle Jar Cake layered with rich chocolate sponge and silky truffle ganache',
+    gallery: ['/images/chocolate-truffle-jar-cake.jpg'],
     shortDesc: 'Rich chocolate sponge and silky truffle ganache in a single-serve jar.',
     description: 'Decadent homemade chocolate truffle cake layered in a convenient jar.'
   },
@@ -305,9 +305,9 @@ export const products = [
     categoryLabel: 'Jar Cakes',
     price: 150,
     tag: 'Jar Cake',
-    image: null,
-    imageAlt: 'Black Forest Jar Cake',
-    gallery: [],
+    image: '/images/black-forest-jar-cake.jpg',
+    imageAlt: 'Black Forest Jar Cake layered with chocolate sponge, whipped cream, and cherries',
+    gallery: ['/images/black-forest-jar-cake.jpg'],
     shortDesc: 'Chocolate sponge, whipped cream, and cherries layered in a jar.',
     description: 'Classic Black Forest flavours layered fresh in a single-serve jar.'
   },
@@ -331,9 +331,9 @@ export const products = [
     categoryLabel: 'Jar Cakes',
     price: 150,
     tag: 'Jar Cake',
-    image: null,
-    imageAlt: 'Pineapple Jar Cake',
-    gallery: [],
+    image: '/images/pineapple-jar-cake.jpg',
+    imageAlt: 'Pineapple Jar Cake layered with vanilla sponge, whipped cream, and sweet pineapple',
+    gallery: ['/images/pineapple-jar-cake.jpg'],
     shortDesc: 'Soft vanilla sponge, cream, and sweet pineapple layered in a jar.',
     description: 'Refreshing homemade Pineapple Jar Cake layered fresh to order.'
   }
