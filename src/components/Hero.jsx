@@ -9,12 +9,12 @@ const USE_VIDEO = false;
 export default function Hero() {
   return (
     <section className="relative overflow-hidden">
-      {/* Full-Width Edge-to-Edge Hero Banner (square on mobile, 560px tablet, 765px desktop) */}
+      {/* Full-Width Edge-to-Edge Hero Banner (auto height, capped at 765px on tablet/desktop) */}
       <div
         className={
           USE_VIDEO
             ? 'relative w-full md:h-[560px] lg:h-[765px] overflow-hidden'
-            : 'relative w-full aspect-square md:aspect-auto md:h-[560px] lg:h-[765px] overflow-hidden'
+            : 'relative w-full md:max-h-[765px] overflow-hidden'
         }
       >
         {USE_VIDEO ? (
@@ -31,7 +31,7 @@ export default function Hero() {
             <source src={assetUrl('/videos/chockieganache-hero.mp4')} type="video/mp4" />
           </video>
         ) : (
-          <picture className="block w-full h-full">
+          <picture className="block w-full">
             <source media="(min-width: 768px)" srcSet={assetUrl('/images/hero-banner-desktop.jpg')} />
             <source media="(max-width: 767px)" srcSet={assetUrl('/images/hero-banner-mobile.jpg')} />
             <img
@@ -39,7 +39,7 @@ export default function Hero() {
               alt="Homemade cakes, brownies and chocolates from Chockie Ganache"
               loading="eager"
               fetchpriority="high"
-              className="w-full h-full object-cover object-center block m-0 p-0 hero-video-fade"
+              className="w-full h-auto md:max-h-[765px] md:object-cover md:object-[center_bottom] block m-0 p-0 hero-video-fade"
             />
           </picture>
         )}

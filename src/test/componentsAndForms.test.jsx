@@ -38,14 +38,17 @@ describe('Header & Footer', () => {
     expect(screen.getByRole('button', { name: /Cart, 0 items/i })).toHaveTextContent('0');
   });
 
-  it('renders Hero with responsive picture banner at 765px desktop, 560px tablet, and square mobile', () => {
+  it('renders Hero with responsive picture banner capped at 765px max-height', () => {
     wrap(<Hero />);
     const img = screen.getByAltText(/Homemade cakes, brownies and chocolates from Chockie Ganache/i);
     expect(img).toHaveAttribute('src', '/images/hero-banner-mobile.jpg');
     expect(img).toHaveAttribute('loading', 'eager');
     expect(img).toHaveAttribute('fetchpriority', 'high');
-    expect(img.className).toContain('object-cover');
-    expect(img.className).toContain('object-center');
+    expect(img.className).toContain('w-full');
+    expect(img.className).toContain('h-auto');
+    expect(img.className).toContain('md:max-h-[765px]');
+    expect(img.className).toContain('md:object-cover');
+    expect(img.className).toContain('md:object-[center_bottom]');
 
     const picture = img.closest('picture');
     const sources = Array.from(picture.querySelectorAll('source'));
@@ -55,9 +58,7 @@ describe('Header & Footer', () => {
     expect(sources[1]).toHaveAttribute('srcset', '/images/hero-banner-mobile.jpg');
 
     const wrapper = picture.parentElement;
-    expect(wrapper.className).toContain('aspect-square');
-    expect(wrapper.className).toContain('md:h-[560px]');
-    expect(wrapper.className).toContain('lg:h-[765px]');
+    expect(wrapper.className).toContain('md:max-h-[765px]');
   });
 
   it('omits enquiry form from Home page and includes it with map on Contact page', () => {
