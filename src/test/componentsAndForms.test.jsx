@@ -191,6 +191,33 @@ describe('ProductCard & Shop Page', () => {
     expect(screen.getByRole('button', { name: /Added/i })).toBeInTheDocument();
   });
 
+  it('uses new cake and jar cake images and keeps placeholder only for products without photos', () => {
+    const expectedImages = {
+      'jar-red-velvet': '/images/red-velvet-jar.jpg',
+      'cake-chocolate-mousse': '/images/chocolate-mousse.jpg',
+      'jar-chocolate-mousse': '/images/chocolate-mousse-jar.jpg',
+      'cake-black-forest': '/images/black-forest-cake.jpg',
+      'jar-white-forest': '/images/white-forest-jar.jpg',
+      'cake-pineapple': '/images/pineapple-cake.jpg'
+    };
+
+    for (const [id, src] of Object.entries(expectedImages)) {
+      const p = products.find((item) => item.id === id);
+      const { unmount } = wrap(<ProductCard product={p} />);
+      const img = screen.getByRole('img', { name: p.imageAlt });
+      expect(img).toHaveAttribute('src', src);
+      expect(img).toHaveAttribute('loading', 'lazy');
+      unmount();
+    }
+
+    for (const placeholderId of ['jar-black-forest', 'jar-pineapple']) {
+      const p = products.find((item) => item.id === placeholderId);
+      const { unmount } = wrap(<ProductCard product={p} />);
+      expect(screen.getByText(/Photo coming soon/i)).toBeInTheDocument();
+      unmount();
+    }
+  });
+
   it('filters by sub-category and search on Chocolates page', () => {
     wrap(<Chocolates />);
     const chocCount = products.filter((p) => p.category === 'chocolates').length;
