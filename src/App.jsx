@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import Header from './components/Header';
@@ -19,6 +19,45 @@ import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsAndConditions from './pages/TermsAndConditions';
 import ReturnAndRefundPolicy from './pages/ReturnAndRefundPolicy';
 import ShippingPolicy from './pages/ShippingPolicy';
+
+function ScrollToTop({ mainRef }) {
+  const { pathname, hash } = useLocation();
+  const isFirstRender = useRef(true);
+
+  useEffect(() => {
+    if (hash) return;
+
+    if (typeof window.scrollTo === 'function') {
+      const prefersReduced =
+        typeof window.matchMedia === 'function' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try {
+        window.scrollTo({ top: 0, left: 0, behavior: prefersReduced ? 'auto' : 'instant' });
+      } catch {
+        window.scrollTo(0, 0);
+      }
+    }
+
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+
+    const mainEl = mainRef?.current;
+    if (!mainEl) return;
+    const heading = mainEl.querySelector('h1');
+    const target = heading || mainEl;
+    if (heading && !heading.hasAttribute('tabindex')) {
+      heading.setAttribute('tabindex', '-1');
+      heading.classList.add('focus:outline-none');
+    }
+    if (typeof target.focus === 'function') {
+      target.focus({ preventScroll: true });
+    }
+  }, [pathname, hash, mainRef]);
+
+  return null;
+}
 
 function AnimatedRoutes() {
   const location = useLocation();
@@ -46,12 +85,15 @@ function AnimatedRoutes() {
 }
 
 export default function App() {
+  const mainRef = useRef(null);
+
   return (
     <CartProvider>
       <HashRouter>
+        <ScrollToTop mainRef={mainRef} />
         <div className="min-h-screen flex flex-col bg-choc-cream">
           <Header />
-          <main className="flex-1">
+          <main ref={mainRef} tabIndex={-1} className="flex-1 focus:outline-none">
             <AnimatedRoutes />
           </main>
           <Footer />

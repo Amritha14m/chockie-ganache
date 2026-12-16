@@ -14,7 +14,7 @@ export const policies = {
         blocks: [
           {
             type: 'paragraph',
-            text: 'All products are homemade and made to order. Orders must be placed in advance — delivery or pickup is scheduled from tomorrow onwards, and there are no same-day or walk-in orders.'
+            text: 'All products are homemade and made to order. Orders must be placed in advance, with delivery or pickup scheduled from tomorrow onwards, and there are no same-day or walk-in orders.'
           },
           {
             type: 'paragraph',

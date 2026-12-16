@@ -24,23 +24,23 @@ export default function Footer() {
       <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10 pb-10 border-b border-choc-cream/15">
           <div className="rounded-card">
-            <Link to="/" className="flex items-center gap-3 mb-4 rounded-control focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold">
+            <Link to="/" className="flex flex-col items-start gap-2.5 mb-3 rounded-control focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold">
               <img
                 src={assetUrl('/logo/logo.jpg')}
                 alt="Chockie Ganache Logo"
-                className="w-11 h-11 rounded-pill object-cover border border-choc-gold"
+                className="w-14 h-14 sm:w-16 sm:h-16 rounded-pill object-cover border-2 border-choc-gold"
               />
               <div>
-                <div className="font-display text-lg font-bold text-[#F3E9DA]">
+                <div className="font-display text-[20px] font-bold text-[#F3E9DA] leading-tight">
                   {businessInfo.name}
                 </div>
-                <div className="text-xs tracking-[0.1em] sm:tracking-[0.16em] uppercase text-choc-gold-light break-words">
+                <div className="text-[12px] tracking-[0.12em] sm:tracking-[0.16em] uppercase text-choc-gold-light break-words mt-0.5">
                   Homemade Chocolates &amp; Cakes
                 </div>
               </div>
             </Link>
-            <p className="text-sm text-[#F3E9DA] leading-relaxed">
-              Crafting homemade chocolates, celebration cakes, fudges, and brownies in Bangalore since {siteConfig.establishedYear} with ethically sourced ingredients and care.
+            <p className="text-[14px] text-[#F3E9DA] leading-relaxed">
+              Homemade chocolates, cakes and brownies in Bangalore.
             </p>
           </div>
 
@@ -99,31 +99,20 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 sm:pl-24 sm:pr-[96px] flex flex-col md:flex-row md:items-center md:justify-between gap-4 text-[16px] sm:text-[17px] leading-relaxed text-[#F3E9DA] rounded-card">
-          <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
-            <div>
-              Copyright &copy; {new Date().getFullYear()} {businessInfo.name}. All Rights Reserved.
-            </div>
-            <div>
-              Powered by{' '}
-              <a
-                href={siteConfig.grexotixUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-choc-gold-light hover:text-[#FFF8EF] underline decoration-choc-gold/50 underline-offset-4 transition-colors rounded-control focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold"
-              >
-                Grexotix
-              </a>
-            </div>
+        <div className="pt-6 sm:pl-24 sm:pr-[96px] flex flex-col md:flex-row md:items-center md:justify-between gap-2 text-center md:text-left text-[14px] leading-relaxed text-[#F3E9DA] rounded-card">
+          <div>
+            Copyright &copy; {new Date().getFullYear()} {businessInfo.name}. All Rights Reserved.
           </div>
-
-          <div className="flex flex-wrap items-center gap-6">
-            <NavLink to="/privacy-policy" className={footerNavClass}>
-              Privacy Policy
-            </NavLink>
-            <NavLink to="/terms-and-conditions" className={footerNavClass}>
-              Terms and Conditions
-            </NavLink>
+          <div>
+            Powered by{' '}
+            <a
+              href={siteConfig.grexotixUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-choc-gold-light hover:text-[#FFF8EF] underline decoration-choc-gold/50 underline-offset-4 transition-colors rounded-control focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold"
+            >
+              Grexotix
+            </a>
           </div>
         </div>
       </div>

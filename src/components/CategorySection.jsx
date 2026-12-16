@@ -15,7 +15,7 @@ export default function CategorySection() {
             Shop by Category
           </h2>
           <p className="text-sm text-choc-muted">
-            Explore our four signature worlds—celebration cakes, homemade chocolates, fudgy brownies, and rich chocolate fudges.
+            Explore our four signature collections: celebration cakes, homemade chocolates, fudgy brownies, and rich chocolate fudges.
           </p>
         </div>
 

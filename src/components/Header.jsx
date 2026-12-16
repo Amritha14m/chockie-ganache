@@ -20,16 +20,13 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [cartBouncing, setCartBouncing] = useState(false);
   const prevCountRef = useRef(totalCount);
-  const topBarRef = useRef(null);
   const headerRef = useRef(null);
 
   useEffect(() => {
     const updateHeaderHeight = () => {
-      const topH = topBarRef.current ? topBarRef.current.offsetHeight : 0;
       const hdrH = headerRef.current ? headerRef.current.offsetHeight : 0;
-      const total = topH + hdrH;
-      if (total > 0) {
-        document.documentElement.style.setProperty('--site-header-height', `${total}px`);
+      if (hdrH > 0) {
+        document.documentElement.style.setProperty('--site-header-height', `${hdrH}px`);
       }
     };
     updateHeaderHeight();
@@ -55,7 +52,7 @@ export default function Header() {
   }, [totalCount]);
 
   const navLinkClass = ({ isActive }) =>
-    `relative text-[18px] xl:text-[19px] font-medium transition-colors py-1.5 whitespace-nowrap after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-choc-gold after:origin-left after:transition-transform after:duration-300 ${
+    `relative text-[16px] xl:text-[17px] font-medium transition-colors py-1.5 whitespace-nowrap after:content-[''] after:absolute after:left-0 after:bottom-0 after:w-full after:h-[2px] after:bg-choc-gold after:origin-left after:transition-transform after:duration-300 ${
       isActive
         ? 'text-choc-gold-dark font-semibold after:scale-x-100'
         : 'text-choc-dark hover:text-choc-gold-dark after:scale-x-0 hover:after:scale-x-100'
@@ -63,14 +60,6 @@ export default function Header() {
 
   return (
     <>
-      <div
-        ref={topBarRef}
-        className="bg-choc-dark text-choc-cream text-xs tracking-normal sm:tracking-wide py-2 px-3 sm:px-4 text-center border-b border-choc-gold/30 break-words"
-      >
-        Custom Cakes, Homemade Chocolates, Brownies &amp; Fudges &middot; WhatsApp:{' '}
-        <span className="text-choc-gold-light font-medium">{siteConfig.phoneDisplay}</span>
-      </div>
-
       <header
         ref={headerRef}
         className={`sticky top-0 z-40 bg-choc-cream border-b border-choc-rich/15 transition-shadow duration-300 ${
@@ -109,7 +98,7 @@ export default function Header() {
             <button
               type="button"
               onClick={openDrawer}
-              className={`inline-flex items-center justify-center gap-1 md:gap-2 min-w-[44px] min-h-[44px] px-2 md:px-4 py-2 rounded-control bg-choc-dark text-choc-cream text-[15px] md:text-[18px] font-semibold tracking-wide uppercase hover:bg-choc-cocoa transition-colors ${
+              className={`inline-flex items-center justify-center gap-1 md:gap-2 min-w-[44px] min-h-[44px] px-2 md:px-4 py-2 rounded-control bg-choc-dark text-choc-cream text-[15px] md:text-[16px] font-semibold tracking-wide uppercase hover:bg-choc-cocoa transition-colors ${
                 cartBouncing ? 'cart-bounce' : ''
               }`}
               aria-label={`Cart, ${totalCount} items`}

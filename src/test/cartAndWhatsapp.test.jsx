@@ -117,9 +117,9 @@ describe('WhatsApp Order Generation & Validation', () => {
     expect(msg).toContain('Delivery Address: 12 MG Road, Indiranagar, Bangalore 560038');
     expect(msg).toContain('Delivery / Pickup Date: 2026-12-15');
     expect(msg).toContain('1. Plain Dark');
-    expect(msg).toContain('Quantity: 2 — ₹360');
+    expect(msg).toContain('Quantity: 2 (₹360)');
     expect(msg).toContain('2. Red Velvet Cake');
-    expect(msg).toContain('Quantity: 1 — ₹1,200');
+    expect(msg).toContain('Quantity: 1 (₹1,200)');
     expect(msg).toContain('Estimated Total: ₹1,560');
     expect(msg).toContain('Agreed to Terms and Conditions: Yes');
 

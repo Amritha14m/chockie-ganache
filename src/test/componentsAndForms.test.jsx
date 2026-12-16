@@ -174,6 +174,15 @@ describe('Header & Footer', () => {
     expect(grexLink).toHaveAttribute('href', 'https://grexotix.com/');
     expect(grexLink).toHaveAttribute('target', '_blank');
     expect(grexLink).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(screen.getByText('Homemade chocolates, cakes and brownies in Bangalore.')).toBeInTheDocument();
+    // Duplicate bottom-bar policy links removed (kept only in Policies column)
+    expect(screen.getAllByRole('link', { name: 'Privacy Policy' })).toHaveLength(1);
+    expect(screen.getAllByRole('link', { name: 'Terms and Conditions' })).toHaveLength(1);
+  });
+
+  it('omits the old top announcement bar above Header', () => {
+    wrap(<Header />);
+    expect(screen.queryByText(/Custom Cakes, Homemade Chocolates, Brownies & Fudges/i)).not.toBeInTheDocument();
   });
 });
 

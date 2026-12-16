@@ -682,7 +682,7 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
           const prem = getProductsByCategoryKey('Premium Chocolates');
           nextContext.lastCategory = 'chocolates';
           return {
-            text: `We have ${std.length + prem.length} chocolates — ${std.length} Standard Chocolates (from ${formatCurrency(180)}: ${std.map((p) => p.name).join(', ')}) and ${prem.length} Premium Chocolates (from ${formatCurrency(220)}: ${prem.map((p) => p.name).join(', ')}).`,
+            text: `We have ${std.length + prem.length} chocolates: ${std.length} Standard Chocolates (from ${formatCurrency(180)}: ${std.map((p) => p.name).join(', ')}) and ${prem.length} Premium Chocolates (from ${formatCurrency(220)}: ${prem.map((p) => p.name).join(', ')}).`,
             showWhatsApp: false
           };
         }
@@ -926,7 +926,7 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
       case 'occasion':
         if (hasAnyTerm(tokens, normalized, ['birthday', 'anniversary', 'kids'])) {
           return {
-            text: `For birthdays, anniversaries, or kids' celebrations, our Birthday & Anniversary Cakes (${formatCurrency(1200)} — Red Velvet, Chocolate Truffle, Chocolate Mousse, Black Forest, White Forest, and Pineapple) or Jar Cakes (${formatCurrency(150)}) are popular picks!`,
+            text: `For birthdays, anniversaries, or kids' celebrations, our Birthday & Anniversary Cakes (${formatCurrency(1200)}: Red Velvet, Chocolate Truffle, Chocolate Mousse, Black Forest, White Forest, and Pineapple) or Jar Cakes (${formatCurrency(150)}) are popular picks!`,
             showWhatsApp: false
           };
         }

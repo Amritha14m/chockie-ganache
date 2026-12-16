@@ -33,7 +33,7 @@ export function getChatbotResponse(rawQuery) {
 
   if (matchedProducts.length > 0 && matchedProducts.length <= 4 && !query.includes('how')) {
     const list = matchedProducts
-      .map((p) => `• ${p.name} (${p.categoryLabel}) — ${formatCurrency(p.price)} — ${p.shortDesc}`)
+      .map((p) => `• ${p.name} (${p.categoryLabel}): ${formatCurrency(p.price)}. ${p.shortDesc}`)
       .join('\n');
     return {
       text: `Here is what I found in our catalogue:\n\n${list}`,

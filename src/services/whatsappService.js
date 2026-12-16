@@ -45,7 +45,7 @@ export function buildWhatsAppOrderMessage(cartItems, customer) {
     lines.push(`${index + 1}. ${item.name}${item.size ? ` (${item.size})` : ''}`);
     lines.push(
       hasPrice
-        ? `Quantity: ${qty} — ${formatCurrency(lineTotal)}`
+        ? `Quantity: ${qty} (${formatCurrency(lineTotal)})`
         : `Quantity: ${qty}`
     );
     lines.push('');
