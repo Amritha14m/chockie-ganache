@@ -42,7 +42,7 @@ export function buildWhatsAppOrderMessage(cartItems, customer) {
     const lineTotal = hasPrice ? unitPrice * qty : 0;
     if (hasPrice) estimatedTotal += lineTotal;
 
-    lines.push(`${index + 1}. ${item.name}`);
+    lines.push(`${index + 1}. ${item.name}${item.size ? ` (${item.size})` : ''}`);
     lines.push(
       hasPrice
         ? `Quantity: ${qty} — ${formatCurrency(lineTotal)}`

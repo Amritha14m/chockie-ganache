@@ -1,21 +1,38 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingBag, Plus, Minus, Check } from 'lucide-react';
+import { ShoppingBag, Plus, Minus, Check, MessageSquare } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { buildGeneralWhatsAppUrl } from '../services/whatsappService';
 import { assetUrl } from '../utils/assetUrl';
 import { formatCurrency } from '../utils/formatPrice';
 import ProductImagePlaceholder from './ProductImagePlaceholder';
 
 export default function ProductCard({ product, dark = false }) {
   const { addToCart } = useCart();
+  const hasSizes = Array.isArray(product.sizes) && product.sizes.length > 0;
+  const defaultSize = hasSizes
+    ? product.defaultSize || product.sizes[0].size
+    : null;
+
+  const [selectedSize, setSelectedSize] = useState(defaultSize);
   const [qty, setQty] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
 
+  const smallestPrice = hasSizes && !product.priceOnRequest
+    ? Math.min(...product.sizes.map((s) => Number(s.price)))
+    : product.price;
+
   const handleAdd = () => {
-    addToCart(product, qty);
+    addToCart(product, qty, selectedSize);
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1200);
   };
+
+  const enquireUrl = buildGeneralWhatsAppUrl(
+    `Hello Chockie Ganache! I would like to enquire about ${qty} x ${product.name}${
+      selectedSize ? ` (${selectedSize})` : ''
+    }.`
+  );
 
   return (
     <article
@@ -65,16 +82,51 @@ export default function ProductCard({ product, dark = false }) {
             dark ? 'text-choc-gold-light' : 'text-choc-dark'
           }`}
         >
-          {formatCurrency(product.price)}
+          {product.priceOnRequest ? (
+            <span className="text-sm font-semibold text-choc-gold-dark">
+              Price on request via WhatsApp
+            </span>
+          ) : hasSizes ? (
+            `From ${formatCurrency(smallestPrice)}`
+          ) : (
+            formatCurrency(product.price)
+          )}
         </div>
 
         <p
-          className={`text-xs leading-relaxed mb-4 flex-1 ${
+          className={`text-xs leading-relaxed mb-3 flex-1 ${
             dark ? 'text-choc-cream/80' : 'text-choc-muted'
           }`}
         >
           {product.shortDesc}
         </p>
+
+        {hasSizes && (
+          <div className="mb-3.5" role="group" aria-label={`Select size for ${product.name}`}>
+            <div className="flex flex-wrap gap-1.5">
+              {product.sizes.map((opt) => {
+                const active = selectedSize === opt.size;
+                return (
+                  <button
+                    key={opt.size}
+                    type="button"
+                    onClick={() => setSelectedSize(opt.size)}
+                    aria-pressed={active}
+                    className={`px-3 py-1 min-h-[34px] rounded-pill text-xs font-semibold border transition-colors ${
+                      active
+                        ? 'bg-choc-dark text-choc-gold-light border-choc-dark'
+                        : dark
+                          ? 'bg-choc-dark/40 text-choc-cream border-choc-cream/25 hover:border-choc-gold'
+                          : 'bg-choc-cream/60 text-choc-dark border-choc-rich/20 hover:border-choc-dark'
+                    }`}
+                  >
+                    {opt.size}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
 
         <div
           className={`pt-3.5 border-t flex flex-wrap items-center justify-between gap-2 ${
@@ -106,18 +158,30 @@ export default function ProductCard({ product, dark = false }) {
           </div>
 
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={handleAdd}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-control text-base font-semibold uppercase tracking-wide transition-all duration-200 ${
-                justAdded
-                  ? 'bg-emerald-600 text-white'
-                  : 'bg-choc-gold text-choc-dark hover:bg-choc-gold-light'
-              }`}
-            >
-              {justAdded ? <Check className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
-              {justAdded ? 'Added' : 'Add to Cart'}
-            </button>
+            {product.priceOnRequest ? (
+              <a
+                href={enquireUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-control bg-choc-gold text-choc-dark hover:bg-choc-gold-light text-sm font-semibold uppercase tracking-wide transition-all duration-200"
+              >
+                <MessageSquare className="w-4 h-4" />
+                Enquire on WhatsApp
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={handleAdd}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-control text-base font-semibold uppercase tracking-wide transition-all duration-200 ${
+                  justAdded
+                    ? 'bg-emerald-600 text-white'
+                    : 'bg-choc-gold text-choc-dark hover:bg-choc-gold-light'
+                }`}
+              >
+                {justAdded ? <Check className="w-4 h-4" /> : <ShoppingBag className="w-4 h-4" />}
+                {justAdded ? 'Added' : 'Add to Cart'}
+              </button>
+            )}
 
             <Link
               to={`/product/${product.id}`}

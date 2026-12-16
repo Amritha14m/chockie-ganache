@@ -12,7 +12,15 @@ const grouped = new Map();
 for (const p of products) {
   const key = p.categoryLabel;
   if (!grouped.has(key)) grouped.set(key, []);
-  grouped.get(key).push(`${p.name}: ₹${Number(p.price).toLocaleString('en-IN')}`);
+  if (p.priceOnRequest || p.price === null || p.price === undefined) {
+    const sizeNames = Array.isArray(p.sizes) ? ` (${p.sizes.map((s) => s.size).join(', ')})` : '';
+    grouped.get(key).push(`${p.name}${sizeNames}: Price on request via WhatsApp`);
+  } else if (Array.isArray(p.sizes) && p.sizes.length > 0) {
+    const sizePrices = p.sizes.map((s) => `${s.size} ₹${Number(s.price).toLocaleString('en-IN')}`).join(' / ');
+    grouped.get(key).push(`${p.name}: ${sizePrices}`);
+  } else {
+    grouped.get(key).push(`${p.name}: ₹${Number(p.price).toLocaleString('en-IN')}`);
+  }
 }
 
 const productLines = [];

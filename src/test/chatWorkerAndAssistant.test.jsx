@@ -68,8 +68,9 @@ describe('Cloudflare Chat Worker — CORS, Rate Limit & Validation', () => {
   it('streams Gemini SSE chunks and includes generated shop/product knowledge in system prompt', async () => {
     const prompt = buildSystemPrompt();
     expect(prompt).toContain('Chockie Ganache');
-    expect(prompt).toContain('Red Velvet Cake: ₹1,200');
-    expect(prompt).toContain('Plain Dark: ₹180');
+    expect(prompt).toContain('Red Velvet Cake: 1 kg ₹1,200');
+    expect(prompt).toContain('Plain Dark: 100 g ₹180');
+    expect(prompt).toContain('Carrot Cake (1 kg, 1.5 kg, 2 kg): Price on request via WhatsApp');
 
     const encoder = new TextEncoder();
     const fakeGeminiStream = new ReadableStream({

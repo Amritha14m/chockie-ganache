@@ -185,10 +185,20 @@ describe('ProductCard & Shop Page', () => {
   it('renders ProductCard with formatted ₹ price and adds to cart', () => {
     wrap(<ProductCard product={products.find((p) => p.id === 'choc-plain-dark')} />);
     expect(screen.getByText('Plain Dark')).toBeInTheDocument();
-    expect(screen.getByText('₹180')).toBeInTheDocument();
+    expect(screen.getByText('From ₹180')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '250 g' })).toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole('button', { name: '250 g' }));
     fireEvent.click(screen.getByRole('button', { name: /Add to Cart/i }));
     expect(screen.getByRole('button', { name: /Added/i })).toBeInTheDocument();
+  });
+
+  it('renders price-on-request cakes with Enquire on WhatsApp instead of Add to Cart', () => {
+    const carrot = products.find((p) => p.id === 'cake-carrot');
+    wrap(<ProductCard product={carrot} />);
+    expect(screen.getByText('Price on request via WhatsApp')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Enquire on WhatsApp/i })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /Add to Cart/i })).not.toBeInTheDocument();
   });
 
   it('uses unique cake and jar cake images for all 12 cake products with no placeholders', () => {
@@ -271,7 +281,7 @@ describe('Floating Chatbots', () => {
 
     await waitFor(
       () => {
-        expect(screen.getByText(/6 celebration cakes/i)).toBeInTheDocument();
+        expect(screen.getByText(/9 celebration cakes/i)).toBeInTheDocument();
       },
       { timeout: 1500 }
     );

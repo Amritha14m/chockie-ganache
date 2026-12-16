@@ -129,16 +129,47 @@ function detectRegionalLanguage(rawText, tokens) {
   return hits >= 2;
 }
 
+function detectRequestedSize(rawInput, normalized) {
+  const rawLower = String(rawInput || '').toLowerCase();
+  if (/1\.5\s*kg|1\s+5\s*kg/.test(rawLower) || /\b1\s+5\s*kg\b/.test(normalized)) return '1.5 kg';
+  if (/\b2\s*kg\b/.test(rawLower) || /\b2\s*kg\b/.test(normalized)) return '2 kg';
+  if (/\b1\s*kg\b/.test(rawLower) || /\b1\s*kg\b/.test(normalized)) return '1 kg';
+  if (/\b100\s*(g|gm|gms|gram|grams)\b/.test(rawLower)) return '100 g';
+  if (/\b250\s*(g|gm|gms|gram|grams)\b/.test(rawLower)) return '250 g';
+  if (/\b500\s*(g|gm|gms|gram|grams)\b/.test(rawLower)) return '500 g';
+  return null;
+}
+
+function formatProductLabel(p, requestedSize = null) {
+  if (p.priceOnRequest || p.price === null || p.price === undefined) {
+    return `${p.name} (price on request via WhatsApp)`;
+  }
+  if (requestedSize && Array.isArray(p.sizes)) {
+    const opt = p.sizes.find((s) => s.size === requestedSize);
+    if (opt) return `${p.name} (${opt.size}: ${formatCurrency(opt.price)})`;
+  }
+  if (Array.isArray(p.sizes) && p.sizes.length > 0) {
+    return `${p.name} (from ${formatCurrency(p.price)})`;
+  }
+  return `${p.name} (${formatCurrency(p.price)})`;
+}
+
 function findMatchingProducts(tokens, normalized) {
   const genericProductWords = new Set([
     ...STOP_WORDS,
     'price', 'prices', 'cost', 'rate', 'much', 'prise', 'available', 'order', 'delivery',
     'delivary', 'cake', 'cakes', 'brownie', 'brownies', 'chocolate', 'chocolates',
-    'choclate', 'standard', 'premium', 'allergy', 'check'
+    'choclate', 'standard', 'premium', 'allergy', 'check', 'kg', 'g', 'gm', 'gram', 'grams',
+    '100', '250', '500', '1', '2', '5', '100g', '250g', '500g', '1kg', '2kg', 'size', 'sizes'
   ]);
 
   const meaningful = tokens.filter((t) => t.length >= 3 && !genericProductWords.has(t));
   if (meaningful.length === 0) return { items: [], score: 0 };
+
+  const askedChocolateNotBrownie =
+    hasAnyTerm(tokens, normalized, ['chocolate', 'chocolates', 'choc', 'choclate']) &&
+    !hasAnyTerm(tokens, normalized, ['brownie', 'brownies', 'browne']);
+  const askedBrownie = hasAnyTerm(tokens, normalized, ['brownie', 'brownies', 'browne']);
 
   const scored = [];
   for (const p of products) {
@@ -166,8 +197,9 @@ function findMatchingProducts(tokens, normalized) {
     const isJar = p.categoryLabel === 'Jar Cakes';
     if (score > 0 && userAskedJar && isJar) score += 3;
     if (score > 0 && !userAskedJar && p.category === 'cakes' && !isJar) score += 1;
+    if (score > 0 && askedChocolateNotBrownie && p.category === 'chocolates') score += 2;
+    if (score > 0 && askedBrownie && p.category === 'brownies') score += 2;
 
-    // Require at least 2 matching tokens or an exact full-name match, unless it's a single distinctive word
     if (score >= 4 && (tokenHits >= 1 || normalized.includes(nameNorm))) {
       scored.push({ product: p, score });
     }
@@ -217,11 +249,11 @@ function getProductsByCategoryKey(catKey) {
   return products.filter((p) => p.categoryLabel === catKey);
 }
 
-function formatCategorySummary(catKey, seed) {
+function formatCategorySummary(catKey, seed, requestedSize = null) {
   const items = getProductsByCategoryKey(catKey);
   if (items.length === 0) return null;
 
-  const list = items.map((p) => `${p.name} (${formatCurrency(p.price)})`).join(', ');
+  const list = items.map((p) => formatProductLabel(p, requestedSize)).join(', ');
   const label = catKey === 'cakes' ? 'cakes and jar cakes' : catKey;
 
   return pickVariation(
@@ -250,6 +282,7 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
   const nextContext = {
     lastProductId: prevContext.lastProductId || null,
     lastCategory: prevContext.lastCategory || null,
+    lastSize: prevContext.lastSize || null,
     turnCount: turn
   };
 
@@ -351,6 +384,8 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
   }
 
   // 4. Score every candidate topic independently
+  const requestedSize = detectRequestedSize(raw, normalized);
+  if (requestedSize) nextContext.lastSize = requestedSize;
   const productMatch = findMatchingProducts(tokens, normalized);
   const detectedCategory = detectCategory(tokens, normalized);
   const isFollowUpWord = hasAnyTerm(tokens, normalized, ['it', 'this', 'that', 'one', 'dark one', 'same', 'they', 'those']);
@@ -468,22 +503,24 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
       { term: 'cod', weight: 7 },
       { term: 'cash', weight: 6 }
     ]),
-    custom: scoreTermList(tokens, normalized, [
-      { term: 'custom', weight: 8 },
-      { term: 'customise', weight: 8 },
-      { term: 'customize', weight: 8 },
-      { term: 'photo cake', weight: 9 },
-      { term: 'theme', weight: 7 },
-      { term: 'size', weight: 6 },
-      { term: 'sizes', weight: 6 },
-      { term: 'weight', weight: 6 },
-      { term: 'weights', weight: 6 },
-      { term: 'half kg', weight: 8 },
-      { term: '1kg', weight: 8 },
-      { term: 'kg', weight: 5 },
-      { term: 'gram', weight: 6 },
-      { term: 'grams', weight: 6 }
-    ]),
+    custom: requestedSize && !hasAnyTerm(tokens, normalized, ['custom', 'customise', 'customize', 'theme', 'photo cake'])
+      ? 0
+      : scoreTermList(tokens, normalized, [
+          { term: 'custom', weight: 8 },
+          { term: 'customise', weight: 8 },
+          { term: 'customize', weight: 8 },
+          { term: 'photo cake', weight: 9 },
+          { term: 'theme', weight: 7 },
+          { term: 'size', weight: 6 },
+          { term: 'sizes', weight: 6 },
+          { term: 'weight', weight: 6 },
+          { term: 'weights', weight: 6 },
+          { term: 'half kg', weight: 8 },
+          { term: '1kg', weight: 8 },
+          { term: 'kg', weight: 5 },
+          { term: 'gram', weight: 6 },
+          { term: 'grams', weight: 6 }
+        ]),
     delivery: scoreTermList(tokens, normalized, [
       { term: 'same day', weight: 9 },
       { term: 'delivery', weight: 8 },
@@ -565,6 +602,13 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
       { term: 'evlo', weight: 6 },
       { term: 'eshtu', weight: 6 }
     ]),
+    sizes_info: scoreTermList(tokens, normalized, [
+      { term: 'what sizes', weight: 10 },
+      { term: 'available sizes', weight: 10 },
+      { term: 'size options', weight: 9 },
+      { term: 'sizes', weight: 8 },
+      { term: 'weights', weight: 7 }
+    ]),
     product: productMatch.score,
     category: detectedCategory ? 6 : 0
   };
@@ -610,7 +654,7 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
           const jars = getProductsByCategoryKey('Jar Cakes');
           nextContext.lastCategory = 'cakes';
           return {
-            text: `We have ${celebration.length} celebration cakes (${formatCurrency(1200)} each): ${celebration.map((p) => p.name).join(', ')}, and ${jars.length} jar cakes (${formatCurrency(150)} each) in the same six flavours.`,
+            text: `We have ${celebration.length} celebration cakes (6 priced from ${formatCurrency(1200)} and 3 price on request: ${celebration.map((p) => p.name).join(', ')}), and ${jars.length} jar cakes (${formatCurrency(150)} each).`,
             showWhatsApp: false
           };
         }
@@ -618,7 +662,7 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
           const brownies = getProductsByCategoryKey('brownies');
           nextContext.lastCategory = 'brownies';
           return {
-            text: `We have ${brownies.length} brownies: ${brownies.map((p) => `${p.name} (${formatCurrency(p.price)})`).join(', ')}.`,
+            text: `We have ${brownies.length} brownies: ${brownies.map((p) => formatProductLabel(p, requestedSize)).join(', ')}.`,
             showWhatsApp: false
           };
         }
@@ -627,12 +671,12 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
           const prem = getProductsByCategoryKey('Premium Chocolates');
           nextContext.lastCategory = 'chocolates';
           return {
-            text: `We have ${std.length + prem.length} chocolates — ${std.length} Standard Chocolates (${formatCurrency(180)} each: ${std.map((p) => p.name).join(', ')}) and ${prem.length} Premium Chocolates (${formatCurrency(220)} each: ${prem.map((p) => p.name).join(', ')}).`,
+            text: `We have ${std.length + prem.length} chocolates — ${std.length} Standard Chocolates (from ${formatCurrency(180)}: ${std.map((p) => p.name).join(', ')}) and ${prem.length} Premium Chocolates (from ${formatCurrency(220)}: ${prem.map((p) => p.name).join(', ')}).`,
             showWhatsApp: false
           };
         }
         return {
-          text: `We have ${products.length} homemade products in total: 6 celebration cakes (${formatCurrency(1200)}), 6 jar cakes (${formatCurrency(150)}), 5 brownies (${formatCurrency(60)}–${formatCurrency(70)}), 3 standard chocolates (${formatCurrency(180)}), and 5 premium chocolates (${formatCurrency(220)}).`,
+          text: `We have ${products.length} homemade products in total: 9 celebration cakes (6 from ${formatCurrency(1200)} + 3 price on request), 6 jar cakes (${formatCurrency(150)}), 5 brownies (from ${formatCurrency(60)}–${formatCurrency(70)}), 3 standard chocolates (from ${formatCurrency(180)}), and 5 premium chocolates (from ${formatCurrency(220)}).`,
           showWhatsApp: false
         };
       }
@@ -641,35 +685,107 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
         const primary = productMatch.items[0];
         nextContext.lastProductId = primary.id;
         nextContext.lastCategory = primary.categoryLabel;
-        if (productMatch.items.length === 1) {
+
+        const formatSingleProductReply = (item) => {
+          if (item.priceOnRequest) {
+            const sizePart = requestedSize
+              ? ` (${requestedSize})`
+              : Array.isArray(item.sizes)
+                ? ` (${item.sizes.map((s) => s.size).join(', ')})`
+                : '';
+            return {
+              text: `${item.name}${sizePart} is price on request via WhatsApp. ${item.shortDesc}`,
+              showWhatsApp: true
+            };
+          }
+
+          if (requestedSize && Array.isArray(item.sizes)) {
+            const opt = item.sizes.find((s) => s.size === requestedSize);
+            if (opt) {
+              return {
+                text: `${item.name} (${opt.size}) is ${formatCurrency(opt.price)}. ${item.shortDesc}`,
+                showWhatsApp: false
+              };
+            }
+          }
+
+          if (Array.isArray(item.sizes) && item.sizes.length > 0) {
+            const sizePrices = item.sizes
+              .map((s) => `${s.size} ${formatCurrency(s.price)}`)
+              .join(' / ');
+            return {
+              text: `${item.name} (${item.categoryLabel}) starts at ${formatCurrency(item.price)} (${sizePrices}). ${item.shortDesc}`,
+              showWhatsApp: false
+            };
+          }
+
           return {
             text: pickVariation(
               [
-                `${primary.name} (${primary.categoryLabel}) is ${formatCurrency(primary.price)}. ${primary.shortDesc}`,
-                `Our ${primary.name} is priced at ${formatCurrency(primary.price)} under ${primary.categoryLabel}. ${primary.shortDesc}`
+                `${item.name} (${item.categoryLabel}) is ${formatCurrency(item.price)}. ${item.shortDesc}`,
+                `Our ${item.name} is priced at ${formatCurrency(item.price)} under ${item.categoryLabel}. ${item.shortDesc}`
               ],
               turn
             ),
             showWhatsApp: false
           };
+        };
+
+        if (productMatch.items.length === 1) {
+          return formatSingleProductReply(primary);
         }
         const topThree = productMatch.items.slice(0, 3);
-        const list = topThree.map((p) => `${p.name} (${formatCurrency(p.price)})`).join(', ');
-        return { text: `Here are the matching items: ${list}.`, showWhatsApp: false };
+        const list = topThree.map((p) => formatProductLabel(p, requestedSize)).join(', ');
+        return {
+          text: `Here are the matching items: ${list}.`,
+          showWhatsApp: topThree.some((p) => p.priceOnRequest)
+        };
       }
 
       case 'category': {
         nextContext.lastCategory = detectedCategory;
         nextContext.lastProductId = null;
-        return { text: formatCategorySummary(detectedCategory, turn), showWhatsApp: false };
+        return {
+          text: formatCategorySummary(detectedCategory, turn, requestedSize),
+          showWhatsApp: false
+        };
+      }
+
+      case 'sizes_info': {
+        if (productMatch.items.length > 0) return renderTopic('product');
+        if (isFollowUpWord && nextContext.lastProductId) {
+          const p = products.find((item) => item.id === nextContext.lastProductId);
+          if (p) {
+            if (Array.isArray(p.sizes) && p.sizes.length > 0) {
+              const sizeStr = p.priceOnRequest
+                ? p.sizes.map((s) => `${s.size} (price on request)`).join(', ')
+                : p.sizes.map((s) => `${s.size} (${formatCurrency(s.price)})`).join(', ');
+              return {
+                text: `${p.name} is available in: ${sizeStr}.`,
+                showWhatsApp: Boolean(p.priceOnRequest)
+              };
+            }
+            return {
+              text: `${p.name} comes in a single-serve jar at ${formatCurrency(p.price)}.`,
+              showWhatsApp: false
+            };
+          }
+        }
+        return {
+          text: 'Our celebration cakes come in 1 kg, 1.5 kg, and 2 kg. Jar cakes come in a single-serve jar (no size options). Standard chocolates, premium chocolates, and brownies come in 100 g, 250 g, and 500 g.',
+          showWhatsApp: false
+        };
       }
 
       case 'cheapest': {
-        const cheapest = [...products].sort((a, b) => a.price - b.price)[0];
+        const priced = products
+          .filter((p) => p.price !== null && p.price !== undefined)
+          .sort((a, b) => a.price - b.price);
+        const cheapest = priced[0];
         nextContext.lastProductId = cheapest.id;
         nextContext.lastCategory = cheapest.categoryLabel;
         return {
-          text: `Our most affordable treat is the ${cheapest.name} at ${formatCurrency(cheapest.price)}, and all other brownies are ${formatCurrency(70)}. Jar cakes start at ${formatCurrency(150)}.`,
+          text: `Our most affordable treat is the ${cheapest.name} (${cheapest.defaultSize || '100 g'}) at ${formatCurrency(cheapest.price)}, and all other brownies start at ${formatCurrency(70)}. Jar cakes are ${formatCurrency(150)}.`,
           showWhatsApp: false
         };
       }
@@ -689,16 +805,28 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
       case 'price': {
         if (productMatch.items.length > 0) return renderTopic('product');
         if (detectedCategory) return renderTopic('category');
-        if (isFollowUpWord && nextContext.lastProductId) {
+        if ((isFollowUpWord || requestedSize) && nextContext.lastProductId) {
           const p = products.find((item) => item.id === nextContext.lastProductId);
-          if (p) return { text: `${p.name} is ${formatCurrency(p.price)}.`, showWhatsApp: false };
+          if (p) {
+            if (p.priceOnRequest) {
+              return {
+                text: `${p.name}${requestedSize ? ` (${requestedSize})` : ''} is price on request via WhatsApp.`,
+                showWhatsApp: true
+              };
+            }
+            if (requestedSize && Array.isArray(p.sizes)) {
+              const opt = p.sizes.find((s) => s.size === requestedSize);
+              if (opt) return { text: `${p.name} (${opt.size}) is ${formatCurrency(opt.price)}.`, showWhatsApp: false };
+            }
+            return { text: `${p.name} is ${formatCurrency(p.price)}.`, showWhatsApp: false };
+          }
         }
-        if (isFollowUpWord && nextContext.lastCategory) {
-          const summary = formatCategorySummary(nextContext.lastCategory, turn);
+        if ((isFollowUpWord || requestedSize) && nextContext.lastCategory) {
+          const summary = formatCategorySummary(nextContext.lastCategory, turn, requestedSize);
           if (summary) return { text: summary, showWhatsApp: false };
         }
         return {
-          text: `Our Standard Chocolates are ${formatCurrency(180)}, Premium Chocolates are ${formatCurrency(220)}, Brownies are ${formatCurrency(60)}–${formatCurrency(70)}, Jar Cakes are ${formatCurrency(150)}, and Birthday & Anniversary Cakes are ${formatCurrency(1200)}.`,
+          text: `Our Standard Chocolates start at ${formatCurrency(180)}, Premium Chocolates at ${formatCurrency(220)}, Brownies at ${formatCurrency(60)}–${formatCurrency(70)}, Jar Cakes at ${formatCurrency(150)}, and Birthday & Anniversary Cakes at ${formatCurrency(1200)}.`,
           showWhatsApp: false
         };
       }
@@ -725,7 +853,10 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
         let prefix = '';
         if (isFollowUpWord && nextContext.lastProductId && productMatch.items.length === 0) {
           const p = products.find((item) => item.id === nextContext.lastProductId);
-          if (p) prefix = `Yes, you can order ${p.name} (${formatCurrency(p.price)})! `;
+          if (p) {
+            const pInfo = p.priceOnRequest ? '(price on request)' : `(${formatCurrency(p.price)})`;
+            prefix = `Yes, you can order ${p.name} ${pInfo}! `;
+          }
         }
         return {
           text: `${prefix}To order: 1) Add items to your cart on the website. 2) Open the Cart and fill in your name, mobile number, delivery address, and a delivery date from tomorrow onwards. 3) Tap "Proceed to WhatsApp Order" so our team can confirm your order on WhatsApp.`,
@@ -799,6 +930,41 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
 
   // Context-only follow-ups when no main topic scored >= MIN_CONFIDENCE
   if (candidates.length === 0) {
+    if (requestedSize && nextContext.lastProductId) {
+      const p = products.find((item) => item.id === nextContext.lastProductId);
+      if (p) {
+        if (p.priceOnRequest) {
+          return {
+            text: appendRegionalNote(`${p.name} (${requestedSize}) is price on request via WhatsApp.`),
+            showWhatsApp: true,
+            followUps: [],
+            context: nextContext
+          };
+        }
+        const opt = Array.isArray(p.sizes) ? p.sizes.find((s) => s.size === requestedSize) : null;
+        if (opt) {
+          return {
+            text: appendRegionalNote(`${p.name} (${opt.size}) is ${formatCurrency(opt.price)}.`),
+            showWhatsApp: false,
+            followUps: [],
+            context: nextContext
+          };
+        }
+      }
+    }
+
+    if (requestedSize && nextContext.lastCategory) {
+      const summary = formatCategorySummary(nextContext.lastCategory, turn, requestedSize);
+      if (summary) {
+        return {
+          text: appendRegionalNote(summary),
+          showWhatsApp: false,
+          followUps: [],
+          context: nextContext
+        };
+      }
+    }
+
     if (isFollowUpWord && tokens.includes('dark') && nextContext.lastCategory) {
       const darkMatch = products.find(
         (p) =>

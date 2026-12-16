@@ -111,7 +111,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
 
         {cartItems.map((item, idx) => (
           <div
-            key={item.id}
+            key={`${item.id}-${item.size || 'default'}`}
             className="flex gap-4 p-4 bg-white rounded-card border border-choc-rich/15 shadow-sm transition-all duration-200"
           >
             <div className="w-20 h-20 rounded-control overflow-hidden shrink-0 bg-choc-cream">
@@ -132,6 +132,7 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
                     {item.name}
                   </h4>
                   <p className="text-xs text-choc-muted">
+                    {item.size ? `Size: ${item.size} · ` : ''}
                     {formatCurrency(item.price)} each
                   </p>
                 </div>
@@ -174,13 +175,18 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
           </div>
         ))}
 
-        <div className="flex items-center justify-between p-4 bg-white rounded-card border border-choc-gold/40">
-          <span className="font-display text-base font-semibold text-choc-dark">
-            Estimated total
-          </span>
-          <span className="font-display text-xl font-bold text-choc-dark">
-            {formatCurrency(pricedSubtotal)}
-          </span>
+        <div className="p-4 bg-white rounded-card border border-choc-gold/40">
+          <div className="flex items-center justify-between">
+            <span className="font-display text-base font-semibold text-choc-dark">
+              Estimated total
+            </span>
+            <span className="font-display text-xl font-bold text-choc-dark">
+              {formatCurrency(pricedSubtotal)}
+            </span>
+          </div>
+          <p className="text-xs text-choc-muted mt-1">
+            Final price is confirmed on WhatsApp.
+          </p>
         </div>
       </div>
 

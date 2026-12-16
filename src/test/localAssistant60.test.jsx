@@ -84,11 +84,11 @@ const SAMPLE_CASES = [
   { q: 'order hege madodu?', expectRegex: /WhatsApp.*simple English/is },
 
   // Count questions (64-68)
-  { q: 'how many cakes are there', expectRegex: /6 celebration cakes.*6 jar cakes/i },
+  { q: 'how many cakes are there', expectRegex: /9 celebration cakes.*6 jar cakes/i },
   { q: 'how many jar cakes do you have?', expectRegex: /6 jar cakes/i },
   { q: 'how many brownies?', expectRegex: /5 brownies/i },
   { q: 'how many chocolates?', expectRegex: /8 chocolates/i },
-  { q: 'how many products in total?', expectRegex: /25 homemade products/i },
+  { q: 'how many products in total?', expectRegex: /28 homemade products/i },
 
   // Shop identity, strict location, typos, short & one-word questions (69-108)
   { q: 'where is this shop located', expectRegex: /^We are at Balaji Layout, Tata Nagar Circle, Bangalore - 560094\.$/i },
@@ -100,7 +100,7 @@ const SAMPLE_CASES = [
   { q: 'who runs this', expectRegex: /Chockie Ganache/i },
   { q: 'since when', expectRegex: /2022/i },
   { q: 'is it homemade', expectRegex: /homemade cakes, brownies, and chocolates/i },
-  { q: 'how manu cakes are there', expectRegex: /^We have 6 celebration cakes.*6 jar cakes.*six flavours\.$/i },
+  { q: 'how manu cakes are there', expectRegex: /^We have 9 celebration cakes.*6 jar cakes.*$/i },
   { q: 'cakes', expectRegex: /Red Velvet Cake.*₹1,200/i },
   { q: 'brownies', expectRegex: /Dark Chocolate Brownie.*₹60/i },
   { q: 'chocolates', expectRegex: /Plain Dark.*₹180/i },
@@ -130,7 +130,16 @@ const SAMPLE_CASES = [
   { q: 'crunchy milk', expectRegex: /Crunchy Milk.*₹220/i },
   { q: 'locaton?', expectRegex: /^We are at Balaji Layout, Tata Nagar Circle, Bangalore - 560094\.$/i },
   { q: 'adress pls', expectRegex: /^We are at Balaji Layout, Tata Nagar Circle, Bangalore - 560094\.$/i },
-  { q: 'do you have macarons?', expectRegex: /I'm not sure about that one\. Our team can help you on WhatsApp\./i }
+  { q: 'do you have macarons?', expectRegex: /I'm not sure about that one\. Our team can help you on WhatsApp\./i },
+
+  // Size-based pricing & 3 new cakes (109-115)
+  { q: 'price of a 2 kg red velvet cake', expectRegex: /Red Velvet Cake \(2 kg\) is ₹2,400/i },
+  { q: 'how much is 250 g of dark chocolate', expectRegex: /Plain Dark \(250 g: ₹450\)/i },
+  { q: 'do you have carrot cake', expectRegex: /Carrot Cake.*price on request via WhatsApp/i },
+  { q: 'what sizes are available', expectRegex: /1 kg, 1\.5 kg, and 2 kg.*100 g, 250 g, and 500 g/i },
+  { q: 'what is the price of the coconut cake', expectRegex: /Coconut Chocolate Cake.*price on request via WhatsApp/i },
+  { q: 'do you have chocolate tub cake?', expectRegex: /Chocolate Tub Cake.*price on request via WhatsApp/i },
+  { q: 'how much for 500 g brownies', expectRegex: /Dark Chocolate Walnut Brownie \(500 g: ₹350\).*Dark Chocolate Brownie \(500 g: ₹300\)/i }
 ];
 
 describe('Local Automated Assistant — 60+ Customer Questions & Follow-ups', () => {
@@ -156,9 +165,13 @@ describe('Local Automated Assistant — 60+ Customer Questions & Follow-ups', ()
     expect(shopName.showWhatsApp).toBe(false);
 
     const cakesCount = getLocalAssistantReply('how manu cakes are there', {});
-    expect(cakesCount.text).toMatch(/6 celebration cakes.*6 jar cakes/i);
+    expect(cakesCount.text).toMatch(/9 celebration cakes.*6 jar cakes/i);
     expect(cakesCount.text).not.toMatch(/Balaji Layout|custom|Get Directions/i);
     expect(cakesCount.showWhatsApp).toBe(false);
+
+    const coconut = getLocalAssistantReply('what is the price of the coconut cake', {});
+    expect(coconut.text).toMatch(/Coconut Chocolate Cake.*price on request via WhatsApp/i);
+    expect(coconut.showWhatsApp).toBe(true);
 
     const priceOnly = getLocalAssistantReply('Red Velvet Cake price', {});
     expect(priceOnly.text).toContain('₹1,200');
@@ -192,5 +205,11 @@ describe('Local Automated Assistant — 60+ Customer Questions & Follow-ups', ()
     // Turn 4: Switch to jar cakes -> "and jar cakes?"
     const t4 = getLocalAssistantReply('and jar cakes?', t3.context);
     expect(t4.text).toMatch(/Red Velvet Jar Cake.*₹150/i);
+
+    // Turn 5: Ask about Red Velvet Cake then follow up with "what about 2 kg?"
+    const t5 = getLocalAssistantReply('Red Velvet Cake', {});
+    expect(t5.text).toMatch(/1 kg ₹1,200.*2 kg ₹2,400/i);
+    const t6 = getLocalAssistantReply('what about 2 kg?', t5.context);
+    expect(t6.text).toMatch(/Red Velvet Cake \(2 kg\) is ₹2,400/i);
   });
 });

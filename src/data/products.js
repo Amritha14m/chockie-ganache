@@ -1,15 +1,52 @@
 /**
  * Chockie Ganache — Final Client Product Catalogue
- * Prices are plain INR amounts with no weight, gram, or size units.
+ *
+ * All product prices and size options are kept here in one place for easy updates.
+ * NOTE: Sizes beyond the first (default) size are estimates to be confirmed with the client.
  */
+export const SIZE_PRICE_OPTIONS = {
+  standardChocolates: [
+    { size: '100 g', price: 180 },
+    { size: '250 g', price: 450 },
+    { size: '500 g', price: 900 }
+  ],
+  premiumChocolates: [
+    { size: '100 g', price: 220 },
+    { size: '250 g', price: 550 },
+    { size: '500 g', price: 1100 }
+  ],
+  darkBrownie: [
+    { size: '100 g', price: 60 },
+    { size: '250 g', price: 150 },
+    { size: '500 g', price: 300 }
+  ],
+  otherBrownies: [
+    { size: '100 g', price: 70 },
+    { size: '250 g', price: 175 },
+    { size: '500 g', price: 350 }
+  ],
+  pricedCakes: [
+    { size: '1 kg', price: 1200 },
+    { size: '1.5 kg', price: 1800 },
+    { size: '2 kg', price: 2400 }
+  ],
+  enquiryCakes: [
+    { size: '1 kg', price: null },
+    { size: '1.5 kg', price: null },
+    { size: '2 kg', price: null }
+  ]
+};
+
 export const products = [
-  // ================= CHOCOLATES: STANDARD (₹180) =================
+  // ================= CHOCOLATES: STANDARD (100 g ₹180 / 250 g ₹450 / 500 g ₹900) =================
   {
     id: 'choc-plain-dark',
     name: 'Plain Dark',
     category: 'chocolates',
     categoryLabel: 'Standard Chocolates',
-    price: 180,
+    price: SIZE_PRICE_OPTIONS.standardChocolates[0].price,
+    defaultSize: '100 g',
+    sizes: SIZE_PRICE_OPTIONS.standardChocolates,
     tag: 'Standard',
     image: '/images/choc-dark-molded.jpg',
     imageAlt: 'Plain Dark homemade chocolate',
@@ -22,7 +59,9 @@ export const products = [
     name: 'Plain Milk',
     category: 'chocolates',
     categoryLabel: 'Standard Chocolates',
-    price: 180,
+    price: SIZE_PRICE_OPTIONS.standardChocolates[0].price,
+    defaultSize: '100 g',
+    sizes: SIZE_PRICE_OPTIONS.standardChocolates,
     tag: 'Standard',
     image: '/images/choc-milk-fingers.jpg',
     imageAlt: 'Plain Milk homemade chocolate',
@@ -35,7 +74,9 @@ export const products = [
     name: 'Plain White',
     category: 'chocolates',
     categoryLabel: 'Standard Chocolates',
-    price: 180,
+    price: SIZE_PRICE_OPTIONS.standardChocolates[0].price,
+    defaultSize: '100 g',
+    sizes: SIZE_PRICE_OPTIONS.standardChocolates,
     tag: 'Standard',
     image: '/images/choc-white-molded-tray.jpg',
     imageAlt: 'Plain White homemade chocolate',
@@ -44,13 +85,15 @@ export const products = [
     description: 'Silky homemade white chocolate molded with care for a sweet, creamy treat.'
   },
 
-  // ================= CHOCOLATES: PREMIUM (₹220) =================
+  // ================= CHOCOLATES: PREMIUM (100 g ₹220 / 250 g ₹550 / 500 g ₹1,100) =================
   {
     id: 'choc-dark-roasted-almond',
     name: 'Dark Roasted Almond',
     category: 'chocolates',
     categoryLabel: 'Premium Chocolates',
-    price: 220,
+    price: SIZE_PRICE_OPTIONS.premiumChocolates[0].price,
+    defaultSize: '100 g',
+    sizes: SIZE_PRICE_OPTIONS.premiumChocolates,
     tag: 'Premium',
     image: '/images/choc-dark-almond-closeup.jpg',
     imageAlt: 'Dark Roasted Almond homemade chocolate',
@@ -63,7 +106,9 @@ export const products = [
     name: 'Almond Crunch',
     category: 'chocolates',
     categoryLabel: 'Premium Chocolates',
-    price: 220,
+    price: SIZE_PRICE_OPTIONS.premiumChocolates[0].price,
+    defaultSize: '100 g',
+    sizes: SIZE_PRICE_OPTIONS.premiumChocolates,
     tag: 'Premium',
     image: '/images/choc-milk-almond.jpg',
     imageAlt: 'Almond Crunch homemade chocolate',
@@ -76,7 +121,9 @@ export const products = [
     name: 'Nut Milk',
     category: 'chocolates',
     categoryLabel: 'Premium Chocolates',
-    price: 220,
+    price: SIZE_PRICE_OPTIONS.premiumChocolates[0].price,
+    defaultSize: '100 g',
+    sizes: SIZE_PRICE_OPTIONS.premiumChocolates,
     tag: 'Premium',
     image: '/images/choc-milk-shells.jpg',
     imageAlt: 'Nut Milk homemade chocolate',
@@ -89,7 +136,9 @@ export const products = [
     name: 'Fruit & Nut',
     category: 'chocolates',
     categoryLabel: 'Premium Chocolates',
-    price: 220,
+    price: SIZE_PRICE_OPTIONS.premiumChocolates[0].price,
+    defaultSize: '100 g',
+    sizes: SIZE_PRICE_OPTIONS.premiumChocolates,
     tag: 'Premium',
     image: '/images/choc-fruit-nut.jpg',
     imageAlt: 'Fruit & Nut homemade chocolate',
@@ -102,7 +151,9 @@ export const products = [
     name: 'Crunchy Milk',
     category: 'chocolates',
     categoryLabel: 'Premium Chocolates',
-    price: 220,
+    price: SIZE_PRICE_OPTIONS.premiumChocolates[0].price,
+    defaultSize: '100 g',
+    sizes: SIZE_PRICE_OPTIONS.premiumChocolates,
     tag: 'Premium',
     image: '/images/choc-crunchy-milk.jpg',
     imageAlt: 'Crunchy Milk homemade chocolate',
@@ -111,13 +162,15 @@ export const products = [
     description: 'Creamy homemade milk chocolate layered with crisp crunch in every bite.'
   },
 
-  // ================= BROWNIES =================
+  // ================= BROWNIES (100 g / 250 g / 500 g) =================
   {
     id: 'brownie-dark-walnut',
     name: 'Dark Chocolate Walnut Brownie',
     category: 'brownies',
     categoryLabel: 'Dark Chocolate Brownies',
-    price: 70,
+    price: SIZE_PRICE_OPTIONS.otherBrownies[0].price,
+    defaultSize: '100 g',
+    sizes: SIZE_PRICE_OPTIONS.otherBrownies,
     tag: 'Dark Chocolate',
     image: '/images/brownie-walnut-topped.jpg',
     imageAlt: 'Dark Chocolate Walnut Brownie topped with walnuts',
@@ -130,7 +183,9 @@ export const products = [
     name: 'Dark Chocolate Cashewnut Brownie',
     category: 'brownies',
     categoryLabel: 'Dark Chocolate Brownies',
-    price: 70,
+    price: SIZE_PRICE_OPTIONS.otherBrownies[0].price,
+    defaultSize: '100 g',
+    sizes: SIZE_PRICE_OPTIONS.otherBrownies,
     tag: 'Dark Chocolate',
     image: '/images/brownie-nut-single.jpg',
     imageAlt: 'Dark Chocolate Cashewnut Brownie topped with roasted cashews',
@@ -143,7 +198,9 @@ export const products = [
     name: 'Dark Chocolate Brownie',
     category: 'brownies',
     categoryLabel: 'Dark Chocolate Brownies',
-    price: 60,
+    price: SIZE_PRICE_OPTIONS.darkBrownie[0].price,
+    defaultSize: '100 g',
+    sizes: SIZE_PRICE_OPTIONS.darkBrownie,
     tag: 'Dark Chocolate',
     image: '/images/brownie-fudgy.jpg',
     imageAlt: 'Rich Dark Chocolate Brownie',
@@ -156,7 +213,9 @@ export const products = [
     name: 'Double Chocolate Brownie',
     category: 'brownies',
     categoryLabel: 'Double & Single Chocolate',
-    price: 70,
+    price: SIZE_PRICE_OPTIONS.otherBrownies[0].price,
+    defaultSize: '100 g',
+    sizes: SIZE_PRICE_OPTIONS.otherBrownies,
     tag: 'Double Chocolate',
     image: '/images/brownie-nut-tray.jpg',
     imageAlt: 'Double Chocolate Brownie',
@@ -169,7 +228,9 @@ export const products = [
     name: 'Single Chocolate Brownie',
     category: 'brownies',
     categoryLabel: 'Double & Single Chocolate',
-    price: 70,
+    price: SIZE_PRICE_OPTIONS.otherBrownies[0].price,
+    defaultSize: '100 g',
+    sizes: SIZE_PRICE_OPTIONS.otherBrownies,
     tag: 'Single Chocolate',
     image: '/images/brownie-almond.jpg',
     imageAlt: 'Single Chocolate Brownie',
@@ -178,13 +239,15 @@ export const products = [
     description: 'Smooth, balanced homemade single chocolate brownie baked fresh.'
   },
 
-  // ================= CAKES: BIRTHDAY & ANNIVERSARY (₹1,200) =================
+  // ================= CAKES: BIRTHDAY & ANNIVERSARY (1 kg ₹1,200 / 1.5 kg ₹1,800 / 2 kg ₹2,400) =================
   {
     id: 'cake-red-velvet',
     name: 'Red Velvet Cake',
     category: 'cakes',
     categoryLabel: 'Birthday & Anniversary Cakes',
-    price: 1200,
+    price: SIZE_PRICE_OPTIONS.pricedCakes[0].price,
+    defaultSize: '1 kg',
+    sizes: SIZE_PRICE_OPTIONS.pricedCakes,
     tag: 'Celebration',
     image: '/images/cake-red-velvet.jpg',
     imageAlt: 'Red Velvet Cake',
@@ -197,7 +260,9 @@ export const products = [
     name: 'Chocolate Truffle Cake',
     category: 'cakes',
     categoryLabel: 'Birthday & Anniversary Cakes',
-    price: 1200,
+    price: SIZE_PRICE_OPTIONS.pricedCakes[0].price,
+    defaultSize: '1 kg',
+    sizes: SIZE_PRICE_OPTIONS.pricedCakes,
     tag: 'Celebration',
     image: '/images/cake-chocochip-truffle.jpg',
     imageAlt: 'Chocolate Truffle Cake',
@@ -210,7 +275,9 @@ export const products = [
     name: 'Chocolate Mousse Cake',
     category: 'cakes',
     categoryLabel: 'Birthday & Anniversary Cakes',
-    price: 1200,
+    price: SIZE_PRICE_OPTIONS.pricedCakes[0].price,
+    defaultSize: '1 kg',
+    sizes: SIZE_PRICE_OPTIONS.pricedCakes,
     tag: 'Celebration',
     image: '/images/chocolate-mousse.jpg',
     imageAlt: 'Homemade Chocolate Mousse Cake topped with silky chocolate mousse',
@@ -223,7 +290,9 @@ export const products = [
     name: 'Black Forest Cake',
     category: 'cakes',
     categoryLabel: 'Birthday & Anniversary Cakes',
-    price: 1200,
+    price: SIZE_PRICE_OPTIONS.pricedCakes[0].price,
+    defaultSize: '1 kg',
+    sizes: SIZE_PRICE_OPTIONS.pricedCakes,
     tag: 'Celebration',
     image: '/images/black-forest-cake.jpg',
     imageAlt: 'Homemade Black Forest Cake with whipped cream, chocolate shavings, and cherries',
@@ -236,7 +305,9 @@ export const products = [
     name: 'White Forest Cake',
     category: 'cakes',
     categoryLabel: 'Birthday & Anniversary Cakes',
-    price: 1200,
+    price: SIZE_PRICE_OPTIONS.pricedCakes[0].price,
+    defaultSize: '1 kg',
+    sizes: SIZE_PRICE_OPTIONS.pricedCakes,
     tag: 'Celebration',
     image: '/images/cake-white-forest.jpg',
     imageAlt: 'White Forest Cake',
@@ -249,7 +320,9 @@ export const products = [
     name: 'Pineapple Cake',
     category: 'cakes',
     categoryLabel: 'Birthday & Anniversary Cakes',
-    price: 1200,
+    price: SIZE_PRICE_OPTIONS.pricedCakes[0].price,
+    defaultSize: '1 kg',
+    sizes: SIZE_PRICE_OPTIONS.pricedCakes,
     tag: 'Celebration',
     image: '/images/pineapple-cake.jpg',
     imageAlt: 'Fresh homemade Pineapple Cake frosted with whipped cream',
@@ -257,14 +330,63 @@ export const products = [
     shortDesc: 'Soft, fresh vanilla sponge layered with whipped cream and sweet pineapple.',
     description: 'Refreshing homemade Pineapple Cake baked fresh for birthdays and family celebrations.'
   },
+  {
+    id: 'cake-carrot',
+    name: 'Carrot Cake',
+    category: 'cakes',
+    categoryLabel: 'Birthday & Anniversary Cakes',
+    price: null,
+    priceOnRequest: true,
+    defaultSize: '1 kg',
+    sizes: SIZE_PRICE_OPTIONS.enquiryCakes,
+    tag: 'Celebration',
+    image: '/images/carrot-cake.jpg',
+    imageAlt: 'Homemade Carrot Cake frosted for celebrations',
+    gallery: ['/images/carrot-cake.jpg'],
+    shortDesc: 'Freshly baked homemade Carrot Cake crafted to order for celebrations.',
+    description: 'Homemade Carrot Cake baked fresh to order for birthdays, anniversaries, and special gatherings. Contact us on WhatsApp for pricing and customisation.'
+  },
+  {
+    id: 'cake-chocolate-tub',
+    name: 'Chocolate Tub Cake',
+    category: 'cakes',
+    categoryLabel: 'Birthday & Anniversary Cakes',
+    price: null,
+    priceOnRequest: true,
+    defaultSize: '1 kg',
+    sizes: SIZE_PRICE_OPTIONS.enquiryCakes,
+    tag: 'Celebration',
+    image: '/images/chocolate-tub-cake.jpg',
+    imageAlt: 'Homemade Chocolate Tub Cake served in a tub',
+    gallery: ['/images/chocolate-tub-cake.jpg'],
+    shortDesc: 'Rich homemade Chocolate Tub Cake prepared fresh to order.',
+    description: 'Homemade Chocolate Tub Cake crafted in small batches for celebrations and gifting. Contact us on WhatsApp for pricing and size options.'
+  },
+  {
+    id: 'cake-coconut-chocolate',
+    name: 'Coconut Chocolate Cake',
+    category: 'cakes',
+    categoryLabel: 'Birthday & Anniversary Cakes',
+    price: null,
+    priceOnRequest: true,
+    defaultSize: '1 kg',
+    sizes: SIZE_PRICE_OPTIONS.enquiryCakes,
+    tag: 'Celebration',
+    image: '/images/coconut-cake.jpg',
+    imageAlt: 'Homemade Coconut Chocolate Cake decorated for celebrations',
+    gallery: ['/images/coconut-cake.jpg'],
+    shortDesc: 'Delicious homemade Coconut Chocolate Cake baked fresh to order.',
+    description: 'Homemade Coconut Chocolate Cake made fresh to order for birthdays and family occasions. Contact us on WhatsApp for pricing and customisation.'
+  },
 
-  // ================= CAKES: JAR CAKES (₹150) =================
+  // ================= CAKES: JAR CAKES (₹150, NO SIZE SELECTOR) =================
   {
     id: 'jar-red-velvet',
     name: 'Red Velvet Jar Cake',
     category: 'cakes',
     categoryLabel: 'Jar Cakes',
     price: 150,
+    sizes: null,
     tag: 'Jar Cake',
     image: '/images/red-velvet-jar.jpg',
     imageAlt: 'Red Velvet Jar Cake layered with crimson sponge and cream frosting',
@@ -278,6 +400,7 @@ export const products = [
     category: 'cakes',
     categoryLabel: 'Jar Cakes',
     price: 150,
+    sizes: null,
     tag: 'Jar Cake',
     image: '/images/chocolate-truffle-jar-cake.jpg',
     imageAlt: 'Chocolate Truffle Jar Cake layered with rich chocolate sponge and silky truffle ganache',
@@ -291,6 +414,7 @@ export const products = [
     category: 'cakes',
     categoryLabel: 'Jar Cakes',
     price: 150,
+    sizes: null,
     tag: 'Jar Cake',
     image: '/images/chocolate-mousse-jar.jpg',
     imageAlt: 'Chocolate Mousse Jar Cake layered with airy chocolate mousse and sponge',
@@ -304,6 +428,7 @@ export const products = [
     category: 'cakes',
     categoryLabel: 'Jar Cakes',
     price: 150,
+    sizes: null,
     tag: 'Jar Cake',
     image: '/images/black-forest-jar-cake.jpg',
     imageAlt: 'Black Forest Jar Cake layered with chocolate sponge, whipped cream, and cherries',
@@ -317,6 +442,7 @@ export const products = [
     category: 'cakes',
     categoryLabel: 'Jar Cakes',
     price: 150,
+    sizes: null,
     tag: 'Jar Cake',
     image: '/images/white-forest-jar.jpg',
     imageAlt: 'White Forest Jar Cake layered with vanilla sponge, cream, white chocolate, and cherries',
@@ -330,6 +456,7 @@ export const products = [
     category: 'cakes',
     categoryLabel: 'Jar Cakes',
     price: 150,
+    sizes: null,
     tag: 'Jar Cake',
     image: '/images/pineapple-jar-cake.jpg',
     imageAlt: 'Pineapple Jar Cake layered with vanilla sponge, whipped cream, and sweet pineapple',

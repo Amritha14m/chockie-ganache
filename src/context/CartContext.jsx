@@ -2,7 +2,8 @@ import React, { createContext, useContext, useState, useEffect, useMemo } from '
 import {
   loadCartFromStorage,
   saveCartToStorage,
-  computeCartSummary
+  computeCartSummary,
+  resolveProductSizeOption
 } from '../utils/cartHelpers';
 
 const CartContext = createContext(null);
@@ -22,11 +23,23 @@ export function CartProvider({ children }) {
     return () => clearTimeout(timer);
   }, [toastMessage]);
 
-  const addToCart = (product, qtyOrIgnored = 1, maybeQty) => {
-    const addQty = Math.max(1, Number(typeof maybeQty === 'number' ? maybeQty : qtyOrIgnored) || 1);
+  const addToCart = (product, qtyOrSize = 1, maybeSize) => {
+    const addQty = Math.max(
+      1,
+      Number(typeof maybeSize === 'number' ? maybeSize : typeof qtyOrSize === 'number' ? qtyOrSize : 1) || 1
+    );
+    const requestedSize =
+      typeof maybeSize === 'string'
+        ? maybeSize
+        : typeof qtyOrSize === 'string'
+          ? qtyOrSize
+          : undefined;
+    const { size, price } = resolveProductSizeOption(product, requestedSize);
 
     setCartItems((prev) => {
-      const idx = prev.findIndex((item) => item.id === product.id);
+      const idx = prev.findIndex(
+        (item) => item.id === product.id && (item.size || null) === (size || null)
+      );
       if (idx > -1) {
         const next = [...prev];
         next[idx] = { ...next[idx], qty: next[idx].qty + addQty };
@@ -37,7 +50,8 @@ export function CartProvider({ children }) {
         {
           id: product.id,
           name: product.name,
-          price: product.price,
+          size,
+          price,
           image: product.image,
           imageAlt: product.imageAlt || product.name,
           qty: addQty
@@ -45,7 +59,9 @@ export function CartProvider({ children }) {
       ];
     });
 
-    setToastMessage(`Added "${product.name}" to your cart.`);
+    setToastMessage(
+      `Added "${product.name}${size ? ` (${size})` : ''}" to your cart.`
+    );
   };
 
   const updateQty = (index, delta) => {

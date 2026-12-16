@@ -13,8 +13,8 @@ function CartHarness() {
     <div>
       <span data-testid="count">{totalCount}</span>
       <span data-testid="items-len">{cartItems.length}</span>
-      <button type="button" onClick={() => addToCart(products[0], '1 kg', 1)}>Add Cake 1kg</button>
-      <button type="button" onClick={() => addToCart(products[0], '500 g', 2)}>Add Cake 500g</button>
+      <button type="button" onClick={() => addToCart(products[0], '100 g', 1)}>Add Choc 100g</button>
+      <button type="button" onClick={() => addToCart(products[0], '500 g', 2)}>Add Choc 500g</button>
       <button type="button" onClick={() => updateQty(0, 1)}>Inc First</button>
       <button type="button" onClick={() => removeItem(0)}>Remove First</button>
       <button type="button" onClick={clearCart}>Clear</button>
@@ -36,25 +36,25 @@ describe('Shopping Cart Context & Persistence', () => {
 
     expect(screen.getByTestId('count')).toHaveTextContent('0');
 
-    fireEvent.click(screen.getByText('Add Cake 1kg'));
+    fireEvent.click(screen.getByText('Add Choc 100g'));
     expect(screen.getByTestId('count')).toHaveTextContent('1');
     expect(screen.getByTestId('items-len')).toHaveTextContent('1');
 
-    // Adding same product merges qty instead of duplicating
-    fireEvent.click(screen.getByText('Add Cake 1kg'));
+    // Adding same product + same size merges qty instead of duplicating
+    fireEvent.click(screen.getByText('Add Choc 100g'));
     expect(screen.getByTestId('count')).toHaveTextContent('2');
     expect(screen.getByTestId('items-len')).toHaveTextContent('1');
 
-    // Adding another item with same product id also merges qty
-    fireEvent.click(screen.getByText('Add Cake 500g'));
+    // Adding same product with a different size creates a separate cart line
+    fireEvent.click(screen.getByText('Add Choc 500g'));
     expect(screen.getByTestId('count')).toHaveTextContent('4');
-    expect(screen.getByTestId('items-len')).toHaveTextContent('1');
+    expect(screen.getByTestId('items-len')).toHaveTextContent('2');
 
     fireEvent.click(screen.getByText('Inc First'));
     expect(screen.getByTestId('count')).toHaveTextContent('5');
 
     fireEvent.click(screen.getByText('Remove First'));
-    expect(screen.getByTestId('items-len')).toHaveTextContent('0');
+    expect(screen.getByTestId('items-len')).toHaveTextContent('1');
 
     fireEvent.click(screen.getByText('Clear'));
     expect(screen.getByTestId('count')).toHaveTextContent('0');

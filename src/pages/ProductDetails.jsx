@@ -30,7 +30,13 @@ export default function ProductDetails() {
         : []
     : [];
 
+  const hasSizes = Boolean(product && Array.isArray(product.sizes) && product.sizes.length > 0);
+  const initialSize = hasSizes
+    ? product.defaultSize || product.sizes[0].size
+    : null;
+
   const [activeImg, setActiveImg] = useState(gallery[0] || null);
+  const [selectedSize, setSelectedSize] = useState(initialSize);
   const [qty, setQty] = useState(1);
 
   useEffect(() => {
@@ -42,6 +48,11 @@ export default function ProductDetails() {
           ? [product.image]
           : [];
     setActiveImg(g[0] || null);
+    setSelectedSize(
+      Array.isArray(product.sizes) && product.sizes.length > 0
+        ? product.defaultSize || product.sizes[0].size
+        : null
+    );
     setQty(1);
     if (typeof window.scrollTo === 'function') {
       window.scrollTo(0, 0);
@@ -52,12 +63,19 @@ export default function ProductDetails() {
     return <Navigate to={getRemovedProductRedirect(id)} replace />;
   }
 
+  const activeSizeOption = hasSizes
+    ? product.sizes.find((s) => s.size === selectedSize) || product.sizes[0]
+    : null;
+  const activePrice = activeSizeOption ? activeSizeOption.price : product.price;
+
   const related = products
     .filter((p) => p.category === product.category && p.id !== product.id)
     .slice(0, 3);
 
   const directWaUrl = buildGeneralWhatsAppUrl(
-    `Hello Chockie Ganache! I would like to enquire about ${qty} x ${product.name} (${formatCurrency(product.price)}).`
+    product.priceOnRequest
+      ? `Hello Chockie Ganache! I would like to enquire about ${qty} x ${product.name}${selectedSize ? ` (${selectedSize})` : ''}.`
+      : `Hello Chockie Ganache! I would like to enquire about ${qty} x ${product.name}${selectedSize ? ` (${selectedSize})` : ''} (${formatCurrency(activePrice)}).`
   );
 
   const categoryPath =
@@ -131,11 +149,41 @@ export default function ProductDetails() {
                 {product.name}
               </h1>
               <div className="font-display text-2xl font-bold text-choc-dark mb-4">
-                {formatCurrency(product.price)}
+                {product.priceOnRequest
+                  ? 'Price on request via WhatsApp'
+                  : formatCurrency(activePrice)}
               </div>
               <p className="text-sm sm:text-base text-choc-muted leading-relaxed mb-6">
                 {product.description}
               </p>
+
+              {hasSizes && (
+                <div className="mb-6">
+                  <span className="block text-xs font-semibold uppercase tracking-wider text-choc-dark mb-2">
+                    Select Size
+                  </span>
+                  <div className="flex flex-wrap gap-2" role="group" aria-label="Select size">
+                    {product.sizes.map((opt) => {
+                      const active = selectedSize === opt.size;
+                      return (
+                        <button
+                          key={opt.size}
+                          type="button"
+                          onClick={() => setSelectedSize(opt.size)}
+                          aria-pressed={active}
+                          className={`px-4 py-2 min-h-[44px] rounded-pill text-sm font-semibold border transition-colors ${
+                            active
+                              ? 'bg-choc-dark text-choc-gold-light border-choc-dark'
+                              : 'bg-white text-choc-dark border-choc-rich/20 hover:border-choc-dark'
+                          }`}
+                        >
+                          {opt.size}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
 
               <div className="flex items-center gap-4 mb-6">
                 <span className="text-xs font-semibold uppercase tracking-wider text-choc-dark">
@@ -163,19 +211,25 @@ export default function ProductDetails() {
               </div>
 
               <div className="flex flex-wrap gap-3 mb-8">
-                <button
-                  type="button"
-                  onClick={() => addToCart(product, qty)}
-                  className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[44px] rounded-control bg-choc-gold text-choc-dark text-base font-semibold uppercase tracking-wider hover:bg-choc-gold-light transition-colors shadow-md"
-                >
-                  <ShoppingBag className="w-4 h-4" />
-                  Add to Cart
-                </button>
+                {!product.priceOnRequest && (
+                  <button
+                    type="button"
+                    onClick={() => addToCart(product, qty, selectedSize)}
+                    className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[44px] rounded-control bg-choc-gold text-choc-dark text-base font-semibold uppercase tracking-wider hover:bg-choc-gold-light transition-colors shadow-md"
+                  >
+                    <ShoppingBag className="w-4 h-4" />
+                    Add to Cart
+                  </button>
+                )}
                 <a
                   href={directWaUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 min-h-[44px] rounded-control bg-choc-dark text-choc-cream text-base font-semibold uppercase tracking-wider hover:bg-choc-cocoa transition-colors"
+                  className={`inline-flex items-center gap-2 px-6 py-3.5 min-h-[44px] rounded-control text-base font-semibold uppercase tracking-wider transition-colors ${
+                    product.priceOnRequest
+                      ? 'bg-choc-gold text-choc-dark hover:bg-choc-gold-light shadow-md'
+                      : 'bg-choc-dark text-choc-cream hover:bg-choc-cocoa'
+                  }`}
                 >
                   <MessageSquare className="w-4 h-4" />
                   Enquire on WhatsApp
@@ -185,7 +239,7 @@ export default function ProductDetails() {
               <div className="border-t border-choc-rich/15 pt-5 space-y-2 text-xs text-choc-muted">
                 <p><strong className="text-choc-dark">Freshly Crafted:</strong> Made in small batches in Bangalore with prior care.</p>
                 <p><strong className="text-choc-dark">Delivery:</strong> Scheduled for tomorrow onwards in Bangalore &amp; pan-India standard shipping (3–5 business days).</p>
-                <p><strong className="text-choc-dark">Order Confirmation:</strong> Confirmed directly via WhatsApp once your order details are received.</p>
+                <p><strong className="text-choc-dark">Pricing &amp; Customisation:</strong> Prices are estimates for standard orders. Custom designs and final prices are confirmed on WhatsApp.</p>
               </div>
             </div>
           </div>
