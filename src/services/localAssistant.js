@@ -394,8 +394,6 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
     removed: scoreTermList(tokens, normalized, [
       { term: 'fudge', weight: 9 },
       { term: 'fudges', weight: 9 },
-      { term: 'cheesecake', weight: 9 },
-      { term: 'cheesecakes', weight: 9 },
       { term: 'doll cake', weight: 9 }
     ]),
     count: scoreTermList(tokens, normalized, [
@@ -647,7 +645,7 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
     switch (topic) {
       case 'removed':
         return {
-          text: 'Fudges and cheesecakes are not on our current menu right now. You can enjoy our homemade chocolates (₹180–₹220), rich brownies (₹60–₹70), cakes (₹1,200), or jar cakes (₹150), or message us on WhatsApp to check custom requests.',
+          text: 'Fudges and doll cakes are not on our current menu right now. You can enjoy our homemade chocolates (₹220–₹880), rich brownies (₹60–₹350), cakes (from ₹1,200), or jar cakes (₹150), or message us on WhatsApp to check custom requests.',
           showWhatsApp: true
         };
 
@@ -662,10 +660,12 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
         }
         if (detectedCategory === 'cakes' || detectedCategory === 'Birthday & Anniversary Cakes') {
           const celebration = getProductsByCategoryKey('Birthday & Anniversary Cakes');
+          const pricedCount = celebration.filter((p) => !p.priceOnRequest).length;
+          const enquiryCount = celebration.length - pricedCount;
           const jars = getProductsByCategoryKey('Jar Cakes');
           nextContext.lastCategory = 'cakes';
           return {
-            text: `We have ${celebration.length} celebration cakes (6 priced from ${formatCurrency(1200)} and 3 price on request: ${celebration.map((p) => p.name).join(', ')}), and ${jars.length} jar cakes (${formatCurrency(150)} each).`,
+            text: `We have ${celebration.length} celebration cakes (${pricedCount} priced from ${formatCurrency(1200)} and ${enquiryCount} price on request: ${celebration.map((p) => p.name).join(', ')}), and ${jars.length} jar cakes (${formatCurrency(150)} each).`,
             showWhatsApp: false
           };
         }
@@ -687,7 +687,7 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
           };
         }
         return {
-          text: `We have ${products.length} homemade products in total: 9 celebration cakes (6 from ${formatCurrency(1200)} + 3 price on request), 6 jar cakes (${formatCurrency(150)}), 5 brownies (from ${formatCurrency(60)}–${formatCurrency(70)}), 3 standard chocolates (from ${formatCurrency(180)}), and 5 premium chocolates (from ${formatCurrency(220)}).`,
+          text: `We have ${products.length} homemade products in total: 10 celebration cakes (7 from ${formatCurrency(1200)} + 3 price on request), 6 jar cakes (${formatCurrency(150)}), 5 brownies (from ${formatCurrency(60)}–${formatCurrency(70)}), 3 standard chocolates (from ${formatCurrency(180)}), and 8 premium chocolates (from ${formatCurrency(220)}).`,
           showWhatsApp: false
         };
       }

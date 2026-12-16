@@ -67,7 +67,7 @@ const SAMPLE_CASES = [
   { q: 'tell me about Chockie Ganache', expectRegex: /homemade.*since 2022/i },
   { q: 'bulk order for 50 boxes', expectRegex: /bulk and corporate.*WhatsApp/i },
   { q: 'how to cancel my order?', expectRegex: /Changes and cancellations must be requested on WhatsApp/i },
-  { q: 'do you have cheesecake or fudge?', expectRegex: /not on our current menu/i },
+  { q: 'do you have fudge?', expectRegex: /not on our current menu/i },
   { q: 'my order arrived melted!', expectRegex: /sorry.*WhatsApp/i },
   { q: 'what is the shelf life?', expectRegex: /storage tips and shelf life/i },
   { q: 'whatsap number?', expectRegex: /\+91-9035405857/i },
@@ -84,11 +84,11 @@ const SAMPLE_CASES = [
   { q: 'order hege madodu?', expectRegex: /WhatsApp.*simple English/is },
 
   // Count questions (64-68)
-  { q: 'how many cakes are there', expectRegex: /9 celebration cakes.*6 jar cakes/i },
+  { q: 'how many cakes are there', expectRegex: /10 celebration cakes.*6 jar cakes/i },
   { q: 'how many jar cakes do you have?', expectRegex: /6 jar cakes/i },
   { q: 'how many brownies?', expectRegex: /5 brownies/i },
-  { q: 'how many chocolates?', expectRegex: /8 chocolates/i },
-  { q: 'how many products in total?', expectRegex: /28 homemade products/i },
+  { q: 'how many chocolates?', expectRegex: /11 chocolates/i },
+  { q: 'how many products in total?', expectRegex: /32 homemade products/i },
 
   // Shop identity, strict location, typos, short & one-word questions (69-108)
   { q: 'where is this shop located', expectRegex: /^We are at Balaji Layout, Tata Nagar Circle, Bangalore - 560094\.$/i },
@@ -100,7 +100,7 @@ const SAMPLE_CASES = [
   { q: 'who runs this', expectRegex: /Chockie Ganache/i },
   { q: 'since when', expectRegex: /2022/i },
   { q: 'is it homemade', expectRegex: /homemade cakes, brownies, and chocolates/i },
-  { q: 'how manu cakes are there', expectRegex: /^We have 9 celebration cakes.*6 jar cakes.*$/i },
+  { q: 'how manu cakes are there', expectRegex: /^We have 10 celebration cakes.*6 jar cakes.*$/i },
   { q: 'cakes', expectRegex: /Red Velvet Cake.*₹1,200/i },
   { q: 'brownies', expectRegex: /Dark Chocolate Brownie.*₹60/i },
   { q: 'chocolates', expectRegex: /Plain Dark.*₹180/i },
@@ -168,7 +168,7 @@ describe('Local Automated Assistant — 60+ Customer Questions & Follow-ups', ()
     expect(shopName.showWhatsApp).toBe(false);
 
     const cakesCount = getLocalAssistantReply('how manu cakes are there', {});
-    expect(cakesCount.text).toMatch(/9 celebration cakes.*6 jar cakes/i);
+    expect(cakesCount.text).toMatch(/10 celebration cakes.*6 jar cakes/i);
     expect(cakesCount.text).not.toMatch(/Balaji Layout|custom|Get Directions/i);
     expect(cakesCount.showWhatsApp).toBe(false);
 

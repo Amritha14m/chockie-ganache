@@ -13,6 +13,7 @@ import PrivacyPolicy from '../pages/PrivacyPolicy';
 import ReturnAndRefundPolicy from '../pages/ReturnAndRefundPolicy';
 import ShippingPolicy from '../pages/ShippingPolicy';
 import Chocolates from '../pages/Chocolates';
+import Cakes from '../pages/Cakes';
 import ProductCard from '../components/ProductCard';
 import ProductDetails from '../pages/ProductDetails';
 import WhatsAppFloat from '../components/WhatsAppFloat';
@@ -284,6 +285,10 @@ describe('ProductCard & Shop Page', () => {
   it('filters by sub-category and search on Chocolates page', () => {
     wrap(<Chocolates />);
     const chocCount = products.filter((p) => p.category === 'chocolates').length;
+    expect(chocCount).toBe(11);
+    expect(screen.getByText('Blueberry')).toBeInTheDocument();
+    expect(screen.getByText('Cranberry')).toBeInTheDocument();
+    expect(screen.getByText('Strawberry')).toBeInTheDocument();
     expect(
       screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${chocCount} products`)
     ).toBeInTheDocument();
@@ -293,6 +298,7 @@ describe('ProductCard & Shop Page', () => {
     const premiumCount = products.filter(
       (p) => p.category === 'chocolates' && p.categoryLabel === 'Premium Chocolates'
     ).length;
+    expect(premiumCount).toBe(8);
     expect(
       screen.getByText((_, el) => el.tagName === 'SPAN' && el.textContent === `Showing ${premiumCount} products`)
     ).toBeInTheDocument();
@@ -300,6 +306,122 @@ describe('ProductCard & Shop Page', () => {
     // Search within Premium Chocolates
     fireEvent.change(screen.getByLabelText('Search chocolates...'), { target: { value: 'Dark Roasted' } });
     expect(screen.getByText('Dark Roasted Almond')).toBeInTheDocument();
+  });
+
+  it('supports Blueberry and Cranberry View pages and adding both to cart', () => {
+    const { unmount } = render(
+      <MemoryRouter initialEntries={['/product/choc-blueberry']}>
+        <CartProvider>
+          <Routes>
+            <Route path="/product/:id" element={<ProductDetails />} />
+          </Routes>
+        </CartProvider>
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { name: 'Blueberry' })).toBeInTheDocument();
+    expect(screen.getByText('₹220')).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('button', { name: '500 g' })[0]);
+    expect(screen.getAllByText('₹440')[0]).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('button', { name: /Add to Cart/i })[0]);
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={['/product/choc-cranberry']}>
+        <CartProvider>
+          <Routes>
+            <Route path="/product/:id" element={<ProductDetails />} />
+          </Routes>
+        </CartProvider>
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { name: 'Cranberry' })).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('button', { name: '1 kg' })[0]);
+    expect(screen.getAllByText('₹880')[0]).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('button', { name: /Add to Cart/i })[0]);
+
+    const savedCart = JSON.parse(localStorage.getItem('chockie_ganache_cart_v2'));
+    expect(savedCart).toHaveLength(2);
+    expect(savedCart[0]).toMatchObject({ id: 'choc-blueberry', size: '500 g', price: 440 });
+    expect(savedCart[1]).toMatchObject({ id: 'choc-cranberry', size: '1 kg', price: 880 });
+  });
+
+  it('hides thumbnails on Chocolate Truffle Cake and supports Baked Cheese Cake card, View page, and cart', () => {
+    const { unmount: unmountCakes } = wrap(<Cakes />);
+    expect(screen.getByText('Baked Cheese Cake')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /All\s*16/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Birthday & Anniversary Cakes\s*10/i })).toBeInTheDocument();
+    unmountCakes();
+
+    const { unmount: unmountTruffle } = render(
+      <MemoryRouter initialEntries={['/product/cake-chocolate-truffle']}>
+        <CartProvider>
+          <Routes>
+            <Route path="/product/:id" element={<ProductDetails />} />
+          </Routes>
+        </CartProvider>
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { name: 'Chocolate Truffle Cake' })).toBeInTheDocument();
+    expect(screen.queryByRole('img', { name: /Chocolate Truffle Cake 1/i })).not.toBeInTheDocument();
+    unmountTruffle();
+
+    render(
+      <MemoryRouter initialEntries={['/product/cake-baked-cheese']}>
+        <CartProvider>
+          <Routes>
+            <Route path="/product/:id" element={<ProductDetails />} />
+          </Routes>
+        </CartProvider>
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { name: 'Baked Cheese Cake' })).toBeInTheDocument();
+    expect(screen.getByText('Rich, creamy baked cheesecake, freshly made to order.')).toBeInTheDocument();
+    expect(screen.getAllByText('₹1,200')[0]).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('button', { name: '1.5 kg' })[0]);
+    expect(screen.getAllByText('₹1,800')[0]).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('button', { name: /Add to Cart/i })[0]);
+
+    const savedCart = JSON.parse(localStorage.getItem('chockie_ganache_cart_v2'));
+    expect(savedCart.some((i) => i.id === 'cake-baked-cheese' && i.size === '1.5 kg' && i.price === 1800)).toBe(true);
+  });
+
+  it('uses nut-milk.jpg for Nut Milk and supports Strawberry card, View page, and cart', () => {
+    const nutMilk = products.find((p) => p.id === 'choc-nut-milk');
+    expect(nutMilk.image).toBe('/images/nut-milk.jpg');
+    expect(nutMilk.gallery).toEqual(['/images/nut-milk.jpg']);
+
+    const { unmount: unmountNut } = render(
+      <MemoryRouter initialEntries={['/product/choc-nut-milk']}>
+        <CartProvider>
+          <Routes>
+            <Route path="/product/:id" element={<ProductDetails />} />
+          </Routes>
+        </CartProvider>
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { name: 'Nut Milk' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: nutMilk.imageAlt })).toHaveAttribute('src', '/images/nut-milk.jpg');
+    expect(screen.queryByRole('img', { name: /Nut Milk homemade chocolate 1/i })).not.toBeInTheDocument();
+    unmountNut();
+
+    render(
+      <MemoryRouter initialEntries={['/product/choc-strawberry']}>
+        <CartProvider>
+          <Routes>
+            <Route path="/product/:id" element={<ProductDetails />} />
+          </Routes>
+        </CartProvider>
+      </MemoryRouter>
+    );
+    expect(screen.getByRole('heading', { name: 'Strawberry' })).toBeInTheDocument();
+    expect(screen.getByText('Creamy strawberry chocolate with a sweet, fruity flavour.')).toBeInTheDocument();
+    expect(screen.getByText('₹220')).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('button', { name: '500 g' })[0]);
+    expect(screen.getAllByText('₹440')[0]).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('button', { name: /Add to Cart/i })[0]);
+
+    const savedCart = JSON.parse(localStorage.getItem('chockie_ganache_cart_v2'));
+    expect(savedCart.some((i) => i.id === 'choc-strawberry' && i.size === '500 g' && i.price === 440)).toBe(true);
   });
 });
 
@@ -334,7 +456,7 @@ describe('Floating Chatbots', () => {
 
     await waitFor(
       () => {
-        expect(screen.getByText(/9 celebration cakes/i)).toBeInTheDocument();
+        expect(screen.getByText(/10 celebration cakes/i)).toBeInTheDocument();
       },
       { timeout: 1500 }
     );
