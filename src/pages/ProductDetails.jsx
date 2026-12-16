@@ -6,6 +6,7 @@ import { useCart } from '../context/CartContext';
 import { buildGeneralWhatsAppUrl } from '../services/whatsappService';
 import ProductGrid from '../components/ProductGrid';
 import ProductImagePlaceholder from '../components/ProductImagePlaceholder';
+import PreOrderBadge from '../components/PreOrderBadge';
 import { assetUrl } from '../utils/assetUrl';
 import { formatCurrency } from '../utils/formatPrice';
 
@@ -142,9 +143,12 @@ export default function ProductDetails() {
 
             {/* Details */}
             <div>
-              <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark mb-2">
-                {product.categoryLabel}
-              </span>
+              <div className="flex flex-wrap items-center gap-3 mb-2">
+                <span className="inline-block text-xs font-semibold tracking-[0.2em] uppercase text-choc-gold-dark">
+                  {product.categoryLabel}
+                </span>
+                <PreOrderBadge />
+              </div>
               <h1 className="font-display text-3xl sm:text-4xl font-semibold text-choc-dark mb-2">
                 {product.name}
               </h1>

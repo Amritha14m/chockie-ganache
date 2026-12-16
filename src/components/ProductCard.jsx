@@ -6,6 +6,7 @@ import { buildGeneralWhatsAppUrl } from '../services/whatsappService';
 import { assetUrl } from '../utils/assetUrl';
 import { formatCurrency } from '../utils/formatPrice';
 import ProductImagePlaceholder from './ProductImagePlaceholder';
+import PreOrderBadge from './PreOrderBadge';
 
 export default function ProductCard({ product, dark = false }) {
   const { addToCart } = useCart();
@@ -36,7 +37,7 @@ export default function ProductCard({ product, dark = false }) {
 
   return (
     <article
-      className={`min-w-0 rounded-card overflow-hidden border flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
+      className={`h-full min-w-0 rounded-card overflow-hidden border flex flex-col transition-all duration-300 hover:-translate-y-1 hover:shadow-lg ${
         dark
           ? 'bg-choc-cocoa border-choc-gold/25 text-choc-cream'
           : 'bg-white border-choc-rich/15 text-choc-dark'
@@ -59,13 +60,16 @@ export default function ProductCard({ product, dark = false }) {
       </Link>
 
       <div className="p-5 flex flex-col flex-1">
-        <span
-          className={`text-xs font-semibold tracking-widest uppercase mb-1 ${
-            dark ? 'text-choc-gold-light' : 'text-choc-gold-dark'
-          }`}
-        >
-          {product.categoryLabel}
-        </span>
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <span
+            className={`text-xs font-semibold tracking-widest uppercase ${
+              dark ? 'text-choc-gold-light' : 'text-choc-gold-dark'
+            }`}
+          >
+            {product.categoryLabel}
+          </span>
+          <PreOrderBadge />
+        </div>
 
         <h3
           className={`font-display text-lg font-semibold mb-1 leading-snug break-words ${
@@ -128,16 +132,8 @@ export default function ProductCard({ product, dark = false }) {
           </div>
         )}
 
-        <p
-          className={`text-[12px] leading-snug mb-2.5 mt-auto ${
-            dark ? 'text-choc-cream/85' : 'text-choc-muted'
-          }`}
-        >
-          Pre-order only
-        </p>
-
         <div
-          className={`pt-3.5 border-t flex flex-wrap items-center justify-between gap-2 ${
+          className={`mt-auto pt-3.5 border-t flex flex-wrap items-center justify-between gap-2 ${
             dark ? 'border-choc-cream/15' : 'border-choc-rich/10'
           }`}
         >

@@ -42,7 +42,7 @@ export default function ProductGrid({ items, dark = false, columns = 3 }) {
       {items.map((product, idx) => (
         <div
           key={product.id}
-          className={`reveal-section ${visible ? 'is-visible' : ''}`}
+          className={`h-full reveal-section ${visible ? 'is-visible' : ''}`}
           style={{ transitionDelay: `${Math.min(idx, 7) * 65}ms` }}
         >
           <ProductCard product={product} dark={dark} />

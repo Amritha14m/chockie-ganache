@@ -195,7 +195,8 @@ describe('ProductCard & Shop Page', () => {
     wrap(<ProductCard product={products.find((p) => p.id === 'choc-plain-dark')} />);
     expect(screen.getByText('Plain Dark')).toBeInTheDocument();
     expect(screen.getByText('From ₹180')).toBeInTheDocument();
-    expect(screen.getByText('Pre-order only')).toBeInTheDocument();
+    expect(screen.queryByText('Pre-order only')).not.toBeInTheDocument();
+    expect(screen.getByText('Pre-order')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '250 g' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: '250 g' }));
