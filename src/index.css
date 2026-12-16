@@ -172,6 +172,24 @@
   animation: marqueeScroll 28s linear infinite;
 }
 
+.chatbot-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.chatbot-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chatbot-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(138, 99, 32, 0.28);
+  border-radius: 999px;
+}
+
+.chatbot-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(138, 99, 32, 0.28) transparent;
+}
+
 .drawer-slide-in {
   animation: slideInRight 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

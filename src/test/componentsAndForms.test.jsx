@@ -247,26 +247,44 @@ describe('Floating Chatbots', () => {
     expect(link.getAttribute('href')).toContain('https://wa.me/919035405857?text=');
   });
 
-  it('opens HelperChatbot via AI robot button, shows typing then welcome message, keeps quick options visible, and falls back to WhatsApp', async () => {
+  it('opens HelperChatbot with Online header, welcome message, typing indicator, minimise/close, and no chips/disclaimer', async () => {
     wrap(<HelperChatbot />);
-    fireEvent.click(screen.getByRole('button', { name: /Open AI virtual assistant/i }));
-    expect(screen.getByText(/typing\.\.\./i)).toBeInTheDocument();
+    expect(screen.queryByText(/Need help\? Ask us!/i)).not.toBeInTheDocument();
+    const toggleBtn = screen.getByRole('button', { name: 'Open Chockie Assistant chat' });
+    expect(toggleBtn).not.toHaveAttribute('title');
+    fireEvent.click(toggleBtn);
+    expect(screen.getByText('Online')).toBeInTheDocument();
+    const welcomeEl = screen.getByText('Hello! Welcome to Chockie Ganache. How can I help you today?');
+    expect(welcomeEl).toBeInTheDocument();
+    const messagesBox = welcomeEl.closest('[aria-live="polite"]');
+    expect(messagesBox.className).toContain('min-h-[40vh]');
+    expect(messagesBox.className).toContain('sm:min-h-[280px]');
+    expect(messagesBox.className).toContain('pb-6');
+    expect(messagesBox.className).toContain('overflow-y-auto');
+    expect(screen.queryByText(/Automated assistant\./i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: /Suggested questions/i })).not.toBeInTheDocument();
+
+    const input = screen.getByPlaceholderText('Type your message...');
+    fireEvent.change(input, { target: { value: 'how many cakes are there' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
+    expect(screen.getByRole('status', { name: /Chockie Assistant is typing/i })).toBeInTheDocument();
 
     await waitFor(
       () => {
-        expect(screen.getByText(/Hi there! 👋 Welcome to Chockie Ganache/i)).toBeInTheDocument();
+        expect(screen.getByText(/6 celebration cakes/i)).toBeInTheDocument();
       },
-      { timeout: 2000 }
+      { timeout: 1500 }
     );
 
-    fireEvent.click(screen.getByRole('button', { name: 'What cakes are available?' }));
-    expect(screen.getAllByText(/Red Velvet Cake/i).length).toBeGreaterThan(0);
-    expect(screen.getByRole('button', { name: 'What cakes are available?' })).toBeInTheDocument();
+    // Minimise keeps conversation
+    fireEvent.click(screen.getAllByRole('button', { name: /Minimise Chockie Assistant/i })[0]);
+    fireEvent.click(screen.getByRole('button', { name: /Open Chockie Assistant/i }));
+    expect(screen.getByText('how many cakes are there')).toBeInTheDocument();
 
-    // Unknown question triggers WhatsApp fallback without inventing info
-    fireEvent.change(screen.getByLabelText('Ask a question'), { target: { value: 'Do you sell pizza?' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
-    expect(screen.getByRole('link', { name: /Ask on WhatsApp/i })).toBeInTheDocument();
+    // Close clears conversation
+    fireEvent.click(screen.getByRole('button', { name: /Close Chockie Assistant/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Open Chockie Assistant/i }));
+    expect(screen.queryByText('how many cakes are there')).not.toBeInTheDocument();
   });
 });
 

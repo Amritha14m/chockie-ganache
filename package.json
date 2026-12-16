@@ -4,9 +4,12 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "generate:knowledge": "node scripts/generate-knowledge.mjs",
+    "dev": "node scripts/generate-knowledge.mjs && vite",
+    "prebuild": "node scripts/generate-knowledge.mjs",
     "build": "vite build",
     "preview": "vite preview",
+    "pretest": "node scripts/generate-knowledge.mjs",
     "test": "vitest run"
   },
   "dependencies": {

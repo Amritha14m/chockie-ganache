@@ -1,0 +1,883 @@
+import { products } from '../data/products.js';
+import { shopInfo } from '../data/shopInfo.js';
+import { chatFaq } from '../data/chatFaq.js';
+import { formatCurrency } from '../utils/formatPrice.js';
+
+const STOP_WORDS = new Set([
+  'a', 'an', 'and', 'are', 'as', 'at', 'be', 'but', 'by', 'can', 'could', 'do', 'does',
+  'for', 'from', 'get', 'give', 'have', 'here', 'how', 'i', 'in', 'is', 'it', 'its',
+  'me', 'more', 'my', 'of', 'on', 'or', 'our', 'please', 'shop', 'show', 'some', 'tell',
+  'that', 'the', 'their', 'them', 'there', 'these', 'they', 'this', 'those', 'to', 'us',
+  'want', 'was', 'we', 'what', 'which', 'who', 'will', 'with', 'would', 'you', 'your'
+]);
+
+/**
+ * Normalizes user input: lowercase, removes punctuation, collapses extra spaces.
+ */
+export function normalizeText(text) {
+  return String(text || '')
+    .toLowerCase()
+    .replace(/[^a-z0-9\s\u0900-\u097F\u0B80-\u0BFF\u0C80-\u0CFF]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Damerau-Levenshtein-like bounded edit distance for typo tolerance.
+ */
+function editDistance(a, b) {
+  if (a === b) return 0;
+  const la = a.length;
+  const lb = b.length;
+  if (Math.abs(la - lb) > 2) return 99;
+
+  const dp = Array.from({ length: la + 1 }, () => new Array(lb + 1).fill(0));
+  for (let i = 0; i <= la; i++) dp[i][0] = i;
+  for (let j = 0; j <= lb; j++) dp[0][j] = j;
+
+  for (let i = 1; i <= la; i++) {
+    for (let j = 1; j <= lb; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      dp[i][j] = Math.min(
+        dp[i - 1][j] + 1,
+        dp[i][j - 1] + 1,
+        dp[i - 1][j - 1] + cost
+      );
+      if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+        dp[i][j] = Math.min(dp[i][j], dp[i - 2][j - 2] + 1);
+      }
+    }
+  }
+  return dp[la][lb];
+}
+
+function tokenMatches(token, target) {
+  if (token === target) return true;
+  if (STOP_WORDS.has(token) || STOP_WORDS.has(target)) return false;
+  if (token.length < 4 || target.length < 4) return false;
+  const maxDist = target.length >= 7 ? 2 : 1;
+  return editDistance(token, target) <= maxDist;
+}
+
+function hasAnyTerm(tokens, normalized, terms) {
+  return terms.some((term) => {
+    if (term.includes(' ')) {
+      if (normalized.includes(term)) return true;
+      const parts = term.split(' ').filter((p) => !STOP_WORDS.has(p));
+      if (parts.length === 0) return false;
+      return parts.every((p) => tokens.some((t) => tokenMatches(t, p)));
+    }
+    return tokens.some((t) => tokenMatches(t, term));
+  });
+}
+
+function scoreTermList(tokens, normalized, weightedTerms) {
+  let best = 0;
+  let hits = 0;
+
+  for (const entry of weightedTerms) {
+    const term = typeof entry === 'string' ? entry : entry.term;
+    const weight = typeof entry === 'string' ? 5 : entry.weight;
+
+    if (term.includes(' ')) {
+      if (normalized.includes(term)) {
+        best = Math.max(best, weight);
+        hits++;
+      } else {
+        const parts = term.split(' ');
+        const sigParts = parts.filter((p) => !STOP_WORDS.has(p));
+        if (
+          sigParts.length >= 2 &&
+          parts.every((p) =>
+            STOP_WORDS.has(p) ? tokens.includes(p) : tokens.some((t) => tokenMatches(t, p))
+          )
+        ) {
+          best = Math.max(best, Math.max(1, weight - 1));
+          hits++;
+        }
+      }
+    } else if (tokens.includes(term)) {
+      best = Math.max(best, weight);
+      hits++;
+    } else if (tokens.some((t) => tokenMatches(t, term))) {
+      best = Math.max(best, Math.max(1, weight - 1));
+      hits++;
+    }
+  }
+
+  if (best === 0) return 0;
+  return best + Math.min(2, Math.max(0, hits - 1));
+}
+
+function pickVariation(variations, seed = 0) {
+  return variations[Math.abs(seed) % variations.length];
+}
+
+function detectRegionalLanguage(rawText, tokens) {
+  if (/[\u0900-\u097F\u0B80-\u0BFF\u0C80-\u0CFF]/.test(rawText)) {
+    return true;
+  }
+  const regionalWords = [
+    'namaste', 'shukriya', 'dhanyawad', 'kitna', 'kaise', 'kahan', 'karna', 'milega', 'bhej', 'chahiye', 'ka', 'hai', 'ki',
+    'vanakkam', 'nandri', 'evlo', 'vilai', 'eppadi', 'enga', 'venum', 'irukku', 'enna',
+    'namaskara', 'dhanyavada', 'eshtu', 'hege', 'elli', 'beku', 'ideya', 'yaavaga', 'madodu', 'madbeku'
+  ];
+  let hits = 0;
+  for (const w of regionalWords) {
+    if (tokens.includes(w)) hits++;
+  }
+  return hits >= 2;
+}
+
+function findMatchingProducts(tokens, normalized) {
+  const genericProductWords = new Set([
+    ...STOP_WORDS,
+    'price', 'prices', 'cost', 'rate', 'much', 'prise', 'available', 'order', 'delivery',
+    'delivary', 'cake', 'cakes', 'brownie', 'brownies', 'chocolate', 'chocolates',
+    'choclate', 'standard', 'premium', 'allergy', 'check'
+  ]);
+
+  const meaningful = tokens.filter((t) => t.length >= 3 && !genericProductWords.has(t));
+  if (meaningful.length === 0) return { items: [], score: 0 };
+
+  const scored = [];
+  for (const p of products) {
+    const nameNorm = normalizeText(p.name);
+    const nameTokens = nameNorm.split(' ');
+    let score = 0;
+
+    if (normalized.includes(nameNorm)) {
+      score += 12;
+    }
+
+    let tokenHits = 0;
+    for (const ut of meaningful) {
+      if (
+        nameTokens.some(
+          (nt) => tokenMatches(ut, nt) || (ut.length >= 5 && nt.startsWith(ut))
+        )
+      ) {
+        score += 6;
+        tokenHits++;
+      }
+    }
+
+    const userAskedJar = hasAnyTerm(tokens, normalized, ['jar', 'jars']);
+    const isJar = p.categoryLabel === 'Jar Cakes';
+    if (score > 0 && userAskedJar && isJar) score += 3;
+    if (score > 0 && !userAskedJar && p.category === 'cakes' && !isJar) score += 1;
+
+    // Require at least 2 matching tokens or an exact full-name match, unless it's a single distinctive word
+    if (score >= 4 && (tokenHits >= 1 || normalized.includes(nameNorm))) {
+      scored.push({ product: p, score });
+    }
+  }
+
+  scored.sort((a, b) => b.score - a.score);
+  if (scored.length === 0) return { items: [], score: 0 };
+  const topScore = scored[0].score;
+  return {
+    items: scored.filter((s) => s.score >= topScore - 1).map((s) => s.product),
+    score: topScore
+  };
+}
+
+function detectCategory(tokens, normalized) {
+  if (hasAnyTerm(tokens, normalized, ['jar cake', 'jar cakes', 'jar', 'jars'])) {
+    return 'Jar Cakes';
+  }
+  if (hasAnyTerm(tokens, normalized, ['standard chocolate', 'standard chocolates', 'plain chocolate'])) {
+    return 'Standard Chocolates';
+  }
+  if (hasAnyTerm(tokens, normalized, ['premium chocolate', 'premium chocolates'])) {
+    return 'Premium Chocolates';
+  }
+  if (hasAnyTerm(tokens, normalized, ['dark chocolate brownie', 'dark chocolate brownies'])) {
+    return 'Dark Chocolate Brownies';
+  }
+  if (hasAnyTerm(tokens, normalized, ['birthday cake', 'anniversary cake'])) {
+    return 'Birthday & Anniversary Cakes';
+  }
+  if (hasAnyTerm(tokens, normalized, ['brownie', 'brownies', 'browne'])) {
+    return 'brownies';
+  }
+  if (hasAnyTerm(tokens, normalized, ['chocolate', 'chocolates', 'choc', 'choclates', 'choclate'])) {
+    return 'chocolates';
+  }
+  if (hasAnyTerm(tokens, normalized, ['cake', 'cakes'])) {
+    return 'cakes';
+  }
+  return null;
+}
+
+function getProductsByCategoryKey(catKey) {
+  if (['cakes', 'chocolates', 'brownies'].includes(catKey)) {
+    return products.filter((p) => p.category === catKey);
+  }
+  return products.filter((p) => p.categoryLabel === catKey);
+}
+
+function formatCategorySummary(catKey, seed) {
+  const items = getProductsByCategoryKey(catKey);
+  if (items.length === 0) return null;
+
+  const list = items.map((p) => `${p.name} (${formatCurrency(p.price)})`).join(', ');
+  const label = catKey === 'cakes' ? 'cakes and jar cakes' : catKey;
+
+  return pickVariation(
+    [
+      `Our ${label} include: ${list}.`,
+      `Here is what we offer in ${label}: ${list}.`,
+      `We currently have these ${label}: ${list}.`
+    ],
+    seed
+  );
+}
+
+function buildShopIdentityText() {
+  return `We are ${shopInfo.shopName}, a homemade cakes, brownies, and chocolates shop in Bangalore since ${shopInfo.establishedYear}. We offer Birthday & Anniversary Cakes (${formatCurrency(1200)}), Jar Cakes (${formatCurrency(150)}), Brownies (${formatCurrency(60)}–${formatCurrency(70)}), Standard Chocolates (${formatCurrency(180)}), and Premium Chocolates (${formatCurrency(220)}).`;
+}
+
+/**
+ * Generates a grounded, context-aware reply without any external AI API.
+ */
+export function getLocalAssistantReply(rawInput, prevContext = {}) {
+  const raw = String(rawInput || '');
+  const normalized = normalizeText(raw);
+  const tokens = normalized ? normalized.split(' ') : [];
+  const turn = (prevContext.turnCount || 0) + 1;
+
+  const nextContext = {
+    lastProductId: prevContext.lastProductId || null,
+    lastCategory: prevContext.lastCategory || null,
+    turnCount: turn
+  };
+
+  if (!normalized) {
+    return {
+      text: 'Please type a question about our cakes, brownies, chocolates, prices, or how to order.',
+      showWhatsApp: false,
+      followUps: [],
+      context: nextContext
+    };
+  }
+
+  const isRegionalSentence = detectRegionalLanguage(raw, tokens);
+  const appendRegionalNote = (txt) =>
+    isRegionalSentence
+      ? `${txt}\n\nI can chat in simple English here, or you can message us on WhatsApp.`
+      : txt;
+
+  // 1. Out-of-scope check (homework, coding, medical, legal, politics, etc.)
+  const outOfScopeTerms = [
+    'homework', 'essay', 'code', 'python', 'javascript', 'react', 'math', 'algebra',
+    'medical', 'doctor', 'medicine', 'legal', 'lawyer', 'court', 'politics',
+    'election', 'prime minister', 'president', 'weather', 'cricket', 'bitcoin', 'stock market'
+  ];
+  if (hasAnyTerm(tokens, normalized, outOfScopeTerms)) {
+    return {
+      text: appendRegionalNote(
+        "I can only help with Chockie Ganache's cakes, brownies, chocolates, and orders. If you need help with an order, feel free to message us on WhatsApp."
+      ),
+      showWhatsApp: true,
+      followUps: [],
+      context: nextContext
+    };
+  }
+
+  // 2. Automated assistant identity question ("are you ai", "are you a bot", etc.)
+  if (
+    hasAnyTerm(tokens, normalized, ['are you a bot', 'are you ai', 'are you human', 'what are you'])
+  ) {
+    return {
+      text: appendRegionalNote(
+        "I'm Chockie Assistant, an automated assistant for Chockie Ganache! I can share our homemade cakes, brownies, and chocolate prices, store details, and how to place an order on WhatsApp."
+      ),
+      showWhatsApp: false,
+      followUps: [],
+      context: nextContext
+    };
+  }
+
+  // 3. Pure greetings, thanks, goodbye
+  const isGreeting = hasAnyTerm(tokens, normalized, ['hi', 'hello', 'hey', 'namaste', 'vanakkam', 'namaskara', 'good morning', 'good evening']);
+  const isThanks = hasAnyTerm(tokens, normalized, ['thank', 'thanks', 'thank you', 'shukriya', 'nandri', 'dhanyawad', 'dhanyavada']);
+  const isGoodbye = hasAnyTerm(tokens, normalized, ['bye', 'goodbye', 'see you', 'tata']);
+
+  if (tokens.length <= 3 && isGreeting && !hasAnyTerm(tokens, normalized, ['cake', 'chocolate', 'brownie', 'price', 'order', 'location', 'name'])) {
+    return {
+      text: appendRegionalNote(
+        pickVariation(
+          [
+            'Hi again! What would you like to know about our cakes, brownies, or chocolates?',
+            'Hello! How can I help you with Chockie Ganache today?',
+            'Hey there! Ask me about our menu, prices, or how to order.'
+          ],
+          turn
+        )
+      ),
+      showWhatsApp: false,
+      followUps: [],
+      context: nextContext
+    };
+  }
+
+  if (tokens.length <= 4 && isThanks) {
+    return {
+      text: appendRegionalNote(
+        pickVariation(
+          [
+            "You're very welcome! Let me know if you'd like to check any prices or order details.",
+            'Happy to help! Feel free to ask anything else about our homemade treats.'
+          ],
+          turn
+        )
+      ),
+      showWhatsApp: false,
+      followUps: [],
+      context: nextContext
+    };
+  }
+
+  if (tokens.length <= 4 && isGoodbye) {
+    return {
+      text: appendRegionalNote(
+        'Thank you for visiting Chockie Ganache! Whenever you are ready to order, we are right here or on WhatsApp.'
+      ),
+      showWhatsApp: false,
+      followUps: [],
+      context: nextContext
+    };
+  }
+
+  // 4. Score every candidate topic independently
+  const productMatch = findMatchingProducts(tokens, normalized);
+  const detectedCategory = detectCategory(tokens, normalized);
+  const isFollowUpWord = hasAnyTerm(tokens, normalized, ['it', 'this', 'that', 'one', 'dark one', 'same', 'they', 'those']);
+
+  const scores = {
+    removed: scoreTermList(tokens, normalized, [
+      { term: 'fudge', weight: 9 },
+      { term: 'fudges', weight: 9 },
+      { term: 'cheesecake', weight: 9 },
+      { term: 'cheesecakes', weight: 9 },
+      { term: 'doll cake', weight: 9 }
+    ]),
+    count: scoreTermList(tokens, normalized, [
+      { term: 'how many', weight: 10 },
+      { term: 'how manu', weight: 10 },
+      { term: 'number of', weight: 9 },
+      { term: 'count', weight: 8 },
+      { term: 'total', weight: 7 }
+    ]),
+    allergy: scoreTermList(tokens, normalized, [
+      { term: 'eggless', weight: 9 },
+      { term: 'sugar free', weight: 9 },
+      { term: 'sugarfree', weight: 9 },
+      { term: 'vegan', weight: 9 },
+      { term: 'allergy', weight: 9 },
+      { term: 'allergies', weight: 9 },
+      { term: 'nut free', weight: 9 },
+      { term: 'ingredients', weight: 8 },
+      { term: 'dairy', weight: 8 },
+      { term: 'gluten', weight: 8 },
+      { term: 'halal', weight: 8 },
+      { term: 'egg', weight: 7 }
+    ]),
+    complaint: scoreTermList(tokens, normalized, [
+      { term: 'melted', weight: 9 },
+      { term: 'damaged', weight: 9 },
+      { term: 'spoiled', weight: 9 },
+      { term: 'complaint', weight: 9 },
+      { term: 'wrong order', weight: 9 },
+      { term: 'issue', weight: 7 },
+      { term: 'problem', weight: 7 }
+    ]),
+    cancel: scoreTermList(tokens, normalized, [
+      { term: 'cancel', weight: 9 },
+      { term: 'change order', weight: 9 },
+      { term: 'modify', weight: 8 },
+      { term: 'refund', weight: 8 },
+      { term: 'return', weight: 7 }
+    ]),
+    bulk: scoreTermList(tokens, normalized, [
+      { term: 'bulk', weight: 9 },
+      { term: 'corporate', weight: 9 },
+      { term: 'wholesale', weight: 9 },
+      { term: 'large order', weight: 9 }
+    ]),
+    shop_identity: scoreTermList(tokens, normalized, [
+      { term: 'name of this shop', weight: 10 },
+      { term: 'shop name', weight: 10 },
+      { term: 'what is the name', weight: 10 },
+      { term: 'who are you', weight: 9 },
+      { term: 'what is this website', weight: 10 },
+      { term: 'what is this site', weight: 10 },
+      { term: 'what do you sell', weight: 9 },
+      { term: 'tell me about the shop', weight: 10 },
+      { term: 'tell me about chockie ganache', weight: 10 },
+      { term: 'about chockie ganache', weight: 10 },
+      { term: 'who runs this', weight: 9 },
+      { term: 'since when', weight: 9 },
+      { term: 'is it homemade', weight: 9 },
+      { term: '2022', weight: 7 },
+      { term: 'homemade', weight: 6 },
+      { term: 'website', weight: 6 },
+      { term: 'name', weight: 6 },
+      { term: 'about', weight: 3 },
+      { term: 'story', weight: 5 }
+    ]),
+    location: scoreTermList(tokens, normalized, [
+      { term: 'where is', weight: 9 },
+      { term: 'located', weight: 9 },
+      { term: 'location', weight: 9 },
+      { term: 'address', weight: 9 },
+      { term: 'directions', weight: 8 },
+      { term: 'where', weight: 7 },
+      { term: 'map', weight: 6 },
+      { term: 'visit', weight: 6 },
+      { term: 'pickup', weight: 6 },
+      { term: 'kahan', weight: 7 },
+      { term: 'enga', weight: 7 },
+      { term: 'elli', weight: 7 }
+    ]),
+    contact: scoreTermList(tokens, normalized, [
+      { term: 'contact', weight: 8 },
+      { term: 'phone', weight: 8 },
+      { term: 'whatsapp', weight: 8 },
+      { term: 'whatsap', weight: 8 },
+      { term: 'email', weight: 8 },
+      { term: 'number', weight: 7 },
+      { term: 'call', weight: 7 }
+    ]),
+    timings: scoreTermList(tokens, normalized, [
+      { term: 'when are you open', weight: 9 },
+      { term: 'opening hours', weight: 9 },
+      { term: 'timings', weight: 8 },
+      { term: 'timing', weight: 8 },
+      { term: 'hours', weight: 7 },
+      { term: 'open', weight: 5 },
+      { term: 'closing', weight: 6 }
+    ]),
+    payment: scoreTermList(tokens, normalized, [
+      { term: 'online payment', weight: 9 },
+      { term: 'payment', weight: 8 },
+      { term: 'upi', weight: 8 },
+      { term: 'pay', weight: 6 },
+      { term: 'card', weight: 6 },
+      { term: 'cod', weight: 7 },
+      { term: 'cash', weight: 6 }
+    ]),
+    custom: scoreTermList(tokens, normalized, [
+      { term: 'custom', weight: 8 },
+      { term: 'customise', weight: 8 },
+      { term: 'customize', weight: 8 },
+      { term: 'photo cake', weight: 9 },
+      { term: 'theme', weight: 7 },
+      { term: 'size', weight: 6 },
+      { term: 'sizes', weight: 6 },
+      { term: 'weight', weight: 6 },
+      { term: 'weights', weight: 6 },
+      { term: 'half kg', weight: 8 },
+      { term: '1kg', weight: 8 },
+      { term: 'kg', weight: 5 },
+      { term: 'gram', weight: 6 },
+      { term: 'grams', weight: 6 }
+    ]),
+    delivery: scoreTermList(tokens, normalized, [
+      { term: 'same day', weight: 9 },
+      { term: 'delivery', weight: 8 },
+      { term: 'delivary', weight: 8 },
+      { term: 'deliver', weight: 8 },
+      { term: 'shipping', weight: 8 },
+      { term: 'tomorrow', weight: 7 },
+      { term: 'charges', weight: 7 },
+      { term: 'pincode', weight: 7 },
+      { term: 'area', weight: 6 },
+      { term: 'areas', weight: 6 },
+      { term: 'yaavaga', weight: 7 },
+      { term: 'kab', weight: 6 }
+    ]),
+    order: scoreTermList(tokens, normalized, [
+      { term: 'how do i order', weight: 9 },
+      { term: 'how to order', weight: 9 },
+      { term: 'order', weight: 7 },
+      { term: 'buy', weight: 6 },
+      { term: 'purchase', weight: 6 },
+      { term: 'checkout', weight: 7 },
+      { term: 'cart', weight: 6 },
+      { term: 'kaise', weight: 6 },
+      { term: 'eppadi', weight: 6 },
+      { term: 'hege', weight: 6 },
+      { term: 'madodu', weight: 6 },
+      { term: 'karna', weight: 5 },
+      { term: 'venum', weight: 5 },
+      { term: 'beku', weight: 5 }
+    ]),
+    occasion: scoreTermList(tokens, normalized, [
+      { term: 'birthday', weight: 8 },
+      { term: 'anniversary', weight: 8 },
+      { term: 'wedding', weight: 8 },
+      { term: 'festival', weight: 8 },
+      { term: 'diwali', weight: 8 },
+      { term: 'christmas', weight: 8 },
+      { term: 'kids', weight: 7 },
+      { term: 'gifting', weight: 7 },
+      { term: 'gift', weight: 6 },
+      { term: 'occasion', weight: 7 },
+      { term: 'suggest', weight: 6 },
+      { term: 'recommend', weight: 6 }
+    ]),
+    cheapest: scoreTermList(tokens, normalized, [
+      { term: 'cheapest', weight: 9 },
+      { term: 'lowest price', weight: 9 },
+      { term: 'least expensive', weight: 9 },
+      { term: 'affordable', weight: 8 },
+      { term: 'budget', weight: 7 }
+    ]),
+    most_premium: scoreTermList(tokens, normalized, [
+      { term: 'most premium', weight: 9 },
+      { term: 'most expensive', weight: 9 },
+      { term: 'costliest', weight: 9 },
+      { term: 'highest price', weight: 9 },
+      { term: 'luxury', weight: 7 }
+    ]),
+    all_menu: scoreTermList(tokens, normalized, [
+      { term: 'full menu', weight: 9 },
+      { term: 'all products', weight: 9 },
+      { term: 'menu', weight: 7 },
+      { term: 'catalogue', weight: 8 },
+      { term: 'catalog', weight: 8 },
+      { term: 'everything', weight: 6 }
+    ]),
+    price: scoreTermList(tokens, normalized, [
+      { term: 'price', weight: 7 },
+      { term: 'prices', weight: 7 },
+      { term: 'prise', weight: 7 },
+      { term: 'cost', weight: 7 },
+      { term: 'rate', weight: 7 },
+      { term: 'how much', weight: 7 },
+      { term: 'rupee', weight: 6 },
+      { term: 'rupees', weight: 6 },
+      { term: 'kitna', weight: 6 },
+      { term: 'daam', weight: 6 },
+      { term: 'vilai', weight: 6 },
+      { term: 'evlo', weight: 6 },
+      { term: 'eshtu', weight: 6 }
+    ]),
+    product: productMatch.score,
+    category: detectedCategory ? 6 : 0
+  };
+
+  // Match FAQ entries
+  let matchedFaq = null;
+  let faqScore = 0;
+  for (const entry of chatFaq) {
+    const s = scoreTermList(tokens, normalized, entry.keywords.map((k) => ({ term: k, weight: 8 })));
+    if (s > faqScore) {
+      faqScore = s;
+      matchedFaq = entry;
+    }
+  }
+  scores.faq = faqScore;
+
+  // Build ranked candidate list above confidence threshold (>= 5)
+  const MIN_CONFIDENCE = 5;
+  const candidates = Object.entries(scores)
+    .filter(([, score]) => score >= MIN_CONFIDENCE)
+    .sort((a, b) => b[1] - a[1]);
+
+  // Helper to render a single topic into { text, showWhatsApp }
+  const renderTopic = (topic) => {
+    switch (topic) {
+      case 'removed':
+        return {
+          text: 'Fudges and cheesecakes are not on our current menu right now. You can enjoy our homemade chocolates (₹180–₹220), rich brownies (₹60–₹70), cakes (₹1,200), or jar cakes (₹150), or message us on WhatsApp to check custom requests.',
+          showWhatsApp: true
+        };
+
+      case 'count': {
+        if (detectedCategory === 'Jar Cakes') {
+          const jars = getProductsByCategoryKey('Jar Cakes');
+          nextContext.lastCategory = 'Jar Cakes';
+          return {
+            text: `We have ${jars.length} jar cakes (${formatCurrency(150)} each): ${jars.map((p) => p.name).join(', ')}.`,
+            showWhatsApp: false
+          };
+        }
+        if (detectedCategory === 'cakes' || detectedCategory === 'Birthday & Anniversary Cakes') {
+          const celebration = getProductsByCategoryKey('Birthday & Anniversary Cakes');
+          const jars = getProductsByCategoryKey('Jar Cakes');
+          nextContext.lastCategory = 'cakes';
+          return {
+            text: `We have ${celebration.length} celebration cakes (${formatCurrency(1200)} each): ${celebration.map((p) => p.name).join(', ')}, and ${jars.length} jar cakes (${formatCurrency(150)} each) in the same six flavours.`,
+            showWhatsApp: false
+          };
+        }
+        if (detectedCategory === 'brownies' || detectedCategory === 'Dark Chocolate Brownies' || detectedCategory === 'Double & Single Chocolate') {
+          const brownies = getProductsByCategoryKey('brownies');
+          nextContext.lastCategory = 'brownies';
+          return {
+            text: `We have ${brownies.length} brownies: ${brownies.map((p) => `${p.name} (${formatCurrency(p.price)})`).join(', ')}.`,
+            showWhatsApp: false
+          };
+        }
+        if (detectedCategory === 'chocolates' || detectedCategory === 'Standard Chocolates' || detectedCategory === 'Premium Chocolates') {
+          const std = getProductsByCategoryKey('Standard Chocolates');
+          const prem = getProductsByCategoryKey('Premium Chocolates');
+          nextContext.lastCategory = 'chocolates';
+          return {
+            text: `We have ${std.length + prem.length} chocolates — ${std.length} Standard Chocolates (${formatCurrency(180)} each: ${std.map((p) => p.name).join(', ')}) and ${prem.length} Premium Chocolates (${formatCurrency(220)} each: ${prem.map((p) => p.name).join(', ')}).`,
+            showWhatsApp: false
+          };
+        }
+        return {
+          text: `We have ${products.length} homemade products in total: 6 celebration cakes (${formatCurrency(1200)}), 6 jar cakes (${formatCurrency(150)}), 5 brownies (${formatCurrency(60)}–${formatCurrency(70)}), 3 standard chocolates (${formatCurrency(180)}), and 5 premium chocolates (${formatCurrency(220)}).`,
+          showWhatsApp: false
+        };
+      }
+
+      case 'product': {
+        const primary = productMatch.items[0];
+        nextContext.lastProductId = primary.id;
+        nextContext.lastCategory = primary.categoryLabel;
+        if (productMatch.items.length === 1) {
+          return {
+            text: pickVariation(
+              [
+                `${primary.name} (${primary.categoryLabel}) is ${formatCurrency(primary.price)}. ${primary.shortDesc}`,
+                `Our ${primary.name} is priced at ${formatCurrency(primary.price)} under ${primary.categoryLabel}. ${primary.shortDesc}`
+              ],
+              turn
+            ),
+            showWhatsApp: false
+          };
+        }
+        const topThree = productMatch.items.slice(0, 3);
+        const list = topThree.map((p) => `${p.name} (${formatCurrency(p.price)})`).join(', ');
+        return { text: `Here are the matching items: ${list}.`, showWhatsApp: false };
+      }
+
+      case 'category': {
+        nextContext.lastCategory = detectedCategory;
+        nextContext.lastProductId = null;
+        return { text: formatCategorySummary(detectedCategory, turn), showWhatsApp: false };
+      }
+
+      case 'cheapest': {
+        const cheapest = [...products].sort((a, b) => a.price - b.price)[0];
+        nextContext.lastProductId = cheapest.id;
+        nextContext.lastCategory = cheapest.categoryLabel;
+        return {
+          text: `Our most affordable treat is the ${cheapest.name} at ${formatCurrency(cheapest.price)}, and all other brownies are ${formatCurrency(70)}. Jar cakes start at ${formatCurrency(150)}.`,
+          showWhatsApp: false
+        };
+      }
+
+      case 'most_premium':
+        return {
+          text: `Our Birthday & Anniversary Cakes are ${formatCurrency(1200)} each, and our Premium Chocolates (Dark Roasted Almond, Almond Crunch, Nut Milk, Fruit & Nut, and Crunchy Milk) are ${formatCurrency(220)} each.`,
+          showWhatsApp: false
+        };
+
+      case 'all_menu':
+        return {
+          text: `We offer Birthday & Anniversary Cakes (${formatCurrency(1200)}), Jar Cakes (${formatCurrency(150)}), Brownies (${formatCurrency(60)}–${formatCurrency(70)}), Standard Chocolates (${formatCurrency(180)}), and Premium Chocolates (${formatCurrency(220)}). Which category would you like to see in full?`,
+          showWhatsApp: false
+        };
+
+      case 'price': {
+        if (productMatch.items.length > 0) return renderTopic('product');
+        if (detectedCategory) return renderTopic('category');
+        if (isFollowUpWord && nextContext.lastProductId) {
+          const p = products.find((item) => item.id === nextContext.lastProductId);
+          if (p) return { text: `${p.name} is ${formatCurrency(p.price)}.`, showWhatsApp: false };
+        }
+        if (isFollowUpWord && nextContext.lastCategory) {
+          const summary = formatCategorySummary(nextContext.lastCategory, turn);
+          if (summary) return { text: summary, showWhatsApp: false };
+        }
+        return {
+          text: `Our Standard Chocolates are ${formatCurrency(180)}, Premium Chocolates are ${formatCurrency(220)}, Brownies are ${formatCurrency(60)}–${formatCurrency(70)}, Jar Cakes are ${formatCurrency(150)}, and Birthday & Anniversary Cakes are ${formatCurrency(1200)}.`,
+          showWhatsApp: false
+        };
+      }
+
+      case 'shop_identity':
+        return { text: buildShopIdentityText(), showWhatsApp: false };
+
+      case 'location':
+        return { text: `We are at ${shopInfo.address}.`, showWhatsApp: false };
+
+      case 'contact':
+        return {
+          text: `You can reach ${shopInfo.shopName} on Call/WhatsApp at ${shopInfo.phone}, or email ${shopInfo.emails.join(' / ')}.`,
+          showWhatsApp: true
+        };
+
+      case 'timings':
+        return {
+          text: 'We do not have fixed opening hours listed here. Please message us on WhatsApp to confirm pickup or delivery timings.',
+          showWhatsApp: true
+        };
+
+      case 'order': {
+        let prefix = '';
+        if (isFollowUpWord && nextContext.lastProductId && productMatch.items.length === 0) {
+          const p = products.find((item) => item.id === nextContext.lastProductId);
+          if (p) prefix = `Yes, you can order ${p.name} (${formatCurrency(p.price)})! `;
+        }
+        return {
+          text: `${prefix}To order: 1) Add items to your cart on the website. 2) Open the Cart and fill in your name, mobile number, delivery address, and a delivery date from tomorrow onwards. 3) Tap "Proceed to WhatsApp Order" so our team can confirm your order on WhatsApp.`,
+          showWhatsApp: true
+        };
+      }
+
+      case 'delivery':
+        return {
+          text: 'Deliveries are scheduled from tomorrow onwards (no same-day delivery). Delivery areas and any delivery charges are confirmed directly on WhatsApp when you place your order.',
+          showWhatsApp: true
+        };
+
+      case 'payment':
+        return {
+          text: 'There is no online payment on the website. Once you send your cart on WhatsApp, we confirm availability, total amount, and payment details there.',
+          showWhatsApp: true
+        };
+
+      case 'custom':
+        return {
+          text: 'Custom cake designs, messages, and specific sizes or weights are confirmed directly on WhatsApp before we start preparing your order.',
+          showWhatsApp: true
+        };
+
+      case 'allergy':
+        return {
+          text: 'I cannot confirm ingredients, eggless/vegan/sugar-free options, or allergen safety here. Please check directly with our team on WhatsApp before ordering.',
+          showWhatsApp: true
+        };
+
+      case 'bulk':
+        return {
+          text: 'We accept bulk and corporate gifting orders! Please share your quantity and preferred date with us on WhatsApp or through the Contact page form.',
+          showWhatsApp: true
+        };
+
+      case 'cancel':
+        return {
+          text: 'To cancel or change an order, please message us on WhatsApp as soon as possible so our team can assist you.',
+          showWhatsApp: true
+        };
+
+      case 'complaint':
+        return {
+          text: "I'm sorry to hear you had an issue! Please message us right away on WhatsApp with your order details and photos so our team can help resolve it.",
+          showWhatsApp: true
+        };
+
+      case 'occasion':
+        if (hasAnyTerm(tokens, normalized, ['birthday', 'anniversary', 'kids'])) {
+          return {
+            text: `For birthdays, anniversaries, or kids' celebrations, our Birthday & Anniversary Cakes (${formatCurrency(1200)} — Red Velvet, Chocolate Truffle, Chocolate Mousse, Black Forest, White Forest, and Pineapple) or Jar Cakes (${formatCurrency(150)}) are popular picks!`,
+            showWhatsApp: false
+          };
+        }
+        return {
+          text: `For weddings, festivals, or gifting, our Premium Chocolates (${formatCurrency(220)}), Standard Chocolates (${formatCurrency(180)}), and Brownies (${formatCurrency(60)}–${formatCurrency(70)}) are great choices. For custom gift orders, message us on WhatsApp.`,
+          showWhatsApp: true
+        };
+
+      case 'faq':
+        return matchedFaq
+          ? { text: matchedFaq.answer, showWhatsApp: Boolean(matchedFaq.showWhatsApp) }
+          : null;
+
+      default:
+        return null;
+    }
+  };
+
+  // Context-only follow-ups when no main topic scored >= MIN_CONFIDENCE
+  if (candidates.length === 0) {
+    if (isFollowUpWord && tokens.includes('dark') && nextContext.lastCategory) {
+      const darkMatch = products.find(
+        (p) =>
+          p.name.toLowerCase().includes('dark') &&
+          (p.category === nextContext.lastCategory || p.categoryLabel === nextContext.lastCategory)
+      );
+      if (darkMatch) {
+        nextContext.lastProductId = darkMatch.id;
+        return {
+          text: appendRegionalNote(`${darkMatch.name} is ${formatCurrency(darkMatch.price)}. ${darkMatch.shortDesc}`),
+          showWhatsApp: false,
+          followUps: [],
+          context: nextContext
+        };
+      }
+    }
+
+    if (isFollowUpWord && (nextContext.lastProductId || nextContext.lastCategory)) {
+      const targetName = nextContext.lastProductId
+        ? products.find((p) => p.id === nextContext.lastProductId)?.name
+        : nextContext.lastCategory;
+      if (targetName) {
+        return {
+          text: appendRegionalNote(
+            `You can add ${targetName} to your cart, enter your delivery address and a date from tomorrow onwards, and send your order on WhatsApp.`
+          ),
+          showWhatsApp: true,
+          followUps: [],
+          context: nextContext
+        };
+      }
+    }
+
+    return {
+      text: appendRegionalNote("I'm not sure about that one. Our team can help you on WhatsApp."),
+      showWhatsApp: true,
+      followUps: [],
+      context: nextContext
+    };
+  }
+
+  // Pick single best topic
+  const [primaryTopic] = candidates[0];
+  const primaryOut = renderTopic(primaryTopic);
+  const replyParts = [primaryOut.text];
+  let showWhatsApp = primaryOut.showWhatsApp;
+
+  // Add a second topic ONLY if the message clearly asks two separate questions and the second topic is strong
+  const hasExplicitConjunction = /\b(and|also|plus)\b|&|,|\?.*\?/.test(normalized);
+  if (hasExplicitConjunction && candidates.length > 1) {
+    const redundantPairs = new Set([
+      'product:price', 'price:product',
+      'category:price', 'price:category',
+      'count:category', 'category:count',
+      'product:category', 'category:product',
+      'shop_identity:category', 'category:shop_identity',
+      'shop_identity:all_menu', 'all_menu:shop_identity'
+    ]);
+
+    for (let i = 1; i < candidates.length; i++) {
+      const [secTopic, secScore] = candidates[i];
+      if (secScore < 7) continue;
+      if (redundantPairs.has(`${primaryTopic}:${secTopic}`)) continue;
+      // Never append unrelated filler to count or shop_identity
+      if (primaryTopic === 'count' || primaryTopic === 'shop_identity') continue;
+
+      const secOut = renderTopic(secTopic);
+      if (secOut) {
+        replyParts.push(secOut.text);
+        showWhatsApp = showWhatsApp || secOut.showWhatsApp;
+      }
+      break;
+    }
+  }
+
+  return {
+    text: appendRegionalNote(replyParts.join(' ')),
+    showWhatsApp,
+    followUps: [],
+    context: nextContext
+  };
+}

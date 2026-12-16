@@ -1,0 +1,7 @@
+name = "chockie-ganache-chat-worker"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Set to a current Gemini model ID (for example: gemini-2.5-flash)
+GEMINI_MODEL = "gemini-2.5-flash"
