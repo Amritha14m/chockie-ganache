@@ -267,7 +267,7 @@ function formatCategorySummary(catKey, seed, requestedSize = null) {
 }
 
 function buildShopIdentityText() {
-  return `We are ${shopInfo.shopName}, a homemade cakes, brownies, and chocolates shop in Bangalore since ${shopInfo.establishedYear}. We offer Birthday & Anniversary Cakes (${formatCurrency(1200)}), Jar Cakes (${formatCurrency(150)}), Brownies (${formatCurrency(60)}–${formatCurrency(70)}), Standard Chocolates (${formatCurrency(180)}), and Premium Chocolates (${formatCurrency(220)}).`;
+  return `We are ${shopInfo.shopName}, a homemade cakes, brownies, and chocolates shop in Bangalore since ${shopInfo.establishedYear}. We offer Birthday & Anniversary Cakes (${formatCurrency(1200)}), Jar Cakes (${formatCurrency(150)}), Brownies (${formatCurrency(60)}–${formatCurrency(70)}), Standard Chocolates (${formatCurrency(180)}), and Premium Chocolates (${formatCurrency(550)}).`;
 }
 
 /**
@@ -645,7 +645,7 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
     switch (topic) {
       case 'removed':
         return {
-          text: 'Fudges and doll cakes are not on our current menu right now. You can enjoy our homemade chocolates (₹220–₹880), rich brownies (₹60–₹350), cakes (from ₹1,200), or jar cakes (₹150), or message us on WhatsApp to check custom requests.',
+          text: 'Fudges and doll cakes are not on our current menu right now. You can enjoy our homemade chocolates (₹180–₹2,200), rich brownies (₹60–₹350), cakes (from ₹1,200), or jar cakes (₹150), or message us on WhatsApp to check custom requests.',
           showWhatsApp: true
         };
 
@@ -682,12 +682,12 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
           const prem = getProductsByCategoryKey('Premium Chocolates');
           nextContext.lastCategory = 'chocolates';
           return {
-            text: `We have ${std.length + prem.length} chocolates: ${std.length} Standard Chocolates (from ${formatCurrency(180)}: ${std.map((p) => p.name).join(', ')}) and ${prem.length} Premium Chocolates (from ${formatCurrency(220)}: ${prem.map((p) => p.name).join(', ')}).`,
+            text: `We have ${std.length + prem.length} chocolates: ${std.length} Standard Chocolates (from ${formatCurrency(180)}: ${std.map((p) => p.name).join(', ')}) and ${prem.length} Premium Chocolates (from ${formatCurrency(550)}: ${prem.map((p) => p.name).join(', ')}).`,
             showWhatsApp: false
           };
         }
         return {
-          text: `We have ${products.length} homemade products in total: 10 celebration cakes (7 from ${formatCurrency(1200)} + 3 price on request), 6 jar cakes (${formatCurrency(150)}), 5 brownies (from ${formatCurrency(60)}–${formatCurrency(70)}), 3 standard chocolates (from ${formatCurrency(180)}), and 8 premium chocolates (from ${formatCurrency(220)}).`,
+          text: `We have ${products.length} homemade products in total: 10 celebration cakes (7 from ${formatCurrency(1200)} + 3 price on request), 6 jar cakes (${formatCurrency(150)}), 5 brownies (from ${formatCurrency(60)}–${formatCurrency(70)}), 3 standard chocolates (from ${formatCurrency(180)}), and 8 premium chocolates (from ${formatCurrency(550)}).`,
           showWhatsApp: false
         };
       }
@@ -803,13 +803,13 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
 
       case 'most_premium':
         return {
-          text: `Our Birthday & Anniversary Cakes are ${formatCurrency(1200)} each, and our Premium Chocolates (Dark Roasted Almond, Almond Crunch, Nut Milk, Fruit & Nut, and Crunchy Milk) are ${formatCurrency(220)} each.`,
+          text: `Our Birthday & Anniversary Cakes start at ${formatCurrency(1200)} (up to ${formatCurrency(2400)} for 2 kg), and our Premium Chocolates start at ${formatCurrency(550)} (250 g ${formatCurrency(550)}, 500 g ${formatCurrency(1100)}, 1 kg ${formatCurrency(2200)}).`,
           showWhatsApp: false
         };
 
       case 'all_menu':
         return {
-          text: `We offer Birthday & Anniversary Cakes (${formatCurrency(1200)}), Jar Cakes (${formatCurrency(150)}), Brownies (${formatCurrency(60)}–${formatCurrency(70)}), Standard Chocolates (${formatCurrency(180)}), and Premium Chocolates (${formatCurrency(220)}). Which category would you like to see in full?`,
+          text: `We offer Birthday & Anniversary Cakes (${formatCurrency(1200)}), Jar Cakes (${formatCurrency(150)}), Brownies (${formatCurrency(60)}–${formatCurrency(70)}), Standard Chocolates (${formatCurrency(180)}), and Premium Chocolates (${formatCurrency(550)}). Which category would you like to see in full?`,
           showWhatsApp: false
         };
 
@@ -837,7 +837,7 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
           if (summary) return { text: summary, showWhatsApp: false };
         }
         return {
-          text: `Our Standard Chocolates start at ${formatCurrency(180)}, Premium Chocolates at ${formatCurrency(220)}, Brownies at ${formatCurrency(60)}–${formatCurrency(70)}, Jar Cakes at ${formatCurrency(150)}, and Birthday & Anniversary Cakes at ${formatCurrency(1200)}.`,
+          text: `Our Standard Chocolates start at ${formatCurrency(180)}, Premium Chocolates at ${formatCurrency(550)}, Brownies at ${formatCurrency(60)}–${formatCurrency(70)}, Jar Cakes at ${formatCurrency(150)}, and Birthday & Anniversary Cakes at ${formatCurrency(1200)}.`,
           showWhatsApp: false
         };
       }
@@ -931,7 +931,7 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
           };
         }
         return {
-          text: `For weddings, festivals, or gifting, our Premium Chocolates (${formatCurrency(220)}), Standard Chocolates (${formatCurrency(180)}), and Brownies (${formatCurrency(60)}–${formatCurrency(70)}) are great choices. For custom gift orders, message us on WhatsApp.`,
+          text: `For weddings, festivals, or gifting, our Premium Chocolates (${formatCurrency(550)}), Standard Chocolates (${formatCurrency(180)}), and Brownies (${formatCurrency(60)}–${formatCurrency(70)}) are great choices. For custom gift orders, message us on WhatsApp.`,
           showWhatsApp: true
         };
 

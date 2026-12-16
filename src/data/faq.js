@@ -10,7 +10,7 @@ export const faqKnowledgeBase = [
     id: 'chocolates',
     keywords: ['chocolate', 'chocolates', 'milk', 'dark', 'white', 'almond', 'crunch', 'fruit', 'nut', 'crunchy', 'standard', 'premium'],
     answer:
-      'Chocolates are available in 250 g, 500 g, and 1 kg. Standard Chocolates (Plain Dark, Plain Milk, Plain White) are 250 g ₹180, 500 g ₹360, and 1 kg ₹720. Premium Chocolates (Dark Roasted Almond, Almond Crunch, Nut Milk, Fruit & Nut, Crunchy Milk) are 250 g ₹220, 500 g ₹440, and 1 kg ₹880.',
+      'Chocolates are available in 250 g, 500 g, and 1 kg. Standard Chocolates (Plain Dark, Plain Milk, Plain White) are 250 g ₹180, 500 g ₹360, and 1 kg ₹720. Premium Chocolates (Dark Roasted Almond, Almond Crunch, Nut Milk, Fruit & Nut, Crunchy Milk, Blueberry, Cranberry, Strawberry) are 250 g ₹550, 500 g ₹1,100, and 1 kg ₹2,200.',
     links: [{ label: 'Browse Chocolates', to: '/chocolates' }]
   },
   {

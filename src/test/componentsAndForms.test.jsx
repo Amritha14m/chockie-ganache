@@ -319,9 +319,9 @@ describe('ProductCard & Shop Page', () => {
       </MemoryRouter>
     );
     expect(screen.getByRole('heading', { name: 'Blueberry' })).toBeInTheDocument();
-    expect(screen.getByText('₹220')).toBeInTheDocument();
+    expect(screen.getByText('₹550')).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: '500 g' })[0]);
-    expect(screen.getAllByText('₹440')[0]).toBeInTheDocument();
+    expect(screen.getAllByText('₹1,100')[0]).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: /Add to Cart/i })[0]);
     unmount();
 
@@ -336,13 +336,13 @@ describe('ProductCard & Shop Page', () => {
     );
     expect(screen.getByRole('heading', { name: 'Cranberry' })).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: '1 kg' })[0]);
-    expect(screen.getAllByText('₹880')[0]).toBeInTheDocument();
+    expect(screen.getAllByText('₹2,200')[0]).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: /Add to Cart/i })[0]);
 
     const savedCart = JSON.parse(localStorage.getItem('chockie_ganache_cart_v2'));
     expect(savedCart).toHaveLength(2);
-    expect(savedCart[0]).toMatchObject({ id: 'choc-blueberry', size: '500 g', price: 440 });
-    expect(savedCart[1]).toMatchObject({ id: 'choc-cranberry', size: '1 kg', price: 880 });
+    expect(savedCart[0]).toMatchObject({ id: 'choc-blueberry', size: '500 g', price: 1100 });
+    expect(savedCart[1]).toMatchObject({ id: 'choc-cranberry', size: '1 kg', price: 2200 });
   });
 
   it('hides thumbnails on Chocolate Truffle Cake and supports Baked Cheese Cake card, View page, and cart', () => {
@@ -415,13 +415,25 @@ describe('ProductCard & Shop Page', () => {
     );
     expect(screen.getByRole('heading', { name: 'Strawberry' })).toBeInTheDocument();
     expect(screen.getByText('Creamy strawberry chocolate with a sweet, fruity flavour.')).toBeInTheDocument();
-    expect(screen.getByText('₹220')).toBeInTheDocument();
+    expect(screen.getByText('₹550')).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: '500 g' })[0]);
-    expect(screen.getAllByText('₹440')[0]).toBeInTheDocument();
+    expect(screen.getAllByText('₹1,100')[0]).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole('button', { name: '1 kg' })[0]);
+    expect(screen.getAllByText('₹2,200')[0]).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole('button', { name: /Add to Cart/i })[0]);
 
     const savedCart = JSON.parse(localStorage.getItem('chockie_ganache_cart_v2'));
-    expect(savedCart.some((i) => i.id === 'choc-strawberry' && i.size === '500 g' && i.price === 440)).toBe(true);
+    expect(savedCart.some((i) => i.id === 'choc-strawberry' && i.size === '1 kg' && i.price === 2200)).toBe(true);
+  });
+
+  it('updates Premium Chocolate card prices across all 3 sizes (250 g, 500 g, 1 kg)', () => {
+    const prem = products.find((p) => p.id === 'choc-dark-roasted-almond');
+    wrap(<ProductCard product={prem} />);
+    expect(screen.getByText('₹550')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '500 g' }));
+    expect(screen.getByText('₹1,100')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: '1 kg' }));
+    expect(screen.getByText('₹2,200')).toBeInTheDocument();
   });
 });
 

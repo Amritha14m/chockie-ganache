@@ -17,7 +17,7 @@ const SAMPLE_CASES = [
   { q: 'brownies list', expectRegex: /Dark Chocolate Brownie.*₹60/i },
   { q: 'what chocolates do you sell?', expectRegex: /Plain Dark.*₹180/i },
   { q: 'standard chocolates', expectRegex: /Plain Milk.*₹180/i },
-  { q: 'premium chocolates', expectRegex: /Dark Roasted Almond.*₹220/i },
+  { q: 'premium chocolates', expectRegex: /Dark Roasted Almond.*₹550/i },
   { q: 'full menu', expectRegex: /₹1,200.*₹150/i },
 
   // Specific product prices & misspellings (15-28)
@@ -32,21 +32,21 @@ const SAMPLE_CASES = [
   { q: 'Dark Chocolate Brownie', expectRegex: /₹60/i },
   { q: 'Double Chocolate Brownie', expectRegex: /₹70/i },
   { q: 'Single Chocolate Brownie', expectRegex: /₹70/i },
-  { q: 'Almond Crunch choclate', expectRegex: /₹220/i },
-  { q: 'Fruit & Nut', expectRegex: /₹220/i },
+  { q: 'Almond Crunch choclate', expectRegex: /₹550/i },
+  { q: 'Fruit & Nut', expectRegex: /₹550/i },
   { q: 'Plain White', expectRegex: /₹180/i },
 
   // Cheapest, most premium, short messages (29-33)
   { q: 'cheapest item?', expectRegex: /Dark Chocolate Brownie.*₹60/i },
-  { q: 'most premium?', expectRegex: /₹1,200.*₹220/i },
-  { q: 'price?', expectRegex: /₹180.*₹220/i },
+  { q: 'most premium?', expectRegex: /₹1,200.*₹550/i },
+  { q: 'price?', expectRegex: /₹180.*₹550/i },
   { q: 'location', expectRegex: /Balaji Layout, Tata Nagar Circle, Bangalore - 560094/i },
   { q: 'contact', expectRegex: /\+91-9035405857/i },
 
   // Occasions (34-39)
   { q: 'what should I pick for a birthday?', expectRegex: /Birthday & Anniversary Cakes.*₹1,200/i },
   { q: 'anniversary gift ideas', expectRegex: /Birthday & Anniversary Cakes.*₹1,200/i },
-  { q: 'wedding favours', expectRegex: /Premium Chocolates.*₹220/i },
+  { q: 'wedding favours', expectRegex: /Premium Chocolates.*₹550/i },
   { q: 'diwali festival gifting', expectRegex: /Premium Chocolates/i },
   { q: 'something for kids party', expectRegex: /Jar Cakes.*₹150/i },
   { q: 'corporate gifting', expectRegex: /bulk and corporate/i },
@@ -125,9 +125,9 @@ const SAMPLE_CASES = [
   { q: 'mousse', expectRegex: /Chocolate Mousse.*₹1,200/i },
   { q: 'cashew browne', expectRegex: /Dark Chocolate Cashewnut Brownie.*₹70/i },
   { q: 'duble choclate brownie', expectRegex: /Double Chocolate Brownie.*₹70/i },
-  { q: 'almond', expectRegex: /Dark Roasted Almond.*₹220/i },
-  { q: 'nut milk', expectRegex: /Nut Milk.*₹220/i },
-  { q: 'crunchy milk', expectRegex: /Crunchy Milk.*₹220/i },
+  { q: 'almond', expectRegex: /Dark Roasted Almond.*₹550/i },
+  { q: 'nut milk', expectRegex: /Nut Milk.*₹550/i },
+  { q: 'crunchy milk', expectRegex: /Crunchy Milk.*₹550/i },
   { q: 'locaton?', expectRegex: /^We are at Balaji Layout, Tata Nagar Circle, Bangalore - 560094\.$/i },
   { q: 'adress pls', expectRegex: /^We are at Balaji Layout, Tata Nagar Circle, Bangalore - 560094\.$/i },
   { q: 'do you have macarons?', expectRegex: /I'm not sure about that one\. Our team can help you on WhatsApp\./i },

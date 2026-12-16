@@ -11,9 +11,9 @@ export const SIZE_PRICE_OPTIONS = {
     { size: '1 kg', price: 720 }
   ],
   premiumChocolates: [
-    { size: '250 g', price: 220 },
-    { size: '500 g', price: 440 },
-    { size: '1 kg', price: 880 }
+    { size: '250 g', price: 550 },
+    { size: '500 g', price: 1100 },
+    { size: '1 kg', price: 2200 }
   ],
   darkBrownie: [
     { size: '100 g', price: 60 },
@@ -85,7 +85,7 @@ export const products = [
     description: 'Silky homemade white chocolate molded with care for a sweet, creamy treat.'
   },
 
-  // ================= CHOCOLATES: PREMIUM (250 g ₹220 / 500 g ₹440 / 1 kg ₹880) =================
+  // ================= CHOCOLATES: PREMIUM (250 g ₹550 / 500 g ₹1,100 / 1 kg ₹2,200) =================
   {
     id: 'choc-dark-roasted-almond',
     name: 'Dark Roasted Almond',
