@@ -175,6 +175,8 @@ describe('Header & Footer', () => {
     expect(grexLink).toHaveAttribute('target', '_blank');
     expect(grexLink).toHaveAttribute('rel', 'noopener noreferrer');
     expect(screen.getByText('Homemade chocolates, cakes and brownies in Bangalore.')).toBeInTheDocument();
+    const footerTagline = screen.getByText(/Homemade Chocolates & Cakes/i);
+    expect(footerTagline.className).toContain('whitespace-nowrap');
     // Duplicate bottom-bar policy links removed (kept only in Policies column)
     expect(screen.getAllByRole('link', { name: 'Privacy Policy' })).toHaveLength(1);
     expect(screen.getAllByRole('link', { name: 'Terms and Conditions' })).toHaveLength(1);

@@ -78,7 +78,7 @@ export default function Header() {
               <span className="font-display text-[17px] min-[360px]:text-[20px] min-[390px]:text-[22px] md:text-2xl font-bold text-choc-dark leading-tight whitespace-nowrap">
                 {siteConfig.brandName}
               </span>
-              <span className="hidden md:block text-xs tracking-[0.12em] sm:tracking-[0.16em] uppercase text-choc-gold-dark">
+              <span className="hidden md:block text-[clamp(10px,1.05vw,12px)] tracking-[0.1em] xl:tracking-[0.12em] uppercase text-choc-gold-dark whitespace-nowrap">
                 {siteConfig.tagline}
               </span>
             </div>

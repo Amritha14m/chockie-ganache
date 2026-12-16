@@ -22,19 +22,19 @@ export default function Footer() {
   return (
     <footer className="bg-choc-dark text-[#F3E9DA] pt-14 pb-24 sm:pb-10 border-t border-choc-gold/30">
       <div className="w-[94%] max-w-[1440px] mx-auto px-2 sm:px-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10 pb-10 border-b border-choc-cream/15">
-          <div className="rounded-card">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.45fr_1fr_1fr_1fr_1.15fr] gap-8 lg:gap-6 xl:gap-8 pb-10 border-b border-choc-cream/15">
+          <div className="min-w-0 rounded-card">
             <Link to="/" className="flex flex-col items-start gap-2.5 mb-3 rounded-control focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold">
               <img
                 src={assetUrl('/logo/logo.jpg')}
                 alt="Chockie Ganache Logo"
                 className="w-14 h-14 sm:w-16 sm:h-16 rounded-pill object-cover border-2 border-choc-gold"
               />
-              <div>
-                <div className="font-display text-[20px] font-bold text-[#F3E9DA] leading-tight">
+              <div className="max-w-full">
+                <div className="font-display text-[18px] sm:text-[20px] font-bold text-[#F3E9DA] leading-tight whitespace-nowrap">
                   {businessInfo.name}
                 </div>
-                <div className="text-[12px] tracking-[0.12em] sm:tracking-[0.16em] uppercase text-choc-gold-light break-words mt-0.5">
+                <div className="text-[clamp(10px,1.1vw,12px)] tracking-[0.08em] xl:tracking-[0.12em] uppercase text-choc-gold-light whitespace-nowrap mt-0.5">
                   Homemade Chocolates &amp; Cakes
                 </div>
               </div>
