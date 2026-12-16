@@ -210,7 +210,7 @@ export default function ProductDetails() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-3 mb-8">
+              <div className="flex flex-wrap gap-3 mb-2.5">
                 {!product.priceOnRequest && (
                   <button
                     type="button"
@@ -236,9 +236,13 @@ export default function ProductDetails() {
                 </a>
               </div>
 
+              <p className="text-[13px] text-choc-muted mb-6">
+                Pre-order only. Choose your delivery date at checkout.
+              </p>
+
               <div className="border-t border-choc-rich/15 pt-5 space-y-2 text-xs text-choc-muted">
                 <p><strong className="text-choc-dark">Freshly Crafted:</strong> Made in small batches in Bangalore with prior care.</p>
-                <p><strong className="text-choc-dark">Delivery:</strong> Scheduled for tomorrow onwards in Bangalore &amp; pan-India standard shipping (3–5 business days).</p>
+                <p><strong className="text-choc-dark">Delivery:</strong> Pre-order only. Delivery or pickup is scheduled from tomorrow onwards. Details are confirmed on WhatsApp.</p>
                 <p><strong className="text-choc-dark">Pricing &amp; Customisation:</strong> Prices are estimates for standard orders. Custom designs and final prices are confirmed on WhatsApp.</p>
               </div>
             </div>

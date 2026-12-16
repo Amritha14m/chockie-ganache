@@ -201,13 +201,15 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
       </div>
 
       {/* Customer Details & WhatsApp Order Enquiry Form */}
-      <form
-        onSubmit={handleOrderSubmit}
-        noValidate
-        className={`${
-          compact ? '' : 'lg:col-span-5'
-        } bg-white p-5 sm:p-6 rounded-card border border-choc-rich/15 shadow-sm space-y-4`}
-      >
+      <div className={compact ? 'space-y-3' : 'lg:col-span-5 space-y-3'}>
+        <p className="text-xs text-choc-muted">
+          All orders are pre-orders. Delivery starts from tomorrow onwards.
+        </p>
+        <form
+          onSubmit={handleOrderSubmit}
+          noValidate
+          className="bg-white p-5 sm:p-6 rounded-card border border-choc-rich/15 shadow-sm space-y-4"
+        >
         <h3 className="font-display text-lg font-semibold text-choc-dark border-b border-choc-rich/10 pb-2">
           Customer Order Details
         </h3>
@@ -395,7 +397,8 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
         <p className="text-xs text-choc-muted leading-relaxed border-t border-choc-rich/10 pt-3">
           Note: Pricing and availability are confirmed via WhatsApp. Your order is confirmed only after {siteConfig.brandName} ({siteConfig.phoneDisplay}) responds and accepts it.
         </p>
-      </form>
+        </form>
+      </div>
     </div>
   );
 }

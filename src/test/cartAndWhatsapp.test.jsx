@@ -111,6 +111,8 @@ describe('WhatsApp Order Generation & Validation', () => {
     };
 
     const msg = buildWhatsAppOrderMessage(items, customer);
+    expect(msg).toContain('New Pre-order from Chockie Ganache website');
+    expect(msg).toContain('Pre-order only');
     expect(msg).toContain('Name: Praveen');
     expect(msg).toContain('Mobile: 9876543210');
     expect(msg).toContain('Order Type: Pickup');
@@ -153,6 +155,8 @@ describe('WhatsApp Order Generation & Validation', () => {
         </CartProvider>
       </MemoryRouter>
     );
+
+    expect(screen.getByText('All orders are pre-orders. Delivery starts from tomorrow onwards.')).toBeInTheDocument();
 
     // Invalid phone test
     fireEvent.change(screen.getByPlaceholderText('Your full name'), { target: { value: 'Praveen' } });

@@ -128,6 +128,14 @@ export default function ProductCard({ product, dark = false }) {
           </div>
         )}
 
+        <p
+          className={`text-[12px] leading-snug mb-2.5 mt-auto ${
+            dark ? 'text-choc-cream/85' : 'text-choc-muted'
+          }`}
+        >
+          Pre-order only
+        </p>
+
         <div
           className={`pt-3.5 border-t flex flex-wrap items-center justify-between gap-2 ${
             dark ? 'border-choc-cream/15' : 'border-choc-rich/10'

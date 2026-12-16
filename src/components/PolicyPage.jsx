@@ -50,10 +50,6 @@ export default function PolicyPage({ policy }) {
       <section className="py-12 sm:py-16 bg-choc-cream">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <article className="bg-white border border-choc-rich/15 rounded-card p-6 sm:p-10 shadow-sm space-y-6 text-base text-choc-muted leading-relaxed">
-            <p className="text-sm text-choc-dark border-b border-choc-rich/15 pb-4">
-              <strong>Effective date:</strong> {policy.effectiveDate}
-            </p>
-
             {policy.intro &&
               policy.intro.map((para, idx) => (
                 <p key={idx}>{renderRichText(para)}</p>

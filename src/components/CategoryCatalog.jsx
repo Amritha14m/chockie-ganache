@@ -158,8 +158,8 @@ export default function CategoryCatalog({
               className="min-h-[44px] px-3.5 py-2 text-xs rounded-control border border-choc-rich/20 bg-white focus:outline-none focus:border-choc-gold-dark"
             >
               <option value="featured">Featured</option>
-              <option value="name-asc">Name: A–Z</option>
-              <option value="name-desc">Name: Z–A</option>
+              <option value="name-asc">Name: A-Z</option>
+              <option value="name-desc">Name: Z-A</option>
             </select>
           </div>
         </div>

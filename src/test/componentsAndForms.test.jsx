@@ -195,6 +195,7 @@ describe('ProductCard & Shop Page', () => {
     wrap(<ProductCard product={products.find((p) => p.id === 'choc-plain-dark')} />);
     expect(screen.getByText('Plain Dark')).toBeInTheDocument();
     expect(screen.getByText('From ₹180')).toBeInTheDocument();
+    expect(screen.getByText('Pre-order only')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: '250 g' })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: '250 g' }));
@@ -382,7 +383,7 @@ describe('Policy Pages & Footer Links', () => {
       expect(h1s).toHaveLength(1);
       expect(h1s[0]).toHaveTextContent(title);
       expect(document.title).toBe(`${title} | Chockie Ganache`);
-      expect(screen.getAllByText(/1[56] December 2026/).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/1[56] December 2026/)).toHaveLength(1);
       unmount();
     }
   });

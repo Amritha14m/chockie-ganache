@@ -8,9 +8,9 @@ export function buildGeneralWhatsAppUrl(customText) {
 
 export function buildWhatsAppOrderMessage(cartItems, customer) {
   const lines = [
-    'Hello Chockie Ganache!',
+    'New Pre-order from Chockie Ganache website',
     '',
-    'I would like to place an order enquiry.',
+    'Hello Chockie Ganache! I would like to place a pre-order enquiry (Pre-order only).',
     '',
     'CUSTOMER DETAILS',
     `Name: ${customer.name.trim()}`,
