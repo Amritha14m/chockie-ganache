@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Trash2, Plus, Minus, ShoppingBag, MessageSquare } from 'lucide-react';
 import { useCart } from '../context/CartContext';
@@ -36,12 +36,16 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
     preferredDate: '',
     notes: ''
   });
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [termsError, setTermsError] = useState('');
   const [error, setError] = useState('');
   const [submittedNotice, setSubmittedNotice] = useState(false);
+  const termsCheckboxRef = useRef(null);
 
   const handleOrderSubmit = (e) => {
     e.preventDefault();
     setError('');
+    setTermsError('');
     setSubmittedNotice(false);
 
     if (!customer.name.trim()) {
@@ -63,6 +67,12 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
 
     if (!customer.preferredDate || customer.preferredDate < tomorrowIst) {
       setError('Please choose a delivery date from tomorrow onwards.');
+      return;
+    }
+
+    if (!agreedToTerms) {
+      setTermsError('Please agree to the Terms and Conditions to continue.');
+      termsCheckboxRef.current?.focus();
       return;
     }
 
@@ -290,6 +300,48 @@ export default function ShoppingCart({ compact = false, onCloseDrawer }) {
             placeholder="Cake message, flavour notes, or special instructions..."
             className="w-full px-3 py-2 text-sm rounded-control border border-choc-rich/20 bg-choc-cream/40 focus:outline-none focus:ring-2 focus:ring-choc-gold/50 focus:border-choc-gold-dark"
           />
+        </div>
+
+        <div>
+          <label
+            htmlFor="cart-terms-agree"
+            className="min-h-[44px] flex items-center gap-3 cursor-pointer text-xs text-choc-dark select-none py-1"
+          >
+            <input
+              ref={termsCheckboxRef}
+              id="cart-terms-agree"
+              type="checkbox"
+              required
+              checked={agreedToTerms}
+              onChange={(e) => {
+                setAgreedToTerms(e.target.checked);
+                if (e.target.checked) setTermsError('');
+              }}
+              aria-invalid={Boolean(termsError)}
+              aria-describedby={termsError ? 'cart-terms-error' : undefined}
+              className="w-5 h-5 shrink-0 accent-choc-dark rounded border-choc-rich/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold focus-visible:ring-offset-2"
+            />
+            <span>
+              I agree to the{' '}
+              <Link
+                to="/terms-and-conditions"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-choc-dark font-semibold underline hover:text-choc-gold-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold rounded-control"
+              >
+                Terms and Conditions
+              </Link>
+            </span>
+          </label>
+          {termsError && (
+            <p
+              id="cart-terms-error"
+              role="alert"
+              className="mt-1 text-xs text-red-700 bg-red-50 border border-red-200 rounded-sm px-3 py-2"
+            >
+              {termsError}
+            </p>
+          )}
         </div>
 
         {error && (

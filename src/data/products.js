@@ -6,14 +6,14 @@
  */
 export const SIZE_PRICE_OPTIONS = {
   standardChocolates: [
-    { size: '100 g', price: 180 },
-    { size: '250 g', price: 450 },
-    { size: '500 g', price: 900 }
+    { size: '250 g', price: 180 },
+    { size: '500 g', price: 360 },
+    { size: '1 kg', price: 720 }
   ],
   premiumChocolates: [
-    { size: '100 g', price: 220 },
-    { size: '250 g', price: 550 },
-    { size: '500 g', price: 1100 }
+    { size: '250 g', price: 220 },
+    { size: '500 g', price: 440 },
+    { size: '1 kg', price: 880 }
   ],
   darkBrownie: [
     { size: '100 g', price: 60 },
@@ -38,14 +38,14 @@ export const SIZE_PRICE_OPTIONS = {
 };
 
 export const products = [
-  // ================= CHOCOLATES: STANDARD (100 g ₹180 / 250 g ₹450 / 500 g ₹900) =================
+  // ================= CHOCOLATES: STANDARD (250 g ₹180 / 500 g ₹360 / 1 kg ₹720) =================
   {
     id: 'choc-plain-dark',
     name: 'Plain Dark',
     category: 'chocolates',
     categoryLabel: 'Standard Chocolates',
     price: SIZE_PRICE_OPTIONS.standardChocolates[0].price,
-    defaultSize: '100 g',
+    defaultSize: '250 g',
     sizes: SIZE_PRICE_OPTIONS.standardChocolates,
     tag: 'Standard',
     image: '/images/choc-dark-molded.jpg',
@@ -60,7 +60,7 @@ export const products = [
     category: 'chocolates',
     categoryLabel: 'Standard Chocolates',
     price: SIZE_PRICE_OPTIONS.standardChocolates[0].price,
-    defaultSize: '100 g',
+    defaultSize: '250 g',
     sizes: SIZE_PRICE_OPTIONS.standardChocolates,
     tag: 'Standard',
     image: '/images/choc-milk-fingers.jpg',
@@ -75,7 +75,7 @@ export const products = [
     category: 'chocolates',
     categoryLabel: 'Standard Chocolates',
     price: SIZE_PRICE_OPTIONS.standardChocolates[0].price,
-    defaultSize: '100 g',
+    defaultSize: '250 g',
     sizes: SIZE_PRICE_OPTIONS.standardChocolates,
     tag: 'Standard',
     image: '/images/choc-white-molded-tray.jpg',
@@ -85,14 +85,14 @@ export const products = [
     description: 'Silky homemade white chocolate molded with care for a sweet, creamy treat.'
   },
 
-  // ================= CHOCOLATES: PREMIUM (100 g ₹220 / 250 g ₹550 / 500 g ₹1,100) =================
+  // ================= CHOCOLATES: PREMIUM (250 g ₹220 / 500 g ₹440 / 1 kg ₹880) =================
   {
     id: 'choc-dark-roasted-almond',
     name: 'Dark Roasted Almond',
     category: 'chocolates',
     categoryLabel: 'Premium Chocolates',
     price: SIZE_PRICE_OPTIONS.premiumChocolates[0].price,
-    defaultSize: '100 g',
+    defaultSize: '250 g',
     sizes: SIZE_PRICE_OPTIONS.premiumChocolates,
     tag: 'Premium',
     image: '/images/choc-dark-almond-closeup.jpg',
@@ -107,7 +107,7 @@ export const products = [
     category: 'chocolates',
     categoryLabel: 'Premium Chocolates',
     price: SIZE_PRICE_OPTIONS.premiumChocolates[0].price,
-    defaultSize: '100 g',
+    defaultSize: '250 g',
     sizes: SIZE_PRICE_OPTIONS.premiumChocolates,
     tag: 'Premium',
     image: '/images/choc-milk-almond.jpg',
@@ -122,7 +122,7 @@ export const products = [
     category: 'chocolates',
     categoryLabel: 'Premium Chocolates',
     price: SIZE_PRICE_OPTIONS.premiumChocolates[0].price,
-    defaultSize: '100 g',
+    defaultSize: '250 g',
     sizes: SIZE_PRICE_OPTIONS.premiumChocolates,
     tag: 'Premium',
     image: '/images/choc-milk-shells.jpg',
@@ -137,7 +137,7 @@ export const products = [
     category: 'chocolates',
     categoryLabel: 'Premium Chocolates',
     price: SIZE_PRICE_OPTIONS.premiumChocolates[0].price,
-    defaultSize: '100 g',
+    defaultSize: '250 g',
     sizes: SIZE_PRICE_OPTIONS.premiumChocolates,
     tag: 'Premium',
     image: '/images/choc-fruit-nut.jpg',
@@ -152,7 +152,7 @@ export const products = [
     category: 'chocolates',
     categoryLabel: 'Premium Chocolates',
     price: SIZE_PRICE_OPTIONS.premiumChocolates[0].price,
-    defaultSize: '100 g',
+    defaultSize: '250 g',
     sizes: SIZE_PRICE_OPTIONS.premiumChocolates,
     tag: 'Premium',
     image: '/images/choc-crunchy-milk.jpg',

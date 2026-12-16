@@ -373,7 +373,7 @@ describe('Policy Pages & Footer Links', () => {
       expect(h1s).toHaveLength(1);
       expect(h1s[0]).toHaveTextContent(title);
       expect(document.title).toBe(`${title} | Chockie Ganache`);
-      expect(screen.getAllByText(/15 December 2026/).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/1[56] December 2026/).length).toBeGreaterThan(0);
       unmount();
     }
   });

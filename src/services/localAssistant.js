@@ -431,9 +431,20 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
     cancel: scoreTermList(tokens, normalized, [
       { term: 'cancel', weight: 9 },
       { term: 'change order', weight: 9 },
+      { term: 'change my order', weight: 9 },
       { term: 'modify', weight: 8 },
       { term: 'refund', weight: 8 },
       { term: 'return', weight: 7 }
+    ]),
+    pre_order: scoreTermList(tokens, normalized, [
+      { term: 'pre order', weight: 10 },
+      { term: 'pre orders', weight: 10 },
+      { term: 'preorder', weight: 10 },
+      { term: 'preorders', weight: 10 },
+      { term: 'made to order', weight: 10 },
+      { term: 'walk in', weight: 9 },
+      { term: 'get it today', weight: 10 },
+      { term: 'today', weight: 8 }
     ]),
     bulk: scoreTermList(tokens, normalized, [
       { term: 'bulk', weight: 9 },
@@ -772,7 +783,7 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
           }
         }
         return {
-          text: 'Our celebration cakes come in 1 kg, 1.5 kg, and 2 kg. Jar cakes come in a single-serve jar (no size options). Standard chocolates, premium chocolates, and brownies come in 100 g, 250 g, and 500 g.',
+          text: 'Standard chocolates and premium chocolates come in 250 g, 500 g, and 1 kg. Brownies come in 100 g, 250 g, and 500 g. Celebration cakes come in 1 kg, 1.5 kg, and 2 kg, and jar cakes come in a single-serve jar.',
           showWhatsApp: false
         };
       }
@@ -864,9 +875,15 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
         };
       }
 
+      case 'pre_order':
+        return {
+          text: shopInfo.preOrderPolicy,
+          showWhatsApp: true
+        };
+
       case 'delivery':
         return {
-          text: 'Deliveries are scheduled from tomorrow onwards (no same-day delivery). Delivery areas and any delivery charges are confirmed directly on WhatsApp when you place your order.',
+          text: 'Pre-orders only: deliveries or pickups are scheduled from tomorrow onwards (no same-day or walk-in orders). Delivery areas and any delivery charges are confirmed directly on WhatsApp when you place your order.',
           showWhatsApp: true
         };
 
@@ -896,7 +913,7 @@ export function getLocalAssistantReply(rawInput, prevContext = {}) {
 
       case 'cancel':
         return {
-          text: 'To cancel or change an order, please message us on WhatsApp as soon as possible so our team can assist you.',
+          text: shopInfo.cancellationPolicy,
           showWhatsApp: true
         };
 

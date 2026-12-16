@@ -61,6 +61,7 @@ export function buildWhatsAppOrderMessage(cartItems, customer) {
       ? customer.notes.trim()
       : 'Please share availability and order confirmation details.'
   );
+  lines.push('', 'Agreed to Terms and Conditions: Yes');
   lines.push('', 'Thank you!');
 
   return lines.join('\n');

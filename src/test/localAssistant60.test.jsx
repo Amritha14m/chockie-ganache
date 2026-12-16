@@ -54,7 +54,7 @@ const SAMPLE_CASES = [
   // Ordering, delivery, payment, custom, allergy (40-49)
   { q: 'how do I order?', expectRegex: /Add items to your cart.*tomorrow onwards.*WhatsApp/i },
   { q: 'delivary tomorrow?', expectRegex: /tomorrow onwards.*no same-day/i },
-  { q: 'same day delivery possible?', expectRegex: /no same-day delivery/i },
+  { q: 'same day delivery possible?', expectRegex: /no same-day or walk-in orders/i },
   { q: 'do you have online payment or UPI on site?', expectRegex: /no online payment on the website/i },
   { q: 'custom theme cake 2kg?', expectRegex: /Custom cake designs.*confirmed directly on WhatsApp/i },
   { q: 'is it eggless?', expectRegex: /cannot confirm ingredients.*WhatsApp/i },
@@ -66,7 +66,7 @@ const SAMPLE_CASES = [
   // About, bulk, cancel, removed items, complaints, FAQ, out-of-scope (50-58)
   { q: 'tell me about Chockie Ganache', expectRegex: /homemade.*since 2022/i },
   { q: 'bulk order for 50 boxes', expectRegex: /bulk and corporate.*WhatsApp/i },
-  { q: 'how to cancel my order?', expectRegex: /cancel or change an order.*WhatsApp/i },
+  { q: 'how to cancel my order?', expectRegex: /Changes and cancellations must be requested on WhatsApp/i },
   { q: 'do you have cheesecake or fudge?', expectRegex: /not on our current menu/i },
   { q: 'my order arrived melted!', expectRegex: /sorry.*WhatsApp/i },
   { q: 'what is the shelf life?', expectRegex: /storage tips and shelf life/i },
@@ -134,12 +134,15 @@ const SAMPLE_CASES = [
 
   // Size-based pricing & 3 new cakes (109-115)
   { q: 'price of a 2 kg red velvet cake', expectRegex: /Red Velvet Cake \(2 kg\) is ₹2,400/i },
-  { q: 'how much is 250 g of dark chocolate', expectRegex: /Plain Dark \(250 g: ₹450\)/i },
+  { q: 'how much is 250 g of dark chocolate', expectRegex: /Plain Dark \(250 g: ₹180\)/i },
   { q: 'do you have carrot cake', expectRegex: /Carrot Cake.*price on request via WhatsApp/i },
-  { q: 'what sizes are available', expectRegex: /1 kg, 1\.5 kg, and 2 kg.*100 g, 250 g, and 500 g/i },
+  { q: 'what sizes are available', expectRegex: /250 g, 500 g, and 1 kg.*1 kg, 1\.5 kg, and 2 kg/i },
   { q: 'what is the price of the coconut cake', expectRegex: /Coconut Chocolate Cake.*price on request via WhatsApp/i },
   { q: 'do you have chocolate tub cake?', expectRegex: /Chocolate Tub Cake.*price on request via WhatsApp/i },
-  { q: 'how much for 500 g brownies', expectRegex: /Dark Chocolate Walnut Brownie \(500 g: ₹350\).*Dark Chocolate Brownie \(500 g: ₹300\)/i }
+  { q: 'how much for 500 g brownies', expectRegex: /Dark Chocolate Walnut Brownie \(500 g: ₹350\).*Dark Chocolate Brownie \(500 g: ₹300\)/i },
+  { q: 'Are all orders pre-orders?', expectRegex: /pre-orders only.*no same-day or walk-in orders/i },
+  { q: 'Can I get it today?', expectRegex: /pre-orders only.*no same-day or walk-in orders/i },
+  { q: 'Can I cancel or change my order?', expectRegex: /Changes and cancellations must be requested on WhatsApp as early as possible/i }
 ];
 
 describe('Local Automated Assistant — 60+ Customer Questions & Follow-ups', () => {

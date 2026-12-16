@@ -121,6 +121,7 @@ describe('WhatsApp Order Generation & Validation', () => {
     expect(msg).toContain('2. Red Velvet Cake');
     expect(msg).toContain('Quantity: 1 — ₹1,200');
     expect(msg).toContain('Estimated Total: ₹1,560');
+    expect(msg).toContain('Agreed to Terms and Conditions: Yes');
 
     const url = buildWhatsAppOrderUrl(items, customer);
     expect(url.startsWith('https://wa.me/919035405857?text=')).toBe(true);
@@ -182,9 +183,24 @@ describe('WhatsApp Order Generation & Validation', () => {
     expect(screen.getByText(/Please choose a delivery date from tomorrow onwards\./i)).toBeInTheDocument();
     expect(openSpy).not.toHaveBeenCalled();
 
-    // Valid submit with tomorrow IST date
+    // Missing Terms agreement blocked, error shown, focus moved to checkbox, aria-describedby linked
     const tomorrowIst = getTomorrowIstIsoDate();
     fireEvent.change(screen.getByLabelText(/Delivery Date/i), { target: { value: tomorrowIst } });
+    const termsCheckbox = screen.getByRole('checkbox', { name: /I agree to the Terms and Conditions/i });
+    expect(termsCheckbox).not.toBeChecked();
+    const termsLinks = screen.getAllByRole('link', { name: 'Terms and Conditions' });
+    expect(termsLinks[0]).toHaveAttribute('target', '_blank');
+    expect(termsLinks[0]).toHaveAttribute('rel', 'noopener noreferrer');
+
+    fireEvent.click(screen.getByRole('button', { name: /Proceed to WhatsApp Order/i }));
+    const termsErr = screen.getByText('Please agree to the Terms and Conditions to continue.');
+    expect(termsErr).toBeInTheDocument();
+    expect(termsCheckbox).toHaveFocus();
+    expect(termsCheckbox).toHaveAttribute('aria-describedby', termsErr.getAttribute('id'));
+    expect(openSpy).not.toHaveBeenCalled();
+
+    // Valid submit after checking Terms
+    fireEvent.click(termsCheckbox);
     fireEvent.click(screen.getByRole('button', { name: /Proceed to WhatsApp Order/i }));
     expect(openSpy).toHaveBeenCalledTimes(1);
     expect(openSpy.mock.calls[0][0]).toContain('https://wa.me/919035405857?text=');

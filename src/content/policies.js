@@ -2,15 +2,28 @@ export const policies = {
   'terms-and-conditions': {
     slug: '/terms-and-conditions',
     title: 'Terms and Conditions',
-    effectiveDate: '15 December 2026',
+    effectiveDate: '16 December 2026',
     metaDescription:
-      'Terms and Conditions for browsing and ordering homemade cakes, chocolates, and brownies from Chockie Ganache, Bangalore.',
+      'Terms and Conditions for browsing and pre-ordering homemade cakes, chocolates, and brownies from Chockie Ganache, Bangalore.',
     intro: [
       'These terms apply when you browse this website or place an order with Chockie Ganache ("we", "us", "our"), Balaji Layout, Tata Nagar Circle, Bangalore - 560094. By using the website or placing an order, you agree to these terms.'
     ],
     sections: [
       {
-        heading: '1. About our service',
+        heading: '1. Pre-orders only',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'All products are homemade and made to order. Orders must be placed in advance — delivery or pickup is scheduled from tomorrow onwards, and there are no same-day or walk-in orders.'
+          },
+          {
+            type: 'paragraph',
+            text: 'The delivery date is confirmed with you on WhatsApp. Final prices, sizes, custom designs, and delivery charges are confirmed on WhatsApp before the order is accepted.'
+          }
+        ]
+      },
+      {
+        heading: '2. About our service',
         blocks: [
           {
             type: 'paragraph',
@@ -78,11 +91,15 @@ export const policies = {
         ]
       },
       {
-        heading: '7. Cancellations, returns and refunds',
+        heading: '8. Changes, cancellations and refunds',
         blocks: [
           {
             type: 'paragraph',
-            text: 'These are covered in our Return and Refund Policy, which forms part of these terms.'
+            text: 'Changes and cancellations must be requested on WhatsApp as early as possible. Because every order is made to order, whether a change, cancellation or refund is possible depends on how far preparation has progressed and is confirmed by the shop.'
+          },
+          {
+            type: 'paragraph',
+            text: 'If there is a problem with an order, please contact us on WhatsApp (+91-9035405857) and we will review it. Further details are set out in our Return and Refund Policy.'
           }
         ]
       },
@@ -172,7 +189,7 @@ export const policies = {
           {
             type: 'bullet',
             items: [
-              '**Order details you send us:** your name, phone number, delivery address, delivery date and time, products chosen, and any message or special request.',
+              '**Order details you send us:** your name, mobile number, delivery address, delivery date, products chosen, and any notes. The details collected in the cart form (name, mobile number, delivery address, delivery date and notes) are used only to process your order via WhatsApp.',
               '**Messages:** anything you send us on WhatsApp, phone or email.'
             ]
           },
@@ -309,11 +326,11 @@ export const policies = {
   'return-and-refund-policy': {
     slug: '/return-and-refund-policy',
     title: 'Return and Refund Policy',
-    effectiveDate: '15 December 2026',
+    effectiveDate: '16 December 2026',
     metaDescription:
-      'Return, replacement, cancellation, and refund policy for perishable cakes, chocolates, brownies, and cheesecakes at Chockie Ganache.',
+      'Return, replacement, cancellation, and refund policy for made-to-order cakes, chocolates, and brownies at Chockie Ganache.',
     intro: [
-      'Our cakes, chocolates, brownies and cheesecakes are freshly made, perishable food. Because of that, we **cannot accept returns** of food once it has been delivered or collected. We do, however, want you to be happy with your order. This is how we handle problems.'
+      'Pre-orders only: all our cakes, chocolates and brownies are homemade and made to order, with delivery or pickup scheduled from tomorrow onwards (no same-day or walk-in orders). Because our food is freshly made and perishable, we cannot accept returns once delivered or collected.'
     ],
     sections: [
       {
@@ -384,15 +401,15 @@ export const policies = {
         ]
       },
       {
-        heading: '5. Cancelling an order',
+        heading: '5. Changes and cancellations',
         blocks: [
           {
-            type: 'bullet',
-            items: [
-              '**Standard items:** you can cancel free of charge before we begin preparing your order. Message us on WhatsApp as soon as possible.',
-              '**Custom cakes and bulk orders:** once we have started work or bought materials for your design, we cannot cancel or refund. If you want to cancel before that, tell us as early as you can and we will check what we can do.',
-              'If **we** cancel your order, you get a full refund of what you paid.'
-            ]
+            type: 'paragraph',
+            text: 'Changes and cancellations must be requested on WhatsApp as early as possible. Because every order is made to order, whether a change, cancellation or refund is possible depends on how far preparation has progressed and is confirmed by the shop.'
+          },
+          {
+            type: 'paragraph',
+            text: 'If there is a problem with an order, please contact us on WhatsApp (+91-9035405857) and we will review it.'
           }
         ]
       },
@@ -411,10 +428,12 @@ export const policies = {
   'shipping-policy': {
     slug: '/shipping-policy',
     title: 'Shipping Policy',
-    effectiveDate: '15 December 2026',
+    effectiveDate: '16 December 2026',
     metaDescription:
-      'Shipping Policy for Chockie Ganache in Bangalore: delivery areas, order timing, charges, time slots, and pickup details.',
-    intro: [],
+      'Shipping Policy for Chockie Ganache in Bangalore: pre-orders only, delivery areas, charges, and pickup details.',
+    intro: [
+      'Pre-orders only: all products are homemade and made to order. Orders must be placed in advance (delivery or pickup is scheduled from tomorrow onwards, and there are no same-day or walk-in orders). The delivery date, final prices, sizes, custom designs and delivery charges are confirmed with you on WhatsApp before the order is accepted.'
+    ],
     sections: [
       {
         heading: '1. Where we deliver',
