@@ -177,6 +177,9 @@ describe('Header & Footer', () => {
     expect(screen.getByText('Homemade chocolates, cakes and brownies in Bangalore.')).toBeInTheDocument();
     const footerTagline = screen.getByText(/Homemade Chocolates & Cakes/i);
     expect(footerTagline.className).toContain('whitespace-nowrap');
+    const footerPhone = screen.getByRole('link', { name: /\+91 90354 05857/ });
+    expect(footerPhone.className).toContain('whitespace-nowrap');
+    expect(footerPhone.className).toContain('min-h-[44px]');
     // Duplicate bottom-bar policy links removed (kept only in Policies column)
     expect(screen.getAllByRole('link', { name: 'Privacy Policy' })).toHaveLength(1);
     expect(screen.getAllByRole('link', { name: 'Terms and Conditions' })).toHaveLength(1);

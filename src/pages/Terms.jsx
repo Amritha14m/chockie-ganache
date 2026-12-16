@@ -36,7 +36,7 @@ export default function Terms() {
             Changes and cancellations must be requested on WhatsApp as early as possible. Because every order is made to order, whether a change, cancellation, or refund is possible depends on how far preparation has progressed and is confirmed by the shop.
           </p>
           <p>
-            If there is a problem with an order, please contact us on WhatsApp (<a href={siteConfig.phoneHref} className="text-choc-dark underline">{siteConfig.phoneDisplay}</a>) and we will review it.
+            If there is a problem with an order, please contact us on WhatsApp (<a href={siteConfig.phoneHref} className="inline-block whitespace-nowrap text-choc-dark underline">{siteConfig.phoneDisplay}</a>) and we will review it.
           </p>
         </div>
       </section>

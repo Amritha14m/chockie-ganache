@@ -166,7 +166,7 @@ export const policies = {
           },
           {
             type: 'paragraph',
-            text: 'Phone / WhatsApp: +91 90354 05857 · Email: Info@chockieganache.com'
+            text: 'Phone / WhatsApp: +91\u00A090354\u00A005857 · Email: Info@chockieganache.com'
           }
         ]
       }
@@ -312,7 +312,7 @@ export const policies = {
           },
           {
             type: 'paragraph',
-            text: 'Phone / WhatsApp: +91 90354 05857 · Email: Info@chockieganache.com'
+            text: 'Phone / WhatsApp: +91\u00A090354\u00A005857 · Email: Info@chockieganache.com'
           },
           {
             type: 'paragraph',
@@ -353,7 +353,7 @@ export const policies = {
           {
             type: 'ordered',
             items: [
-              'Message us on WhatsApp at +91 90354 05857 within **2 hours of delivery**.',
+              'Message us on WhatsApp at +91\u00A090354\u00A005857 within **2 hours of delivery**.',
               'Send your order details and clear **photos or a short video** of the product and the packaging.',
               'Do not throw the product away until we have replied.'
             ]
@@ -418,7 +418,7 @@ export const policies = {
         blocks: [
           {
             type: 'paragraph',
-            text: 'Phone / WhatsApp: +91 90354 05857 · Email: Info@chockieganache.com'
+            text: 'Phone / WhatsApp: +91\u00A090354\u00A005857 · Email: Info@chockieganache.com'
           }
         ]
       }
@@ -511,7 +511,7 @@ export const policies = {
         blocks: [
           {
             type: 'paragraph',
-            text: 'Phone / WhatsApp: +91 90354 05857 · Email: Info@chockieganache.com'
+            text: 'Phone / WhatsApp: +91\u00A090354\u00A005857 · Email: Info@chockieganache.com'
           }
         ]
       }

@@ -82,20 +82,23 @@ export default function Footer() {
             <p className="text-sm text-[#F3E9DA] mb-2 break-words">
               {businessInfo.address}
             </p>
-            <p className="text-sm text-[#F3E9DA] mb-2">
-              Phone / WhatsApp:{' '}
-              <a href={businessInfo.phoneHref} className="text-choc-gold-light hover:text-[#FFF8EF] hover:underline rounded-control focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold">
+            <p className="text-sm text-[#F3E9DA] mb-2 flex flex-wrap items-center gap-x-1.5">
+              <span>Phone / WhatsApp:</span>
+              <a
+                href={businessInfo.phoneHref}
+                className="inline-flex items-center min-h-[44px] whitespace-nowrap text-choc-gold-light hover:text-[#FFF8EF] hover:underline rounded-control focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold"
+              >
                 {businessInfo.phone}
               </a>
             </p>
-            <p className="text-sm text-[#F3E9DA] space-y-1">
-              <a href={`mailto:${businessInfo.email}`} className="block hover:text-[#FFF8EF] break-all rounded-control focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold">
+            <div className="text-sm text-[#F3E9DA] flex flex-col items-start">
+              <a href={`mailto:${businessInfo.email}`} className="inline-flex items-center min-h-[44px] max-w-full hover:text-[#FFF8EF] break-words rounded-control focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold">
                 {businessInfo.email}
               </a>
-              <a href={`mailto:${siteConfig.emailSecondary}`} className="block hover:text-[#FFF8EF] break-all rounded-control focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold">
+              <a href={`mailto:${siteConfig.emailSecondary}`} className="inline-flex items-center min-h-[44px] max-w-full hover:text-[#FFF8EF] break-words rounded-control focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold">
                 {siteConfig.emailSecondary}
               </a>
-            </p>
+            </div>
           </div>
         </div>
 

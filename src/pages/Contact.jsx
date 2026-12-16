@@ -54,7 +54,7 @@ export default function Contact() {
                   <strong className="block text-xs uppercase tracking-wider text-choc-gold-dark mb-1">
                     Contact No &amp; WhatsApp
                   </strong>
-                  <a href={siteConfig.phoneHref} className="text-sm font-semibold text-choc-dark hover:underline">
+                  <a href={siteConfig.phoneHref} className="inline-flex items-center min-h-[44px] whitespace-nowrap text-sm font-semibold text-choc-dark hover:underline">
                     {siteConfig.phoneDisplay}
                   </a>
                 </div>
