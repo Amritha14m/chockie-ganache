@@ -3,6 +3,7 @@ import { useParams, Link, Navigate } from 'react-router-dom';
 import { ShoppingBag, Plus, Minus, MessageSquare } from 'lucide-react';
 import { products } from '../data/products';
 import { useCart } from '../context/CartContext';
+import { useProductSizePrice } from '../hooks/useProductSizePrice';
 import { buildGeneralWhatsAppUrl } from '../services/whatsappService';
 import ProductGrid from '../components/ProductGrid';
 import ProductImagePlaceholder from '../components/ProductImagePlaceholder';
@@ -31,13 +32,8 @@ export default function ProductDetails() {
         : []
     : [];
 
-  const hasSizes = Boolean(product && Array.isArray(product.sizes) && product.sizes.length > 0);
-  const initialSize = hasSizes
-    ? product.defaultSize || product.sizes[0].size
-    : null;
-
+  const { hasSizes, selectedSize, setSelectedSize, activePrice } = useProductSizePrice(product);
   const [activeImg, setActiveImg] = useState(gallery[0] || null);
-  const [selectedSize, setSelectedSize] = useState(initialSize);
   const [qty, setQty] = useState(1);
 
   useEffect(() => {
@@ -49,11 +45,6 @@ export default function ProductDetails() {
           ? [product.image]
           : [];
     setActiveImg(g[0] || null);
-    setSelectedSize(
-      Array.isArray(product.sizes) && product.sizes.length > 0
-        ? product.defaultSize || product.sizes[0].size
-        : null
-    );
     setQty(1);
     if (typeof window.scrollTo === 'function') {
       window.scrollTo(0, 0);
@@ -63,11 +54,6 @@ export default function ProductDetails() {
   if (!product) {
     return <Navigate to={getRemovedProductRedirect(id)} replace />;
   }
-
-  const activeSizeOption = hasSizes
-    ? product.sizes.find((s) => s.size === selectedSize) || product.sizes[0]
-    : null;
-  const activePrice = activeSizeOption ? activeSizeOption.price : product.price;
 
   const related = products
     .filter((p) => p.category === product.category && p.id !== product.id)
@@ -152,7 +138,7 @@ export default function ProductDetails() {
               <h1 className="font-display text-3xl sm:text-4xl font-semibold text-choc-dark mb-2">
                 {product.name}
               </h1>
-              <div className="font-display text-2xl font-bold text-choc-dark mb-4">
+              <div aria-live="polite" className="font-display text-2xl font-bold text-choc-dark mb-4">
                 {product.priceOnRequest
                   ? 'Price on request via WhatsApp'
                   : formatCurrency(activePrice)}

@@ -1,7 +1,7 @@
 import React from 'react';
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { CartProvider } from '../context/CartContext';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
@@ -14,6 +14,7 @@ import ReturnAndRefundPolicy from '../pages/ReturnAndRefundPolicy';
 import ShippingPolicy from '../pages/ShippingPolicy';
 import Chocolates from '../pages/Chocolates';
 import ProductCard from '../components/ProductCard';
+import ProductDetails from '../pages/ProductDetails';
 import WhatsAppFloat from '../components/WhatsAppFloat';
 import HelperChatbot from '../components/HelperChatbot';
 import ContactForm from '../components/ContactForm';
@@ -196,17 +197,53 @@ describe('ProductCard & Shop Page', () => {
     localStorage.clear();
   });
 
-  it('renders ProductCard with formatted ₹ price and adds to cart', () => {
+  it('renders ProductCard with selected size price, updates price on size change, and adds selected size to cart', () => {
     wrap(<ProductCard product={products.find((p) => p.id === 'choc-plain-dark')} />);
     expect(screen.getByText('Plain Dark')).toBeInTheDocument();
-    expect(screen.getByText('From ₹180')).toBeInTheDocument();
+    const priceEl = screen.getByText('₹180');
+    expect(priceEl).toBeInTheDocument();
+    expect(priceEl).toHaveAttribute('aria-live', 'polite');
+    expect(screen.queryByText(/From ₹/i)).not.toBeInTheDocument();
     expect(screen.queryByText('Pre-order only')).not.toBeInTheDocument();
     expect(screen.getByText('Pre-order')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: '250 g' })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: '250 g' }));
+    const btn500 = screen.getByRole('button', { name: '500 g' });
+    const btn1kg = screen.getByRole('button', { name: '1 kg' });
+    expect(btn500.className).toContain('min-h-[44px]');
+    expect(btn1kg.className).toContain('min-h-[44px]');
+
+    fireEvent.click(btn500);
+    expect(screen.getByText('₹360')).toBeInTheDocument();
+
+    fireEvent.click(btn1kg);
+    expect(screen.getByText('₹720')).toBeInTheDocument();
+
     fireEvent.click(screen.getByRole('button', { name: /Add to Cart/i }));
     expect(screen.getByRole('button', { name: /Added/i })).toBeInTheDocument();
+
+    const savedCart = JSON.parse(localStorage.getItem('chockie_ganache_cart_v2'));
+    expect(savedCart).toHaveLength(1);
+    expect(savedCart[0]).toMatchObject({ id: 'choc-plain-dark', size: '1 kg', price: 720, qty: 1 });
+  });
+
+  it('matches ProductCard and ProductDetails price for the same selected size', () => {
+    const cake = products.find((p) => p.id === 'cake-red-velvet');
+    const { unmount } = wrap(<ProductCard product={cake} />);
+    fireEvent.click(screen.getAllByRole('button', { name: '2 kg' })[0]);
+    expect(screen.getAllByText('₹2,400')[0]).toBeInTheDocument();
+    unmount();
+
+    render(
+      <MemoryRouter initialEntries={['/product/cake-red-velvet']}>
+        <CartProvider>
+          <Routes>
+            <Route path="/product/:id" element={<ProductDetails />} />
+          </Routes>
+        </CartProvider>
+      </MemoryRouter>
+    );
+    fireEvent.click(screen.getAllByRole('button', { name: '2 kg' })[0]);
+    expect(screen.getAllByText('₹2,400')[0]).toBeInTheDocument();
   });
 
   it('renders price-on-request cakes with Enquire on WhatsApp instead of Add to Cart', () => {

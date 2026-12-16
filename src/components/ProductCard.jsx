@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingBag, Plus, Minus, Check, MessageSquare } from 'lucide-react';
 import { useCart } from '../context/CartContext';
+import { useProductSizePrice } from '../hooks/useProductSizePrice';
 import { buildGeneralWhatsAppUrl } from '../services/whatsappService';
 import { assetUrl } from '../utils/assetUrl';
 import { formatCurrency } from '../utils/formatPrice';
@@ -10,18 +11,9 @@ import PreOrderBadge from './PreOrderBadge';
 
 export default function ProductCard({ product, dark = false }) {
   const { addToCart } = useCart();
-  const hasSizes = Array.isArray(product.sizes) && product.sizes.length > 0;
-  const defaultSize = hasSizes
-    ? product.defaultSize || product.sizes[0].size
-    : null;
-
-  const [selectedSize, setSelectedSize] = useState(defaultSize);
+  const { hasSizes, selectedSize, setSelectedSize, activePrice } = useProductSizePrice(product);
   const [qty, setQty] = useState(1);
   const [justAdded, setJustAdded] = useState(false);
-
-  const smallestPrice = hasSizes && !product.priceOnRequest
-    ? Math.min(...product.sizes.map((s) => Number(s.price)))
-    : product.price;
 
   const handleAdd = () => {
     addToCart(product, qty, selectedSize);
@@ -82,6 +74,7 @@ export default function ProductCard({ product, dark = false }) {
         </h3>
 
         <div
+          aria-live="polite"
           className={`font-display text-lg font-bold mb-2 ${
             dark ? 'text-choc-gold-light' : 'text-choc-dark'
           }`}
@@ -90,10 +83,8 @@ export default function ProductCard({ product, dark = false }) {
             <span className="text-sm font-semibold text-choc-gold-dark">
               Price on request via WhatsApp
             </span>
-          ) : hasSizes ? (
-            `From ${formatCurrency(smallestPrice)}`
           ) : (
-            formatCurrency(product.price)
+            formatCurrency(activePrice)
           )}
         </div>
 
@@ -116,7 +107,7 @@ export default function ProductCard({ product, dark = false }) {
                     type="button"
                     onClick={() => setSelectedSize(opt.size)}
                     aria-pressed={active}
-                    className={`px-3 py-1 min-h-[34px] rounded-pill text-xs font-semibold border transition-colors ${
+                    className={`px-3 py-1.5 min-h-[44px] rounded-pill text-xs font-semibold border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-choc-gold ${
                       active
                         ? 'bg-choc-dark text-choc-gold-light border-choc-dark'
                         : dark
